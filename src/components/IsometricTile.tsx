@@ -21,10 +21,11 @@ export function IsometricTile({ position, furniture, animal, x, y, canPlace, onC
               L ${x} ${y + tileHeight} 
               L ${x - tileWidth/2} ${y + tileHeight/2} Z`;
     } else {
+      // Wall tiles are vertical rectangles in isometric view
       return `M ${x - tileWidth/2} ${y} 
-              L ${x} ${y - tileHeight/2} 
               L ${x + tileWidth/2} ${y} 
-              L ${x} ${y + tileHeight/2} Z`;
+              L ${x + tileWidth/2} ${y + tileHeight} 
+              L ${x - tileWidth/2} ${y + tileHeight} Z`;
     }
   };
 

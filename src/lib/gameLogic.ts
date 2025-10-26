@@ -75,11 +75,13 @@ export function getIsometricPosition(surface: SurfaceType, row: number, col: num
     x = (col - row) * (tileWidth / 2);
     y = (col + row) * (tileHeight / 2);
   } else if (surface === 'leftWall') {
-    x = -row * (tileWidth / 2) - (tileWidth / 2);
-    y = -col * tileHeight + row * (tileHeight / 2);
+    // Left wall: starts from left edge of floor, goes up
+    x = -(GRID_SIZE - 1) * (tileWidth / 2) + col * (tileWidth / 2);
+    y = (GRID_SIZE - 1) * (tileHeight / 2) - col * (tileHeight / 2) - row * tileHeight;
   } else if (surface === 'rightWall') {
-    x = row * (tileWidth / 2) + (tileWidth / 2);
-    y = -col * tileHeight + row * (tileHeight / 2);
+    // Right wall: starts from right edge of floor, goes up
+    x = (GRID_SIZE - 1) * (tileWidth / 2) - col * (tileWidth / 2);
+    y = (GRID_SIZE - 1) * (tileHeight / 2) - col * (tileHeight / 2) - row * tileHeight;
   }
   
   return { x, y };
