@@ -1,0 +1,179 @@
+import { useState, useEffect, useCallback } from 'react';
+import { GameState, Furniture, Animal, GridPosition } from '@/types/game';
+import { 
+  FURNITURE_CATALOG, 
+  getPositionKey, 
+  getEmptyPositions, 
+  calculateAttractiveness, 
+  shouldSpawnAnimal, 
+  createRandomAnimal 
+} from '@/lib/gameLogic';
+import { toast } from 'sonner';
+
+const STORAGE_KEY = 'neko-game-state';
+const VISIT_CHECK_INTERVAL = 5000; // Check for new visitors every 5 seconds
+const ANIMAL_VISIT_DURATION = 15000; // Animals stay for 15 seconds
+const MONEY_DROP_INTERVAL = 3000; // Animals drop money every 3 seconds
+
+export function useGameState() {
+  const [gameState, setGameState] = useState<GameState>(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          ...parsed,
+          placedFurniture: new Map(Object.entries(parsed.placedFurniture || {})),
+          animals: [],
+          lastVisitCheck: Date.now(),
+        };
+      } catch {
+        // Invalid save data
+      }
+    }
+    return {
+      currency: 100,
+      furniture: [],
+      placedFurniture: new Map(),
+      animals: [],
+      lastVisitCheck: Date.now(),
+    };
+  });
+
+  const [selectedFurniture, setSelectedFurniture] = useState<Furniture | null>(null);
+
+  // Save game state
+  useEffect(() => {
+    const toSave = {
+      ...gameState,
+      placedFurniture: Object.fromEntries(gameState.placedFurniture),
+      animals: [], // Don't persist animals
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  }, [gameState]);
+
+  // Animal visit logic
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGameState(prev => {
+        const now = Date.now();
+        
+        // Remove animals that have overstayed
+        const activeAnimals = prev.animals.filter(animal => {
+          if (now - animal.visitStartTime > ANIMAL_VISIT_DURATION) {
+            toast.success(`${animal.name} left! 👋`);
+            return false;
+          }
+          return true;
+        });
+
+        // Try to spawn new animal
+        if (now - prev.lastVisitCheck > VISIT_CHECK_INTERVAL) {
+          const attractiveness = calculateAttractiveness(prev.placedFurniture);
+          const emptyPositions = getEmptyPositions(prev.placedFurniture);
+          
+          if (emptyPositions.length > 0 && shouldSpawnAnimal(attractiveness)) {
+            const randomPos = emptyPositions[Math.floor(Math.random() * emptyPositions.length)];
+            const newAnimal = createRandomAnimal(randomPos);
+            activeAnimals.push(newAnimal);
+            toast.success(`${newAnimal.name} is visiting! 🐱`);
+          }
+          
+          return {
+            ...prev,
+            animals: activeAnimals,
+            lastVisitCheck: now,
+          };
+        }
+
+        return { ...prev, animals: activeAnimals };
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Money drop logic
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGameState(prev => {
+        let earnedMoney = 0;
+        prev.animals.forEach(animal => {
+          earnedMoney += animal.moneyDropRate;
+        });
+        
+        if (earnedMoney > 0) {
+          toast.success(`+${earnedMoney} coins! 💰`, { duration: 1000 });
+          return {
+            ...prev,
+            currency: prev.currency + earnedMoney,
+          };
+        }
+        
+        return prev;
+      });
+    }, MONEY_DROP_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const purchaseFurniture = useCallback((furniture: Furniture) => {
+    setGameState(prev => {
+      if (prev.currency < furniture.cost) {
+        toast.error('Not enough coins!');
+        return prev;
+      }
+      
+      const newFurniture = { ...furniture, id: `${furniture.id}-${Date.now()}` };
+      toast.success(`Purchased ${furniture.name}!`);
+      
+      return {
+        ...prev,
+        currency: prev.currency - furniture.cost,
+        furniture: [...prev.furniture, newFurniture],
+      };
+    });
+  }, []);
+
+  const placeFurniture = useCallback((position: GridPosition) => {
+    if (!selectedFurniture) return;
+    
+    setGameState(prev => {
+      const posKey = getPositionKey(position);
+      if (prev.placedFurniture.has(posKey)) {
+        toast.error('Tile already occupied!');
+        return prev;
+      }
+
+      const furnitureIndex = prev.furniture.findIndex(f => f.id === selectedFurniture.id);
+      if (furnitureIndex === -1) {
+        toast.error('Furniture not found in inventory!');
+        return prev;
+      }
+
+      const newFurniture = [...prev.furniture];
+      newFurniture.splice(furnitureIndex, 1);
+      
+      const newPlacedFurniture = new Map(prev.placedFurniture);
+      newPlacedFurniture.set(posKey, { ...selectedFurniture, position });
+      
+      toast.success('Furniture placed!');
+      setSelectedFurniture(null);
+      
+      return {
+        ...prev,
+        furniture: newFurniture,
+        placedFurniture: newPlacedFurniture,
+      };
+    });
+  }, [selectedFurniture]);
+
+  return {
+    gameState,
+    selectedFurniture,
+    setSelectedFurniture,
+    purchaseFurniture,
+    placeFurniture,
+    availableFurniture: FURNITURE_CATALOG,
+  };
+}
