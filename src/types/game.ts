@@ -1,9 +1,7 @@
-export type SurfaceType = 'floor' | 'leftWall' | 'rightWall';
-
 export interface GridPosition {
-  surface: SurfaceType;
-  row: number;
-  col: number;
+  x: number;
+  y: number;
+  z: number;
 }
 
 export interface Furniture {

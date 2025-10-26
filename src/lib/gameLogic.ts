@@ -1,4 +1,4 @@
-import { Furniture, Animal, GridPosition, SurfaceType } from '@/types/game';
+import { Furniture, Animal, GridPosition } from '@/types/game';
 
 export const GRID_SIZE = 3;
 
@@ -18,23 +18,22 @@ export const ANIMAL_TYPES = [
 ];
 
 export function getPositionKey(position: GridPosition): string {
-  return `${position.surface}-${position.row}-${position.col}`;
+  return `${position.x}-${position.y}-${position.z}`;
 }
 
 export function getEmptyPositions(placedFurniture: Map<string, Furniture>): GridPosition[] {
   const positions: GridPosition[] = [];
-  const surfaces: SurfaceType[] = ['floor', 'leftWall', 'rightWall'];
   
-  surfaces.forEach(surface => {
-    for (let row = 0; row < GRID_SIZE; row++) {
-      for (let col = 0; col < GRID_SIZE; col++) {
-        const pos = { surface, row, col };
+  for (let x = 0; x < GRID_SIZE; x++) {
+    for (let y = 0; y < GRID_SIZE; y++) {
+      for (let z = 0; z < GRID_SIZE; z++) {
+        const pos = { x, y, z };
         if (!placedFurniture.has(getPositionKey(pos))) {
           positions.push(pos);
         }
       }
     }
-  });
+  }
   
   return positions;
 }
@@ -64,25 +63,13 @@ export function createRandomAnimal(position: GridPosition): Animal {
   };
 }
 
-export function getIsometricPosition(surface: SurfaceType, row: number, col: number) {
+export function getIsometricPosition(x: number, y: number, z: number) {
   const tileWidth = 60;
   const tileHeight = 30;
   
-  let x = 0;
-  let y = 0;
+  // Isometric projection for 3D cube
+  const isoX = (x - z) * (tileWidth / 2);
+  const isoY = (x + z) * (tileHeight / 2) - y * tileHeight;
   
-  if (surface === 'floor') {
-    x = (col - row) * (tileWidth / 2);
-    y = (col + row) * (tileHeight / 2);
-  } else if (surface === 'leftWall') {
-    // Left wall: starts from left edge of floor, goes up
-    x = -(GRID_SIZE - 1) * (tileWidth / 2) + col * (tileWidth / 2);
-    y = (GRID_SIZE - 1) * (tileHeight / 2) - col * (tileHeight / 2) - row * tileHeight;
-  } else if (surface === 'rightWall') {
-    // Right wall: starts from right edge of floor, goes up
-    x = (GRID_SIZE - 1) * (tileWidth / 2) - col * (tileWidth / 2);
-    y = (GRID_SIZE - 1) * (tileHeight / 2) - col * (tileHeight / 2) - row * tileHeight;
-  }
-  
-  return { x, y };
+  return { x: isoX, y: isoY };
 }

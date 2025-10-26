@@ -14,24 +14,19 @@ export function IsometricTile({ position, furniture, animal, x, y, canPlace, onC
   const tileWidth = 60;
   const tileHeight = 30;
   
+  // Draw cube face (top face of each voxel)
   const getTilePath = () => {
-    if (position.surface === 'floor') {
-      return `M ${x} ${y} 
-              L ${x + tileWidth/2} ${y + tileHeight/2} 
-              L ${x} ${y + tileHeight} 
-              L ${x - tileWidth/2} ${y + tileHeight/2} Z`;
-    } else {
-      // Wall tiles are vertical rectangles in isometric view
-      return `M ${x - tileWidth/2} ${y} 
-              L ${x + tileWidth/2} ${y} 
-              L ${x + tileWidth/2} ${y + tileHeight} 
-              L ${x - tileWidth/2} ${y + tileHeight} Z`;
-    }
+    return `M ${x} ${y} 
+            L ${x + tileWidth/2} ${y + tileHeight/2} 
+            L ${x} ${y + tileHeight} 
+            L ${x - tileWidth/2} ${y + tileHeight/2} Z`;
   };
 
   const getFillColor = () => {
-    if (position.surface === 'floor') return 'hsl(var(--room-floor))';
-    return 'hsl(var(--room-wall))';
+    // Vary color slightly by depth for visual interest
+    const depth = position.x + position.z;
+    const brightness = 100 - (depth * 5);
+    return `hsl(var(--room-floor) / ${brightness}%)`;
   };
 
   return (
@@ -58,27 +53,14 @@ export function IsometricTile({ position, furniture, animal, x, y, canPlace, onC
       {/* Furniture */}
       {furniture && (
         <g className="animate-pop-in">
-          {position.surface === 'floor' ? (
-            <circle
-              cx={x}
-              cy={y + tileHeight/2}
-              r="15"
-              fill={furniture.color}
-              stroke="hsl(var(--primary))"
-              strokeWidth="2"
-            />
-          ) : (
-            <rect
-              x={x - 15}
-              y={y - 15}
-              width="30"
-              height="30"
-              fill={furniture.color}
-              stroke="hsl(var(--primary))"
-              strokeWidth="2"
-              rx="4"
-            />
-          )}
+          <circle
+            cx={x}
+            cy={y + tileHeight/2}
+            r="15"
+            fill={furniture.color}
+            stroke="hsl(var(--primary))"
+            strokeWidth="2"
+          />
         </g>
       )}
       
@@ -87,15 +69,15 @@ export function IsometricTile({ position, furniture, animal, x, y, canPlace, onC
         <g className="animate-float">
           <circle
             cx={x}
-            cy={y + (position.surface === 'floor' ? tileHeight/2 : 0)}
+            cy={y + tileHeight/2}
             r="12"
             fill={animal.color}
             stroke="hsl(var(--foreground))"
             strokeWidth="2"
           />
           {/* Animal eyes */}
-          <circle cx={x - 4} cy={y + (position.surface === 'floor' ? tileHeight/2 - 2 : -2)} r="2" fill="white" />
-          <circle cx={x + 4} cy={y + (position.surface === 'floor' ? tileHeight/2 - 2 : -2)} r="2" fill="white" />
+          <circle cx={x - 4} cy={y + tileHeight/2 - 2} r="2" fill="white" />
+          <circle cx={x + 4} cy={y + tileHeight/2 - 2} r="2" fill="white" />
         </g>
       )}
     </g>
