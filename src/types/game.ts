@@ -11,6 +11,7 @@ export interface Furniture {
   color: string;
   attractiveness: number;
   position?: GridPosition;
+  animalHitRates: { [animalName: string]: number }; // probability weights for each animal type
 }
 
 export interface Animal {
@@ -20,6 +21,7 @@ export interface Animal {
   position: GridPosition;
   visitStartTime: number;
   moneyDropRate: number;
+  furnitureId: string; // which furniture they're visiting
 }
 
 export interface GameState {

@@ -3,11 +3,46 @@ import { Furniture, Animal, GridPosition } from '@/types/game';
 export const GRID_SIZE = 3;
 
 export const FURNITURE_CATALOG: Furniture[] = [
-  { id: 'cushion', name: 'Cushion', cost: 10, color: '#FF6B6B', attractiveness: 1 },
-  { id: 'box', name: 'Box', cost: 20, color: '#4ECDC4', attractiveness: 2 },
-  { id: 'bed', name: 'Bed', cost: 50, color: '#95E1D3', attractiveness: 3 },
-  { id: 'tower', name: 'Tower', cost: 100, color: '#F38181', attractiveness: 4 },
-  { id: 'house', name: 'House', cost: 200, color: '#AA96DA', attractiveness: 5 },
+  { 
+    id: 'cushion', 
+    name: 'Cushion', 
+    cost: 10, 
+    color: '#FF6B6B', 
+    attractiveness: 1,
+    animalHitRates: { 'Fluffy': 5, 'Whiskers': 3, 'Shadow': 1, 'Mittens': 2 }
+  },
+  { 
+    id: 'box', 
+    name: 'Box', 
+    cost: 20, 
+    color: '#4ECDC4', 
+    attractiveness: 2,
+    animalHitRates: { 'Fluffy': 2, 'Whiskers': 5, 'Shadow': 3, 'Mittens': 4 }
+  },
+  { 
+    id: 'bed', 
+    name: 'Bed', 
+    cost: 50, 
+    color: '#95E1D3', 
+    attractiveness: 3,
+    animalHitRates: { 'Fluffy': 3, 'Whiskers': 2, 'Shadow': 5, 'Mittens': 3 }
+  },
+  { 
+    id: 'tower', 
+    name: 'Tower', 
+    cost: 100, 
+    color: '#F38181', 
+    attractiveness: 4,
+    animalHitRates: { 'Fluffy': 1, 'Whiskers': 4, 'Shadow': 2, 'Mittens': 5 }
+  },
+  { 
+    id: 'house', 
+    name: 'House', 
+    cost: 200, 
+    color: '#AA96DA', 
+    attractiveness: 5,
+    animalHitRates: { 'Fluffy': 4, 'Whiskers': 5, 'Shadow': 4, 'Mittens': 5 }
+  },
 ];
 
 export const ANIMAL_TYPES = [
@@ -21,21 +56,35 @@ export function getPositionKey(position: GridPosition): string {
   return `${position.x}-${position.y}-${position.z}`;
 }
 
-export function getEmptyPositions(placedFurniture: Map<string, Furniture>): GridPosition[] {
-  const positions: GridPosition[] = [];
+export function getAvailableFurniture(placedFurniture: Map<string, Furniture>, occupiedFurnitureIds: Set<string>): Furniture[] {
+  const furniture: Furniture[] = [];
   
-  for (let x = 0; x < GRID_SIZE; x++) {
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let z = 0; z < GRID_SIZE; z++) {
-        const pos = { x, y, z };
-        if (!placedFurniture.has(getPositionKey(pos))) {
-          positions.push(pos);
-        }
-      }
+  placedFurniture.forEach((item) => {
+    if (!occupiedFurnitureIds.has(item.id)) {
+      furniture.push(item);
+    }
+  });
+  
+  return furniture;
+}
+
+export function selectAnimalForFurniture(furniture: Furniture): { name: string; color: string; moneyDropRate: number } | null {
+  const hitRates = furniture.animalHitRates;
+  const totalWeight = Object.values(hitRates).reduce((sum, weight) => sum + weight, 0);
+  
+  if (totalWeight === 0) return null;
+  
+  let random = Math.random() * totalWeight;
+  
+  for (const [animalName, weight] of Object.entries(hitRates)) {
+    random -= weight;
+    if (random <= 0) {
+      const animalType = ANIMAL_TYPES.find(a => a.name === animalName);
+      return animalType || null;
     }
   }
   
-  return positions;
+  return null;
 }
 
 export function calculateAttractiveness(placedFurniture: Map<string, Furniture>): number {
@@ -51,15 +100,19 @@ export function shouldSpawnAnimal(attractiveness: number): boolean {
   return Math.random() < chance;
 }
 
-export function createRandomAnimal(position: GridPosition): Animal {
-  const animalType = ANIMAL_TYPES[Math.floor(Math.random() * ANIMAL_TYPES.length)];
+export function createAnimalForFurniture(furniture: Furniture): Animal | null {
+  const animalType = selectAnimalForFurniture(furniture);
+  
+  if (!animalType || !furniture.position) return null;
+  
   return {
     id: `animal-${Date.now()}-${Math.random()}`,
     name: animalType.name,
     color: animalType.color,
-    position,
+    position: furniture.position,
     visitStartTime: Date.now(),
     moneyDropRate: animalType.moneyDropRate,
+    furnitureId: furniture.id,
   };
 }
 

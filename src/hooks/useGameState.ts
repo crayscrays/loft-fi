@@ -3,10 +3,10 @@ import { GameState, Furniture, Animal, GridPosition } from '@/types/game';
 import { 
   FURNITURE_CATALOG, 
   getPositionKey, 
-  getEmptyPositions, 
+  getAvailableFurniture, 
   calculateAttractiveness, 
   shouldSpawnAnimal, 
-  createRandomAnimal 
+  createAnimalForFurniture 
 } from '@/lib/gameLogic';
 import { toast } from 'sonner';
 
@@ -67,16 +67,20 @@ export function useGameState() {
           return true;
         });
 
-        // Try to spawn new animal
+        // Try to spawn new animal on furniture
         if (now - prev.lastVisitCheck > VISIT_CHECK_INTERVAL) {
           const attractiveness = calculateAttractiveness(prev.placedFurniture);
-          const emptyPositions = getEmptyPositions(prev.placedFurniture);
+          const occupiedFurnitureIds = new Set(activeAnimals.map(a => a.furnitureId));
+          const availableFurniture = getAvailableFurniture(prev.placedFurniture, occupiedFurnitureIds);
           
-          if (emptyPositions.length > 0 && shouldSpawnAnimal(attractiveness)) {
-            const randomPos = emptyPositions[Math.floor(Math.random() * emptyPositions.length)];
-            const newAnimal = createRandomAnimal(randomPos);
-            activeAnimals.push(newAnimal);
-            toast.success(`${newAnimal.name} is visiting! 🐱`);
+          if (availableFurniture.length > 0 && shouldSpawnAnimal(attractiveness)) {
+            const randomFurniture = availableFurniture[Math.floor(Math.random() * availableFurniture.length)];
+            const newAnimal = createAnimalForFurniture(randomFurniture);
+            
+            if (newAnimal) {
+              activeAnimals.push(newAnimal);
+              toast.success(`${newAnimal.name} is visiting ${randomFurniture.name}! 🐱`);
+            }
           }
           
           return {

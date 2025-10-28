@@ -90,7 +90,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         const position: GridPosition = { x: 0, y, z };
         const posKey = `0-${y}-${z}`;
         const furniture = placedFurniture.get(posKey);
-        const animal = animals.find(a => a.position.x === 0 && a.position.y === y && a.position.z === z);
+        const animal = furniture ? animals.find(a => a.furnitureId === furniture.id) : undefined;
         
         const tilePath = buildTilePath('V', 'W', { axis: 'U', value: 0 }, y, z);
         
@@ -114,7 +114,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         const position: GridPosition = { x, y, z: 0 };
         const posKey = `${x}-${y}-0`;
         const furniture = placedFurniture.get(posKey);
-        const animal = animals.find(a => a.position.x === x && a.position.y === y && a.position.z === 0);
+        const animal = furniture ? animals.find(a => a.furnitureId === furniture.id) : undefined;
         
         const tilePath = buildTilePath('U', 'W', { axis: 'V', value: 0 }, y, x);
         
@@ -138,7 +138,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         const position: GridPosition = { x, y: 0, z };
         const posKey = `${x}-0-${z}`;
         const furniture = placedFurniture.get(posKey);
-        const animal = animals.find(a => a.position.x === x && a.position.y === 0 && a.position.z === z);
+        const animal = furniture ? animals.find(a => a.furnitureId === furniture.id) : undefined;
         
         const tilePath = buildTilePath('U', 'V', { axis: 'W', value: 0 }, z, x);
         
