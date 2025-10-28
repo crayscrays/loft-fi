@@ -84,8 +84,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
   const renderTiles = () => {
     const tiles: JSX.Element[] = [];
     
-    // Map grid positions to faces
-    // Left wall: x=0, varying z and y
+    // Left wall: x=0, varying z and y (full 3x3 grid)
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let z = 0; z < GRID_SIZE; z++) {
         const position: GridPosition = { x: 0, y, z };
@@ -97,7 +96,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         
         tiles.push(
           <IsometricTile
-            key={posKey}
+            key={`left-${posKey}`}
             position={position}
             furniture={furniture}
             animal={animal}
@@ -109,10 +108,9 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
       }
     }
     
-    // Right wall: z=0, varying x and y
+    // Right wall: z=0, varying x and y (full 3x3 grid)
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
-        if (x === 0) continue; // Skip overlap with left wall
         const position: GridPosition = { x, y, z: 0 };
         const posKey = `${x}-${y}-0`;
         const furniture = placedFurniture.get(posKey);
@@ -122,7 +120,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         
         tiles.push(
           <IsometricTile
-            key={posKey}
+            key={`right-${posKey}`}
             position={position}
             furniture={furniture}
             animal={animal}
@@ -134,10 +132,9 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
       }
     }
     
-    // Floor: y=0, varying x and z
+    // Floor: y=0, varying x and z (full 3x3 grid)
     for (let z = 0; z < GRID_SIZE; z++) {
       for (let x = 0; x < GRID_SIZE; x++) {
-        if (x === 0 || z === 0) continue; // Skip overlap with walls
         const position: GridPosition = { x, y: 0, z };
         const posKey = `${x}-0-${z}`;
         const furniture = placedFurniture.get(posKey);
@@ -147,7 +144,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         
         tiles.push(
           <IsometricTile
-            key={posKey}
+            key={`floor-${posKey}`}
             position={position}
             furniture={furniture}
             animal={animal}
