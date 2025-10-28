@@ -4,24 +4,26 @@ interface IsometricTileProps {
   position: GridPosition;
   furniture?: Furniture;
   animal?: Animal;
-  x: number;
-  y: number;
+  tilePath: string;
   canPlace: boolean;
   onClick: () => void;
 }
 
-export function IsometricTile({ position, furniture, animal, x, y, canPlace, onClick }: IsometricTileProps) {
+export function IsometricTile({ position, furniture, animal, tilePath, canPlace, onClick }: IsometricTileProps) {
+  // Calculate center of tile for furniture/animal placement
+  const points = tilePath.split(' ').map(p => p.split(',').map(Number));
+  const cx = points.reduce((s, p) => s + p[0], 0) / points.length;
+  const cy = points.reduce((s, p) => s + p[1], 0) / points.length;
+  
   return (
     <g className="cursor-pointer group" onClick={onClick}>
-      {/* Hover effect for placeable tiles */}
+      {/* Hover overlay for placeable tiles */}
       {canPlace && (
-        <circle
-          cx={x}
-          cy={y}
-          r="12"
-          fill="hsl(var(--accent))"
+        <polygon
+          points={tilePath}
+          fill="rgba(255,255,255,0.2)"
           opacity="0"
-          className="group-hover:opacity-40 transition-opacity"
+          className="group-hover:opacity-100 transition-opacity"
         />
       )}
       
@@ -29,9 +31,9 @@ export function IsometricTile({ position, furniture, animal, x, y, canPlace, onC
       {furniture && (
         <g className="animate-pop-in">
           <circle
-            cx={x}
-            cy={y}
-            r="15"
+            cx={cx}
+            cy={cy}
+            r="20"
             fill={furniture.color}
             stroke="hsl(var(--primary))"
             strokeWidth="2"
@@ -43,16 +45,16 @@ export function IsometricTile({ position, furniture, animal, x, y, canPlace, onC
       {animal && (
         <g className="animate-float">
           <circle
-            cx={x}
-            cy={y}
-            r="12"
+            cx={cx}
+            cy={cy}
+            r="15"
             fill={animal.color}
             stroke="hsl(var(--foreground))"
             strokeWidth="2"
           />
           {/* Animal eyes */}
-          <circle cx={x - 4} cy={y - 2} r="2" fill="white" />
-          <circle cx={x + 4} cy={y - 2} r="2" fill="white" />
+          <circle cx={cx - 5} cy={cy - 3} r="2.5" fill="white" />
+          <circle cx={cx + 5} cy={cy - 3} r="2.5" fill="white" />
         </g>
       )}
     </g>
