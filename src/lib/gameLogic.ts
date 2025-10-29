@@ -70,6 +70,12 @@ export function getAvailableFurniture(placedFurniture: Map<string, Furniture>, o
 
 export function selectAnimalForFurniture(furniture: Furniture): { name: string; color: string; moneyDropRate: number } | null {
   const hitRates = furniture.animalHitRates;
+  
+  // Safety check for furniture without animalHitRates
+  if (!hitRates || typeof hitRates !== 'object') {
+    return null;
+  }
+  
   const totalWeight = Object.values(hitRates).reduce((sum, weight) => sum + weight, 0);
   
   if (totalWeight === 0) return null;

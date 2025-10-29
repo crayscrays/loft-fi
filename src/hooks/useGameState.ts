@@ -21,9 +21,16 @@ export function useGameState() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
+        
+        // Merge old furniture data with catalog to ensure all properties exist
+        const placedFurnitureEntries = Object.entries(parsed.placedFurniture || {}).map(([key, furniture]: [string, any]) => {
+          const catalogItem = FURNITURE_CATALOG.find(f => furniture.id?.startsWith(f.id));
+          return [key, { ...catalogItem, ...furniture }] as [string, Furniture];
+        });
+        
         return {
           ...parsed,
-          placedFurniture: new Map(Object.entries(parsed.placedFurniture || {})),
+          placedFurniture: new Map(placedFurnitureEntries),
           animals: [],
           lastVisitCheck: Date.now(),
         };
