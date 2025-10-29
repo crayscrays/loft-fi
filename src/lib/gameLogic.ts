@@ -53,7 +53,7 @@ export const ANIMAL_TYPES = [
 ];
 
 export function getPositionKey(position: GridPosition): string {
-  return `${position.x}-${position.y}-${position.z}`;
+  return `${position.face || 'none'}-${position.x}-${position.y}-${position.z}`;
 }
 
 export function getAvailableFurniture(placedFurniture: Map<string, Furniture>, occupiedFurnitureIds: Set<string>): Furniture[] {

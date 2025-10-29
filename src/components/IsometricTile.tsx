@@ -21,9 +21,9 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       {canPlace && (
         <polygon
           points={tilePath}
-          fill="rgba(255,255,255,0.2)"
+          fill="rgba(255,255,255,0.25)"
           opacity="0"
-          className="group-hover:opacity-100 transition-opacity"
+          className="group-hover:opacity-100 transition-[opacity] duration-150"
         />
       )}
       

@@ -2,6 +2,7 @@ export interface GridPosition {
   x: number;
   y: number;
   z: number;
+  face?: 'left' | 'right' | 'floor'; // Track which face the position is on
 }
 
 export interface Furniture {

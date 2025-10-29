@@ -35,6 +35,9 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
   const origin = [380, 420];
   const rows = GRID_SIZE, cols = GRID_SIZE;
   
+  const getPositionKey = (face: string, x: number, y: number, z: number) => 
+    `${face}-${x}-${y}-${z}`;
+  
   // Helper to get corner of a tile on a face
   const faceCorner = (axis1: string, axis2: string, fixed: { axis: string, value: number }, r: number, c: number) => {
     const steps: Record<string, number[]> = { U, V, W };
@@ -87,8 +90,8 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
     // Left wall: x=0, varying z and y (full 3x3 grid)
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let z = 0; z < GRID_SIZE; z++) {
-        const position: GridPosition = { x: 0, y, z };
-        const posKey = `0-${y}-${z}`;
+        const position: GridPosition = { x: 0, y, z, face: 'left' };
+        const posKey = getPositionKey('left', 0, y, z);
         const furniture = placedFurniture.get(posKey);
         const animal = furniture ? animals.find(a => a.furnitureId === furniture.id) : undefined;
         
@@ -96,7 +99,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         
         tiles.push(
           <IsometricTile
-            key={`left-${posKey}`}
+            key={posKey}
             position={position}
             furniture={furniture}
             animal={animal}
@@ -111,8 +114,8 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
     // Right wall: z=0, varying x and y (full 3x3 grid)
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
-        const position: GridPosition = { x, y, z: 0 };
-        const posKey = `${x}-${y}-0`;
+        const position: GridPosition = { x, y, z: 0, face: 'right' };
+        const posKey = getPositionKey('right', x, y, 0);
         const furniture = placedFurniture.get(posKey);
         const animal = furniture ? animals.find(a => a.furnitureId === furniture.id) : undefined;
         
@@ -120,7 +123,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         
         tiles.push(
           <IsometricTile
-            key={`right-${posKey}`}
+            key={posKey}
             position={position}
             furniture={furniture}
             animal={animal}
@@ -135,8 +138,8 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
     // Floor: y=0, varying x and z (full 3x3 grid)
     for (let z = 0; z < GRID_SIZE; z++) {
       for (let x = 0; x < GRID_SIZE; x++) {
-        const position: GridPosition = { x, y: 0, z };
-        const posKey = `${x}-0-${z}`;
+        const position: GridPosition = { x, y: 0, z, face: 'floor' };
+        const posKey = getPositionKey('floor', x, 0, z);
         const furniture = placedFurniture.get(posKey);
         const animal = furniture ? animals.find(a => a.furnitureId === furniture.id) : undefined;
         
@@ -144,7 +147,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
         
         tiles.push(
           <IsometricTile
-            key={`floor-${posKey}`}
+            key={posKey}
             position={position}
             furniture={furniture}
             animal={animal}
@@ -160,46 +163,44 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
   };
 
   return (
-    <div className="relative flex items-center justify-center min-h-[500px] touch-none select-none">
-      <svg 
-        viewBox="0 0 760 820"
-        className="w-full max-w-2xl h-auto"
-        style={{ filter: 'drop-shadow(0 4px 16px rgba(0, 0, 0, 0.1))' }}
-      >
-        {/* Background */}
-        <rect width="760" height="820" fill="#f7f7f8" />
-        
-        {/* Rim hexagons */}
-        <polygon 
-          points={outer.map(p => p.join(',')).join(' ')} 
-          fill="#d5cedf" 
-        />
-        <polygon 
-          points={inner.map(p => p.join(',')).join(' ')} 
-          fill="#ece8f0" 
+    <div className="relative flex items-center justify-center min-h-[500px] touch-none select-none bg-[#FFCECE]">
+      <div className="relative w-full max-w-2xl" style={{ aspectRatio: '760/820' }}>
+        {/* Ground layer - positioned below */}
+        <img 
+          src="/ground.svg" 
+          alt="Ground"
+          className="absolute left-1/2 top-0 pointer-events-none"
+          style={{
+            width: '100%',
+            height: 'auto',
+            transform: 'translate(-50%, 65%) scale(1.7)',
+            transformOrigin: '50% 0%',
+            zIndex: 0
+          }}
         />
         
-        {/* Left wall */}
-        <polygon 
-          points={facePoly('V', 'W', { axis: 'U', value: 0 })}
-          fill="#e4b39e"
+        {/* Background layer */}
+        <div 
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'url(/bg.svg)',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+            backgroundSize: '100% 100%',
+            zIndex: 1
+          }}
         />
         
-        {/* Right wall */}
-        <polygon 
-          points={facePoly('U', 'W', { axis: 'V', value: 0 })}
-          fill="#e4b39e"
-        />
-        
-        {/* Floor */}
-        <polygon 
-          points={facePoly('U', 'V', { axis: 'W', value: 0 })}
-          fill="#c98962"
-        />
-        
-        {/* Tiles with furniture and animals */}
-        {renderTiles()}
-      </svg>
+        {/* Interactive cube */}
+        <svg 
+          viewBox="0 0 760 820"
+          className="absolute inset-0 w-full h-full"
+          style={{ zIndex: 2 }}
+        >
+          {/* Tiles with furniture and animals */}
+          {renderTiles()}
+        </svg>
+      </div>
     </div>
   );
 }
