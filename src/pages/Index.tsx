@@ -18,7 +18,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Header */}
-      <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-lg border-b border-border p-4">
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border p-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Home className="w-6 h-6 text-primary" />
@@ -31,13 +31,11 @@ const Index = () => {
       {/* Main content */}
       <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
         {/* Instructions */}
-        <div className="text-center space-y-2">
-          <p className="text-muted-foreground">
-            {selectedFurniture 
-              ? '👆 Tap a tile to place your furniture' 
-              : '🛍️ Buy furniture to attract adorable visitors!'}
-          </p>
-          {selectedFurniture && (
+        {selectedFurniture && (
+          <div className="text-center space-y-2">
+            <p className="text-muted-foreground">
+              👆 Tap a tile to place your furniture
+            </p>
             <Button 
               variant="outline" 
               onClick={() => setSelectedFurniture(null)}
@@ -45,8 +43,8 @@ const Index = () => {
             >
               Cancel placement
             </Button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Isometric Room */}
         <IsometricRoom
