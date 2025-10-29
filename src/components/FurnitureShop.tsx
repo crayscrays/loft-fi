@@ -35,6 +35,9 @@ export function FurnitureShop({ furniture, currency, selectedFurniture, onSelect
                 <div className="text-2xl">🪑</div>
               </div>
               <h3 className="font-semibold text-sm mb-1 text-center">{item.name}</h3>
+              <div className="text-xs text-muted-foreground text-center mb-1">
+                Size: {item.size.width}×{item.size.height}
+              </div>
               <div className="flex items-center justify-center gap-1 text-xs mb-2">
                 <Coins className="w-3 h-3 text-currency-gold" />
                 <span className="font-bold">{item.cost}</span>

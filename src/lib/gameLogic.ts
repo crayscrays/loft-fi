@@ -9,6 +9,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
     cost: 10, 
     color: '#FF6B6B', 
     attractiveness: 1,
+    size: { width: 1, height: 1 },
     animalHitRates: { 'Fluffy': 5, 'Whiskers': 3, 'Shadow': 1, 'Mittens': 2 }
   },
   { 
@@ -17,6 +18,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
     cost: 20, 
     color: '#4ECDC4', 
     attractiveness: 2,
+    size: { width: 1, height: 1 },
     animalHitRates: { 'Fluffy': 2, 'Whiskers': 5, 'Shadow': 3, 'Mittens': 4 }
   },
   { 
@@ -25,6 +27,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
     cost: 50, 
     color: '#95E1D3', 
     attractiveness: 3,
+    size: { width: 2, height: 1 },
     animalHitRates: { 'Fluffy': 3, 'Whiskers': 2, 'Shadow': 5, 'Mittens': 3 }
   },
   { 
@@ -33,6 +36,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
     cost: 100, 
     color: '#F38181', 
     attractiveness: 4,
+    size: { width: 1, height: 2 },
     animalHitRates: { 'Fluffy': 1, 'Whiskers': 4, 'Shadow': 2, 'Mittens': 5 }
   },
   { 
@@ -41,6 +45,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
     cost: 200, 
     color: '#AA96DA', 
     attractiveness: 5,
+    size: { width: 2, height: 2 },
     animalHitRates: { 'Fluffy': 4, 'Whiskers': 5, 'Shadow': 4, 'Mittens': 5 }
   },
 ];
@@ -131,4 +136,40 @@ export function getIsometricPosition(x: number, y: number, z: number) {
   const isoY = (x + z) * (tileHeight / 2) - y * tileHeight;
   
   return { x: isoX, y: isoY };
+}
+
+export function getOccupiedPositions(furniture: Furniture, basePosition: GridPosition): string[] {
+  const positions: string[] = [];
+  const { width, height } = furniture.size;
+  
+  for (let dx = 0; dx < width; dx++) {
+    for (let dy = 0; dy < height; dy++) {
+      const pos: GridPosition = {
+        x: basePosition.x + dx,
+        y: basePosition.y + dy,
+        z: basePosition.z,
+        face: basePosition.face,
+      };
+      positions.push(getPositionKey(pos));
+    }
+  }
+  
+  return positions;
+}
+
+export function canPlaceFurniture(
+  furniture: Furniture, 
+  position: GridPosition, 
+  placedFurniture: Map<string, Furniture>
+): boolean {
+  const { width, height } = furniture.size;
+  
+  // Check if furniture fits within grid bounds
+  if (position.x + width > GRID_SIZE || position.y + height > GRID_SIZE) {
+    return false;
+  }
+  
+  // Check if all required tiles are free
+  const occupiedPositions = getOccupiedPositions(furniture, position);
+  return occupiedPositions.every(key => !placedFurniture.has(key));
 }

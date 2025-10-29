@@ -12,6 +12,7 @@ const Index = () => {
     setSelectedFurniture,
     purchaseFurniture,
     placeFurniture,
+    removeFurniture,
     availableFurniture,
   } = useGameState();
 
@@ -52,6 +53,7 @@ const Index = () => {
           animals={gameState.animals}
           selectedFurniture={selectedFurniture}
           onTileClick={placeFurniture}
+          onRemoveFurniture={removeFurniture}
         />
 
         {/* Player Inventory */}

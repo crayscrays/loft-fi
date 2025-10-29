@@ -6,7 +6,9 @@ import {
   getAvailableFurniture, 
   calculateAttractiveness, 
   shouldSpawnAnimal, 
-  createAnimalForFurniture 
+  createAnimalForFurniture,
+  canPlaceFurniture,
+  getOccupiedPositions 
 } from '@/lib/gameLogic';
 import { toast } from 'sonner';
 
@@ -150,9 +152,9 @@ export function useGameState() {
     if (!selectedFurniture) return;
     
     setGameState(prev => {
-      const posKey = getPositionKey(position);
-      if (prev.placedFurniture.has(posKey)) {
-        toast.error('Tile already occupied!');
+      // Check if furniture can be placed
+      if (!canPlaceFurniture(selectedFurniture, position, prev.placedFurniture)) {
+        toast.error('Cannot place furniture here!');
         return prev;
       }
 
@@ -166,7 +168,12 @@ export function useGameState() {
       newFurniture.splice(furnitureIndex, 1);
       
       const newPlacedFurniture = new Map(prev.placedFurniture);
-      newPlacedFurniture.set(posKey, { ...selectedFurniture, position });
+      const occupiedPositions = getOccupiedPositions(selectedFurniture, position);
+      
+      // Place furniture on all occupied tiles
+      occupiedPositions.forEach(key => {
+        newPlacedFurniture.set(key, { ...selectedFurniture, position });
+      });
       
       toast.success('Furniture placed!');
       setSelectedFurniture(null);
@@ -179,12 +186,48 @@ export function useGameState() {
     });
   }, [selectedFurniture]);
 
+  const removeFurniture = useCallback((position: GridPosition) => {
+    setGameState(prev => {
+      const posKey = getPositionKey(position);
+      const furniture = prev.placedFurniture.get(posKey);
+      
+      if (!furniture) return prev;
+
+      // Check if animal is visiting this furniture
+      const animalVisiting = prev.animals.find(a => a.furnitureId === furniture.id);
+      if (animalVisiting) {
+        toast.error('Wait for the visitor to leave first!');
+        return prev;
+      }
+
+      const newPlacedFurniture = new Map(prev.placedFurniture);
+      const occupiedPositions = getOccupiedPositions(furniture, furniture.position!);
+      
+      // Remove furniture from all occupied tiles
+      occupiedPositions.forEach(key => {
+        newPlacedFurniture.delete(key);
+      });
+      
+      // Return furniture to inventory (without position)
+      const { position: _, ...furnitureWithoutPosition } = furniture;
+      
+      toast.success('Furniture removed!');
+      
+      return {
+        ...prev,
+        furniture: [...prev.furniture, furnitureWithoutPosition as Furniture],
+        placedFurniture: newPlacedFurniture,
+      };
+    });
+  }, []);
+
   return {
     gameState,
     selectedFurniture,
     setSelectedFurniture,
     purchaseFurniture,
     placeFurniture,
+    removeFurniture,
     availableFurniture: FURNITURE_CATALOG,
   };
 }

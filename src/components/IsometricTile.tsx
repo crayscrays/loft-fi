@@ -6,17 +6,27 @@ interface IsometricTileProps {
   animal?: Animal;
   tilePath: string;
   canPlace: boolean;
+  isBasePosition: boolean; // Only render furniture on base position
   onClick: () => void;
+  onRemove?: () => void;
 }
 
-export function IsometricTile({ position, furniture, animal, tilePath, canPlace, onClick }: IsometricTileProps) {
+export function IsometricTile({ position, furniture, animal, tilePath, canPlace, isBasePosition, onClick, onRemove }: IsometricTileProps) {
   // Calculate center of tile for furniture/animal placement
   const points = tilePath.split(' ').map(p => p.split(',').map(Number));
   const cx = points.reduce((s, p) => s + p[0], 0) / points.length;
   const cy = points.reduce((s, p) => s + p[1], 0) / points.length;
   
+  const handleClick = () => {
+    if (furniture && onRemove) {
+      onRemove();
+    } else {
+      onClick();
+    }
+  };
+  
   return (
-    <g className="cursor-pointer group" onClick={onClick}>
+    <g className="cursor-pointer group" onClick={handleClick}>
       {/* Hover overlay for placeable tiles */}
       {canPlace && (
         <polygon
@@ -27,22 +37,36 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
         />
       )}
       
-      {/* Furniture */}
-      {furniture && (
+      {/* Furniture - only render on base position for multi-tile furniture */}
+      {furniture && isBasePosition && (
         <g className="animate-pop-in">
-          <circle
-            cx={cx}
-            cy={cy}
-            r="20"
+          <rect
+            x={cx - (furniture.size.width * 20)}
+            y={cy - (furniture.size.height * 15)}
+            width={furniture.size.width * 40}
+            height={furniture.size.height * 30}
             fill={furniture.color}
             stroke="hsl(var(--primary))"
             strokeWidth="2"
+            rx="4"
           />
+          {/* Remove indicator on hover */}
+          <text
+            x={cx}
+            y={cy + 5}
+            textAnchor="middle"
+            fontSize="20"
+            fill="white"
+            opacity="0"
+            className="group-hover:opacity-100 transition-opacity pointer-events-none"
+          >
+            ×
+          </text>
         </g>
       )}
       
       {/* Animal */}
-      {animal && (
+      {animal && isBasePosition && (
         <g className="animate-float">
           <circle
             cx={cx}
