@@ -50,16 +50,6 @@ const Index = () => {
             maxHeight: 'calc(100dvh - 106px)'
           }}
         >
-          <img 
-            src="/ground.svg" 
-            alt="Ground"
-            className="absolute left-1/2 top-0 pointer-events-none z-0"
-            style={{
-              width: '100%',
-              transform: 'translate(-50%, 65%) scale(1.70)',
-              transformOrigin: '50% 0%'
-            }}
-          />
           <div 
             className="absolute inset-0 pointer-events-none z-[1]"
             style={{
@@ -106,6 +96,16 @@ const Index = () => {
           </button>
         </div>
         <div className="flex gap-2">
+          <button 
+            onClick={() => setActiveSheet('food')}
+            className="w-[54px] h-[54px] bg-white rounded-[10px] flex items-center justify-center"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M5 11a7 7 0 0 0 14 0H5z"/>
+              <path d="M4 11h16"/>
+              <path d="M7 7h10"/>
+            </svg>
+          </button>
           <button 
             onClick={() => setActiveSheet('build')}
             className="w-[54px] h-[54px] bg-white rounded-[10px] flex items-center justify-center"
@@ -173,6 +173,24 @@ const Index = () => {
           </div>
           <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
             <span className="block mt-1.5 text-xs">Wisdom</span>
+          </div>
+        </div>
+      </BottomSheet>
+
+      <BottomSheet 
+        isOpen={activeSheet === 'food'} 
+        onClose={() => setActiveSheet(null)}
+        title="Food"
+      >
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Kibble</span>
+          </div>
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Wet Food</span>
+          </div>
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Treats</span>
           </div>
         </div>
       </BottomSheet>
