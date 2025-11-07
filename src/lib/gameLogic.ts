@@ -6,6 +6,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'cushion', 
     name: 'Cushion', 
+    description: 'Soft and cozy spot',
     cost: 10, 
     color: '#FF6B6B', 
     attractiveness: 1,
@@ -15,6 +16,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'box', 
     name: 'Box', 
+    description: 'Perfect hiding spot',
     cost: 20, 
     color: '#4ECDC4', 
     attractiveness: 2,
@@ -24,6 +26,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'bed', 
     name: 'Bed', 
+    description: 'Comfy sleeping area',
     cost: 50, 
     color: '#95E1D3', 
     attractiveness: 3,
@@ -33,6 +36,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'tower', 
     name: 'Tower', 
+    description: 'Tall climbing structure',
     cost: 100, 
     color: '#F38181', 
     attractiveness: 4,
@@ -42,6 +46,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'house', 
     name: 'House', 
+    description: 'Spacious private home',
     cost: 200, 
     color: '#AA96DA', 
     attractiveness: 5,
@@ -51,6 +56,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'mat', 
     name: 'Mat', 
+    description: 'Simple resting place',
     cost: 15, 
     color: '#FFB347', 
     attractiveness: 1,
@@ -60,6 +66,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'scratcher', 
     name: 'Scratcher', 
+    description: 'Essential scratching post',
     cost: 35, 
     color: '#8E7CC3', 
     attractiveness: 2,
@@ -69,6 +76,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'tunnel', 
     name: 'Tunnel', 
+    description: 'Fun play tunnel',
     cost: 45, 
     color: '#6ECBCE', 
     attractiveness: 3,
@@ -78,6 +86,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'tree', 
     name: 'Tree', 
+    description: 'Natural climbing tree',
     cost: 120, 
     color: '#77B55A', 
     attractiveness: 4,
@@ -87,6 +96,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'palace', 
     name: 'Palace', 
+    description: 'Luxurious royal palace',
     cost: 250, 
     color: '#E8A87C', 
     attractiveness: 5,
@@ -96,6 +106,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'hammock', 
     name: 'Hammock', 
+    description: 'Relaxing swing bed',
     cost: 60, 
     color: '#C96480', 
     attractiveness: 3,
@@ -105,6 +116,7 @@ export const FURNITURE_CATALOG: Furniture[] = [
   { 
     id: 'perch', 
     name: 'Perch', 
+    description: 'High observation spot',
     cost: 80, 
     color: '#B4A7D6', 
     attractiveness: 3,

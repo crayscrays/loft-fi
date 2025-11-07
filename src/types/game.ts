@@ -8,6 +8,7 @@ export interface GridPosition {
 export interface Furniture {
   id: string;
   name: string;
+  description: string;
   cost: number;
   color: string;
   attractiveness: number;

@@ -19,9 +19,9 @@ export function FurnitureShop({ furniture, currency, selectedFurniture, mode, pl
   };
 
   return (
-    <div className="grid grid-cols-3 gap-2.5">
+    <div className="grid grid-cols-2 gap-2.5">
       {furniture.length === 0 ? (
-        <div className="col-span-3 text-center py-8 text-sm text-muted-foreground">
+        <div className="col-span-2 text-center py-8 text-sm text-muted-foreground">
           No furniture in inventory
         </div>
       ) : (
@@ -31,39 +31,42 @@ export function FurnitureShop({ furniture, currency, selectedFurniture, mode, pl
           const placed = mode === 'owned' && isPlaced(item);
           
           return (
-            <button
+            <Card 
               key={item.id}
-              onClick={() => {
-                if (mode === 'buy' && canAfford) {
-                  onPurchase(item);
-                } else if (mode === 'owned' && !placed) {
-                  onSelect(item);
-                }
-              }}
-              disabled={mode === 'buy' ? !canAfford : placed}
-              className={`bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] ${
-                (mode === 'buy' && canAfford) || (mode === 'owned' && !placed)
-                  ? 'hover:bg-[#f1f1f9] cursor-pointer' 
-                  : 'opacity-50 cursor-not-allowed'
-              } ${isSelected ? 'ring-2 ring-primary' : ''}`}
+              className={`p-3 ${placed ? 'opacity-50' : ''} ${isSelected ? 'ring-2 ring-primary' : ''}`}
             >
               <div 
-                className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
+                className="w-full aspect-square rounded-lg mb-2 flex items-center justify-center"
                 style={{ backgroundColor: item.color }}
               >
-                <div className="text-2xl">🪑</div>
+                <div className="text-3xl">🪑</div>
               </div>
-              <h3 className="text-xs mb-1 font-bungee">{item.name}</h3>
-              <div className="text-[10px] text-muted-foreground mb-1">
-                {item.size.width}×{item.size.height}
+              <h3 className="text-sm mb-1 font-bungee">{item.name}</h3>
+              <p className="text-xs text-muted-foreground mb-2">{item.description}</p>
+              <div className="text-[10px] text-muted-foreground mb-2">
+                Size: {item.size.width}×{item.size.height}
               </div>
-              {mode === 'buy' && (
-                <div className="flex items-center justify-center gap-1 text-xs">
-                  <Coins className="w-3 h-3 text-[#6656f6]" />
-                  <span className="font-bold">{item.cost}</span>
-                </div>
+              {mode === 'buy' ? (
+                <Button
+                  onClick={() => canAfford && onPurchase(item)}
+                  disabled={!canAfford}
+                  className="w-full"
+                  size="sm"
+                >
+                  <Coins className="w-3 h-3 mr-1" />
+                  {item.cost}
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => !placed && onSelect(item)}
+                  disabled={placed}
+                  className="w-full"
+                  size="sm"
+                >
+                  {placed ? 'Placed' : 'Place Item'}
+                </Button>
               )}
-            </button>
+            </Card>
           );
         })
       )}
