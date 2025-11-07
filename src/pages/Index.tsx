@@ -296,11 +296,10 @@ const Index = () => {
                 return (
                   <button
                     key={item.id}
-                    onClick={() => !isPlaced && setSelectedFurniture(item)}
-                    disabled={isPlaced}
+                    onClick={() => setSelectedFurniture(item)}
                     className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all hover:bg-[#f1f1f9] cursor-pointer ${
                       isSelected ? 'ring-2 ring-[#6656f6]' : ''
-                    } ${isPlaced ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    } ${isPlaced ? 'opacity-50' : ''}`}
                   >
                     <div 
                       className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
@@ -349,12 +348,22 @@ const Index = () => {
               </p>
             </div>
 
-            {/* Place Button */}
+            {/* Place/Remove Button */}
             <button
               onClick={() => {
                 if (selectedFurniture) {
-                  setActiveSheet(null);
-                  setBuildView('main');
+                  const isPlaced = Array.from(gameState.placedFurniture.entries()).find(([_, placed]) => placed.id === selectedFurniture.id);
+                  if (isPlaced) {
+                    // Remove the furniture
+                    const [posKey] = isPlaced;
+                    const [x, y, z] = posKey.split(',').map(Number);
+                    removeFurniture({ x, y, z });
+                    setSelectedFurniture(null);
+                  } else {
+                    // Place the furniture
+                    setActiveSheet(null);
+                    setBuildView('main');
+                  }
                 }
               }}
               disabled={!selectedFurniture}
@@ -364,7 +373,11 @@ const Index = () => {
                   : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
               }`}
             >
-              {!selectedFurniture ? 'SELECT AN ITEM' : 'PLACE ITEM'}
+              {!selectedFurniture 
+                ? 'SELECT AN ITEM' 
+                : Array.from(gameState.placedFurniture.values()).some(placed => placed.id === selectedFurniture.id)
+                  ? 'REMOVE'
+                  : 'PLACE ITEM'}
             </button>
           </div>
         )}
