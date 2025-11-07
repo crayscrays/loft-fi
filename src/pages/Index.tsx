@@ -77,16 +77,12 @@ const Index = () => {
               selectedFurniture={selectedFurniture}
               previewPosition={previewPosition}
               onTileClick={(position) => {
-                if (selectedFurniture) {
+                if (selectedFurniture && !previewPosition) {
                   setPreviewPosition(position);
                   setShowPlacementConfirm(true);
                 }
               }}
-              onTileHover={(position) => {
-                if (selectedFurniture) {
-                  setPreviewPosition(position);
-                }
-              }}
+              onTileHover={() => {}}
               onRemoveFurniture={removeFurniture}
             />
           </div>
@@ -381,6 +377,7 @@ const Index = () => {
         onClose={() => {
           setShowPlacementConfirm(false);
           setPreviewPosition(null);
+          setSelectedFurniture(null);
         }}
         title="Confirm Placement"
       >
@@ -419,7 +416,7 @@ const Index = () => {
               }}
               className="h-11 rounded-[10px] font-bungee text-xs uppercase bg-[#6656f6] text-white hover:bg-[#5545e5] transition-colors"
             >
-              CONFIRM
+              PLACE
             </button>
           </div>
         </div>

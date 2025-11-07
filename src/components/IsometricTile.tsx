@@ -32,7 +32,6 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
     <g 
       className="cursor-pointer group" 
       onClick={handleClick}
-      onMouseEnter={onHover}
     >
       {/* Hover overlay for placeable tiles */}
       {canPlace && (
