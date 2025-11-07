@@ -23,7 +23,7 @@ const Index = () => {
   const [selectedBuyItem, setSelectedBuyItem] = useState<Furniture | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
 
-  const ITEMS_PER_PAGE = 4;
+  const ITEMS_PER_PAGE = 6;
   const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
   const paginatedItems = availableFurniture.slice(
     currentPage * ITEMS_PER_PAGE,
@@ -191,9 +191,9 @@ const Index = () => {
             </button>
           </div>
         ) : buildView === 'buy' ? (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {/* Items Grid */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-2">
               {paginatedItems.map((item) => {
                 const canAfford = gameState.currency >= item.cost;
                 const isSelected = selectedBuyItem?.id === item.id;
@@ -203,21 +203,21 @@ const Index = () => {
                     key={item.id}
                     onClick={() => canAfford && setSelectedBuyItem(item)}
                     disabled={!canAfford}
-                    className={`bg-[#f7f7fb] rounded-[10px] p-4 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all ${
+                    className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all ${
                       canAfford
                         ? 'hover:bg-[#f1f1f9] cursor-pointer' 
                         : 'opacity-50 cursor-not-allowed'
                     } ${isSelected ? 'ring-2 ring-[#6656f6]' : ''}`}
                   >
                     <div 
-                      className="w-full aspect-square rounded-lg mb-2 flex items-center justify-center"
+                      className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
                       style={{ backgroundColor: item.color }}
                     >
-                      <div className="text-3xl">🪑</div>
+                      <div className="text-2xl">🪑</div>
                     </div>
-                    <h3 className="text-xs mb-2 font-bungee uppercase">{item.name}</h3>
-                    <div className="flex items-center justify-center gap-1 text-xs">
-                      <Sparkles className="w-3 h-3 text-[#6656f6]" />
+                    <h3 className="text-[10px] mb-1 font-bungee uppercase leading-tight">{item.name}</h3>
+                    <div className="flex items-center justify-center gap-1 text-[10px]">
+                      <Sparkles className="w-2.5 h-2.5 text-[#6656f6]" />
                       <span className="font-bold">{item.cost}</span>
                     </div>
                   </button>
@@ -233,9 +233,9 @@ const Index = () => {
                   disabled={currentPage === 0}
                   className="p-1 disabled:opacity-30"
                 >
-                  <ChevronLeft className="w-5 h-5" />
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-sm font-bold">
+                <span className="text-xs font-bold">
                   {currentPage + 1}/{totalPages}
                 </span>
                 <button
@@ -243,15 +243,15 @@ const Index = () => {
                   disabled={currentPage === totalPages - 1}
                   className="p-1 disabled:opacity-30"
                 >
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             )}
 
             {/* Description */}
-            <div className="bg-[#f7f7fb] rounded-[10px] p-4 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[80px]">
-              <h3 className="text-xs font-bungee uppercase mb-2">DESCRIPTION</h3>
-              <p className="text-xs text-muted-foreground">
+            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[60px]">
+              <h3 className="text-[10px] font-bungee uppercase mb-1.5">DESCRIPTION</h3>
+              <p className="text-[10px] text-muted-foreground">
                 {selectedBuyItem ? selectedBuyItem.name : 'select an item'}
               </p>
             </div>
@@ -265,7 +265,7 @@ const Index = () => {
                 }
               }}
               disabled={!selectedBuyItem || (selectedBuyItem && gameState.currency < selectedBuyItem.cost)}
-              className={`w-full h-12 rounded-[10px] font-bungee text-sm uppercase transition-colors ${
+              className={`w-full h-11 rounded-[10px] font-bungee text-xs uppercase transition-colors ${
                 selectedBuyItem && gameState.currency >= selectedBuyItem.cost
                   ? 'bg-[#6656f6] text-white hover:bg-[#5545e5]'
                   : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
