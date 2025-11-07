@@ -24,17 +24,21 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
 
   return (
     <div 
-      className={`fixed inset-0 z-50 flex items-start justify-center transition-all duration-300 ${
+      className={`fixed inset-0 z-50 flex items-start justify-center ${
         isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
-      style={{ background: 'rgba(0,0,0,0.15)' }}
+      style={{ 
+        background: 'rgba(0,0,0,0.15)',
+        transition: 'opacity 250ms cubic-bezier(0.4, 0, 0.2, 1)'
+      }}
       onClick={onClose}
     >
       <div 
-        className={`w-full max-w-[520px] mx-4 bg-white rounded-[10px] transition-all duration-300 ease-out ${
+        className={`w-full max-w-[520px] mx-4 bg-white rounded-[10px] ${
           isOpen ? 'translate-y-[72px] opacity-100' : 'translate-y-[40px] opacity-0'
         }`}
-        style={{ 
+        style={{
+          transition: 'all 250ms cubic-bezier(0.34, 1.56, 0.64, 1)',
           paddingBottom: 'max(20px, env(safe-area-inset-bottom))'
         }}
         onClick={(e) => e.stopPropagation()}
