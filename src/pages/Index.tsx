@@ -3,7 +3,8 @@ import { IsometricRoom } from '@/components/IsometricRoom';
 import { FurnitureShop } from '@/components/FurnitureShop';
 import { BottomSheet } from '@/components/BottomSheet';
 import { useGameState } from '@/hooks/useGameState';
-import { Menu, Sparkles, ListOrdered } from 'lucide-react';
+import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Furniture } from '@/types/game';
 
 const Index = () => {
   const {
@@ -19,6 +20,15 @@ const Index = () => {
   const [activeSheet, setActiveSheet] = useState<string | null>(null);
   const [buildView, setBuildView] = useState<'main' | 'owned' | 'buy'>('main');
   const [slideDirection, setSlideDirection] = useState<'forward' | 'backward'>('forward');
+  const [selectedBuyItem, setSelectedBuyItem] = useState<Furniture | null>(null);
+  const [currentPage, setCurrentPage] = useState(0);
+
+  const ITEMS_PER_PAGE = 4;
+  const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
+  const paginatedItems = availableFurniture.slice(
+    currentPage * ITEMS_PER_PAGE,
+    (currentPage + 1) * ITEMS_PER_PAGE
+  );
 
   return (
     <div className="min-h-screen bg-background overflow-hidden font-bungee">
@@ -151,8 +161,10 @@ const Index = () => {
         onBack={buildView !== 'main' ? () => {
           setSlideDirection('backward');
           setBuildView('main');
+          setSelectedBuyItem(null);
+          setCurrentPage(0);
         } : undefined}
-        title="Build"
+        title={buildView === 'buy' ? 'Buy New Furniture' : 'Build'}
         slideDirection={slideDirection}
       >
         {buildView === 'main' ? (
@@ -178,12 +190,98 @@ const Index = () => {
               <span className="block text-sm font-bungee">BUY<br/>NEW ITEM</span>
             </button>
           </div>
+        ) : buildView === 'buy' ? (
+          <div className="space-y-4">
+            {/* Items Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {paginatedItems.map((item) => {
+                const canAfford = gameState.currency >= item.cost;
+                const isSelected = selectedBuyItem?.id === item.id;
+                
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => canAfford && setSelectedBuyItem(item)}
+                    disabled={!canAfford}
+                    className={`bg-[#f7f7fb] rounded-[10px] p-4 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all ${
+                      canAfford
+                        ? 'hover:bg-[#f1f1f9] cursor-pointer' 
+                        : 'opacity-50 cursor-not-allowed'
+                    } ${isSelected ? 'ring-2 ring-[#6656f6]' : ''}`}
+                  >
+                    <div 
+                      className="w-full aspect-square rounded-lg mb-2 flex items-center justify-center"
+                      style={{ backgroundColor: item.color }}
+                    >
+                      <div className="text-3xl">🪑</div>
+                    </div>
+                    <h3 className="text-xs mb-2 font-bungee uppercase">{item.name}</h3>
+                    <div className="flex items-center justify-center gap-1 text-xs">
+                      <Sparkles className="w-3 h-3 text-[#6656f6]" />
+                      <span className="font-bold">{item.cost}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                  disabled={currentPage === 0}
+                  className="p-1 disabled:opacity-30"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <span className="text-sm font-bold">
+                  {currentPage + 1}/{totalPages}
+                </span>
+                <button
+                  onClick={() => setCurrentPage(Math.min(totalPages - 1, currentPage + 1))}
+                  disabled={currentPage === totalPages - 1}
+                  className="p-1 disabled:opacity-30"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            {/* Description */}
+            <div className="bg-[#f7f7fb] rounded-[10px] p-4 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[80px]">
+              <h3 className="text-xs font-bungee uppercase mb-2">DESCRIPTION</h3>
+              <p className="text-xs text-muted-foreground">
+                {selectedBuyItem ? selectedBuyItem.name : 'select an item'}
+              </p>
+            </div>
+
+            {/* Buy Button */}
+            <button
+              onClick={() => {
+                if (selectedBuyItem) {
+                  purchaseFurniture(selectedBuyItem);
+                  setSelectedBuyItem(null);
+                }
+              }}
+              disabled={!selectedBuyItem || (selectedBuyItem && gameState.currency < selectedBuyItem.cost)}
+              className={`w-full h-12 rounded-[10px] font-bungee text-sm uppercase transition-colors ${
+                selectedBuyItem && gameState.currency >= selectedBuyItem.cost
+                  ? 'bg-[#6656f6] text-white hover:bg-[#5545e5]'
+                  : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
+              }`}
+            >
+              {selectedBuyItem && gameState.currency >= selectedBuyItem.cost
+                ? `BUY FOR ${selectedBuyItem.cost}`
+                : 'SELECT AN ITEM'}
+            </button>
+          </div>
         ) : (
           <FurnitureShop
-            furniture={buildView === 'buy' ? availableFurniture : gameState.furniture}
+            furniture={gameState.furniture}
             currency={gameState.currency}
             selectedFurniture={selectedFurniture}
-            mode={buildView}
+            mode="owned"
             placedFurniture={gameState.placedFurniture}
             onSelect={(furniture) => {
               setSelectedFurniture(furniture);
