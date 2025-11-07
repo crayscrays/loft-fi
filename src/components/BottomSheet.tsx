@@ -84,8 +84,8 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
             <div 
               className={`absolute inset-0 p-4 ${
                 slideDirection === 'forward' 
-                  ? 'animate-slide-out-to-left' 
-                  : 'animate-slide-out-to-right'
+                  ? 'animate-slide-out-to-top' 
+                  : 'animate-slide-out-to-bottom'
               }`}
             >
               {prevChildren}
@@ -95,8 +95,8 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
             key={title}
             className={`${
               slideDirection === 'forward' 
-                ? 'animate-slide-in-from-right' 
-                : 'animate-slide-in-from-left'
+                ? 'animate-slide-in-from-top' 
+                : 'animate-slide-in-from-bottom'
             }`}
           >
             {children}

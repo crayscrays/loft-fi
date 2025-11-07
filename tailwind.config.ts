@@ -97,21 +97,21 @@ export default {
           "0%": { transform: "scale(0)", opacity: "0" },
           "100%": { transform: "scale(1)", opacity: "1" },
         },
-        "slide-in-from-right": {
-          "0%": { transform: "translateX(100%)" },
-          "100%": { transform: "translateX(0)" },
+        "slide-in-from-top": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(0)" },
         },
-        "slide-in-from-left": {
-          "0%": { transform: "translateX(-100%)" },
-          "100%": { transform: "translateX(0)" },
+        "slide-in-from-bottom": {
+          "0%": { transform: "translateY(100%)" },
+          "100%": { transform: "translateY(0)" },
         },
-        "slide-out-to-left": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-100%)" },
+        "slide-out-to-top": {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(-100%)" },
         },
-        "slide-out-to-right": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(100%)" },
+        "slide-out-to-bottom": {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(100%)" },
         },
       },
       animation: {
@@ -120,10 +120,10 @@ export default {
         "float": "float 3s ease-in-out infinite",
         "coin-drop": "coin-drop 0.6s ease-out",
         "pop-in": "pop-in 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
-        "slide-in-from-right": "slide-in-from-right 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
-        "slide-in-from-left": "slide-in-from-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
-        "slide-out-to-left": "slide-out-to-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
-        "slide-out-to-right": "slide-out-to-right 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        "slide-in-from-top": "slide-in-from-top 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        "slide-in-from-bottom": "slide-in-from-bottom 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        "slide-out-to-top": "slide-out-to-top 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        "slide-out-to-bottom": "slide-out-to-bottom 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
       },
     },
   },
