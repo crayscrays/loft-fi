@@ -105,6 +105,14 @@ export default {
           "0%": { transform: "translateX(-100%)" },
           "100%": { transform: "translateX(0)" },
         },
+        "slide-out-to-left": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
+        "slide-out-to-right": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(100%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -114,6 +122,8 @@ export default {
         "pop-in": "pop-in 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
         "slide-in-from-right": "slide-in-from-right 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
         "slide-in-from-left": "slide-in-from-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        "slide-out-to-left": "slide-out-to-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        "slide-out-to-right": "slide-out-to-right 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
       },
     },
   },

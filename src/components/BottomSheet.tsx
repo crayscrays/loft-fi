@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { X, ArrowLeft } from 'lucide-react';
 
 interface BottomSheetProps {
@@ -11,6 +11,9 @@ interface BottomSheetProps {
 }
 
 export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward' }: BottomSheetProps) {
+  const [prevChildren, setPrevChildren] = useState<ReactNode>(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -21,6 +24,17 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
       document.body.style.overflow = '';
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (title) {
+      setPrevChildren(children);
+      setIsTransitioning(true);
+      const timer = setTimeout(() => {
+        setIsTransitioning(false);
+      }, 350);
+      return () => clearTimeout(timer);
+    }
+  }, [title]);
 
   return (
     <div 
@@ -63,6 +77,17 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
           </button>
         </div>
         <div className="p-4 overflow-hidden relative">
+          {isTransitioning && prevChildren && (
+            <div 
+              className={`absolute inset-0 p-4 ${
+                slideDirection === 'forward' 
+                  ? 'animate-slide-out-to-left' 
+                  : 'animate-slide-out-to-right'
+              }`}
+            >
+              {prevChildren}
+            </div>
+          )}
           <div 
             key={title}
             className={`${
