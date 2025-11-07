@@ -175,7 +175,7 @@ const Index = () => {
         } : undefined}
         title={buildView === 'buy' ? 'Buy New Furniture' : buildView === 'owned' && selectedFurniture ? 'Owned Item' : 'Build'}
         slideDirection={slideDirection}
-        noAnimation={false}
+        noAnimation={true}
       >
         {buildView === 'main' ? (
           <div className="grid grid-cols-2 gap-4">
