@@ -17,6 +17,7 @@ const Index = () => {
   } = useGameState();
 
   const [activeSheet, setActiveSheet] = useState<string | null>(null);
+  const [buildView, setBuildView] = useState<'main' | 'owned' | 'buy'>('main');
 
   return (
     <div className="min-h-screen bg-background overflow-hidden font-bungee">
@@ -142,21 +143,56 @@ const Index = () => {
 
       <BottomSheet 
         isOpen={activeSheet === 'build'} 
-        onClose={() => setActiveSheet(null)}
+        onClose={() => {
+          setActiveSheet(null);
+          setBuildView('main');
+        }}
         title="Build"
       >
-        <FurnitureShop
-          furniture={availableFurniture}
-          currency={gameState.currency}
-          selectedFurniture={selectedFurniture}
-          onSelect={(furniture) => {
-            setSelectedFurniture(furniture);
-            setActiveSheet(null);
-          }}
-          onPurchase={(furniture) => {
-            purchaseFurniture(furniture);
-          }}
-        />
+        {buildView === 'main' ? (
+          <div className="grid grid-cols-2 gap-4">
+            <button
+              onClick={() => setBuildView('owned')}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px]"
+            >
+              <div className="text-3xl mb-2">📦</div>
+              <span className="block text-sm font-bungee">OWNED<br/>ITEM</span>
+            </button>
+            <button
+              onClick={() => setBuildView('buy')}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px]"
+            >
+              <div className="text-3xl mb-2">✨</div>
+              <span className="block text-sm font-bungee">BUY<br/>NEW ITEM</span>
+            </button>
+          </div>
+        ) : (
+          <div>
+            <button
+              onClick={() => setBuildView('main')}
+              className="mb-3 p-2 hover:bg-black/5 rounded-lg transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <FurnitureShop
+              furniture={buildView === 'buy' ? availableFurniture : gameState.furniture}
+              currency={gameState.currency}
+              selectedFurniture={selectedFurniture}
+              mode={buildView}
+              placedFurniture={gameState.placedFurniture}
+              onSelect={(furniture) => {
+                setSelectedFurniture(furniture);
+                setActiveSheet(null);
+                setBuildView('main');
+              }}
+              onPurchase={(furniture) => {
+                purchaseFurniture(furniture);
+              }}
+            />
+          </div>
+        )}
       </BottomSheet>
 
       <BottomSheet 
