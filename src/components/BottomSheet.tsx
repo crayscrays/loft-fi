@@ -23,15 +23,15 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children }: Bottom
 
   return (
     <div 
-      className={`fixed inset-0 z-50 flex items-end transition-all duration-300 ${
+      className={`fixed inset-0 z-50 flex items-start justify-center transition-all duration-300 ${
         isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
-      style={{ background: 'rgba(0,0,0,0.35)' }}
+      style={{ background: 'rgba(0,0,0,0.15)' }}
       onClick={onClose}
     >
       <div 
-        className={`w-full max-w-[520px] mx-auto mb-[10px] bg-white rounded-t-[10px] transition-transform duration-300 ease-out ${
-          isOpen ? 'translate-y-0' : 'translate-y-full'
+        className={`w-full max-w-[520px] mx-4 bg-white rounded-[10px] transition-all duration-300 ease-out ${
+          isOpen ? 'translate-y-[72px] opacity-100' : 'translate-y-[40px] opacity-0'
         }`}
         style={{ 
           paddingBottom: 'max(20px, env(safe-area-inset-bottom))'
@@ -57,7 +57,7 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children }: Bottom
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4">
+        <div className="p-4 transition-all duration-300">
           {children}
         </div>
       </div>
