@@ -9,9 +9,10 @@ interface BottomSheetProps {
   children: ReactNode;
   slideDirection?: 'forward' | 'backward';
   noOverlay?: boolean;
+  noAnimation?: boolean;
 }
 
-export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward', noOverlay = false }: BottomSheetProps) {
+export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward', noOverlay = false, noAnimation = false }: BottomSheetProps) {
   const [prevChildren, setPrevChildren] = useState<ReactNode>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
@@ -81,7 +82,7 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
           </button>
         </div>
         <div className="p-4 overflow-hidden relative">
-          {isTransitioning && prevChildren && (
+          {!noAnimation && isTransitioning && prevChildren && (
             <div 
               className={`absolute inset-0 p-4 ${
                 slideDirection === 'forward' 
@@ -95,9 +96,9 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
           <div 
             key={title}
             className={`${
-              slideDirection === 'forward' 
+              !noAnimation && (slideDirection === 'forward' 
                 ? 'animate-slide-in-from-top' 
-                : 'animate-slide-in-from-bottom'
+                : 'animate-slide-in-from-bottom')
             }`}
           >
             {children}
