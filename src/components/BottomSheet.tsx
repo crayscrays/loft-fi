@@ -7,9 +7,10 @@ interface BottomSheetProps {
   onBack?: () => void;
   title: string;
   children: ReactNode;
+  slideDirection?: 'forward' | 'backward';
 }
 
-export function BottomSheet({ isOpen, onClose, onBack, title, children }: BottomSheetProps) {
+export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward' }: BottomSheetProps) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -57,8 +58,17 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children }: Bottom
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4 transition-all duration-300">
-          {children}
+        <div className="p-4 overflow-hidden">
+          <div 
+            key={title}
+            className={`transition-all duration-300 ${
+              slideDirection === 'forward' 
+                ? 'animate-slide-in-from-right' 
+                : 'animate-slide-in-from-left'
+            }`}
+          >
+            {children}
+          </div>
         </div>
       </div>
     </div>

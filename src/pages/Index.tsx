@@ -18,6 +18,7 @@ const Index = () => {
 
   const [activeSheet, setActiveSheet] = useState<string | null>(null);
   const [buildView, setBuildView] = useState<'main' | 'owned' | 'buy'>('main');
+  const [slideDirection, setSlideDirection] = useState<'forward' | 'backward'>('forward');
 
   return (
     <div className="min-h-screen bg-background overflow-hidden font-bungee">
@@ -147,20 +148,30 @@ const Index = () => {
           setActiveSheet(null);
           setBuildView('main');
         }}
-        onBack={buildView !== 'main' ? () => setBuildView('main') : undefined}
+        onBack={buildView !== 'main' ? () => {
+          setSlideDirection('backward');
+          setBuildView('main');
+        } : undefined}
         title="Build"
+        slideDirection={slideDirection}
       >
         {buildView === 'main' ? (
           <div className="grid grid-cols-2 gap-4">
             <button
-              onClick={() => setBuildView('owned')}
+              onClick={() => {
+                setSlideDirection('forward');
+                setBuildView('owned');
+              }}
               className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
             >
               <div className="text-3xl mb-2">📦</div>
               <span className="block text-sm font-bungee">OWNED<br/>ITEM</span>
             </button>
             <button
-              onClick={() => setBuildView('buy')}
+              onClick={() => {
+                setSlideDirection('forward');
+                setBuildView('buy');
+              }}
               className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
             >
               <div className="text-3xl mb-2">✨</div>
