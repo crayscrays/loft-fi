@@ -173,7 +173,7 @@ const Index = () => {
           setSelectedBuyItem(null);
           setCurrentPage(0);
         } : undefined}
-        title={buildView === 'buy' ? 'Buy New Furniture' : buildView === 'owned' && selectedFurniture ? 'Owned Item' : 'Build'}
+        title={buildView === 'buy' ? 'Buy New Furniture' : buildView === 'owned' ? 'Owned Item' : 'Build'}
         slideDirection={slideDirection}
         noAnimation={false}
       >
