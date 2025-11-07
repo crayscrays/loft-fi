@@ -79,7 +79,7 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4 overflow-hidden relative">
+        <div className="p-4 overflow-hidden relative" style={{ paddingBottom: 'max(16px, env(safe-area-inset-bottom))' }}>
           {isTransitioning && prevChildren && (
             <div 
               className={`absolute inset-0 p-4 ${

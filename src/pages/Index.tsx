@@ -246,9 +246,9 @@ const Index = () => {
             )}
 
             {/* Description */}
-            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[60px] text-center">
+            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[70px] flex flex-col items-center justify-center text-center">
               <h3 className="text-[10px] font-bungee uppercase mb-1.5">DESCRIPTION</h3>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-[10px] text-muted-foreground leading-relaxed">
                 {selectedBuyItem ? selectedBuyItem.name : 'select an item'}
               </p>
             </div>
