@@ -62,10 +62,10 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4 overflow-hidden">
+        <div className="p-4 overflow-hidden relative">
           <div 
             key={title}
-            className={`transition-all duration-300 ${
+            className={`${
               slideDirection === 'forward' 
                 ? 'animate-slide-in-from-right' 
                 : 'animate-slide-in-from-left'
