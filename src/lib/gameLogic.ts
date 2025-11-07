@@ -48,6 +48,69 @@ export const FURNITURE_CATALOG: Furniture[] = [
     size: { width: 2, height: 2 },
     animalHitRates: { 'Fluffy': 4, 'Whiskers': 5, 'Shadow': 4, 'Mittens': 5 }
   },
+  { 
+    id: 'mat', 
+    name: 'Mat', 
+    cost: 15, 
+    color: '#FFB347', 
+    attractiveness: 1,
+    size: { width: 1, height: 1 },
+    animalHitRates: { 'Fluffy': 4, 'Whiskers': 2, 'Shadow': 2, 'Mittens': 3 }
+  },
+  { 
+    id: 'scratcher', 
+    name: 'Scratcher', 
+    cost: 35, 
+    color: '#8E7CC3', 
+    attractiveness: 2,
+    size: { width: 1, height: 1 },
+    animalHitRates: { 'Fluffy': 3, 'Whiskers': 4, 'Shadow': 1, 'Mittens': 5 }
+  },
+  { 
+    id: 'tunnel', 
+    name: 'Tunnel', 
+    cost: 45, 
+    color: '#6ECBCE', 
+    attractiveness: 3,
+    size: { width: 2, height: 1 },
+    animalHitRates: { 'Fluffy': 2, 'Whiskers': 3, 'Shadow': 5, 'Mittens': 2 }
+  },
+  { 
+    id: 'tree', 
+    name: 'Tree', 
+    cost: 120, 
+    color: '#77B55A', 
+    attractiveness: 4,
+    size: { width: 1, height: 2 },
+    animalHitRates: { 'Fluffy': 2, 'Whiskers': 5, 'Shadow': 1, 'Mittens': 4 }
+  },
+  { 
+    id: 'palace', 
+    name: 'Palace', 
+    cost: 250, 
+    color: '#E8A87C', 
+    attractiveness: 5,
+    size: { width: 2, height: 2 },
+    animalHitRates: { 'Fluffy': 5, 'Whiskers': 4, 'Shadow': 3, 'Mittens': 5 }
+  },
+  { 
+    id: 'hammock', 
+    name: 'Hammock', 
+    cost: 60, 
+    color: '#C96480', 
+    attractiveness: 3,
+    size: { width: 2, height: 1 },
+    animalHitRates: { 'Fluffy': 4, 'Whiskers': 3, 'Shadow': 2, 'Mittens': 3 }
+  },
+  { 
+    id: 'perch', 
+    name: 'Perch', 
+    cost: 80, 
+    color: '#B4A7D6', 
+    attractiveness: 3,
+    size: { width: 1, height: 1 },
+    animalHitRates: { 'Fluffy': 1, 'Whiskers': 4, 'Shadow': 3, 'Mittens': 2 }
+  },
 ];
 
 export const ANIMAL_TYPES = [

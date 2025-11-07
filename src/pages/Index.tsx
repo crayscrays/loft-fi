@@ -201,13 +201,10 @@ const Index = () => {
                 return (
                   <button
                     key={item.id}
-                    onClick={() => canAfford && setSelectedBuyItem(item)}
-                    disabled={!canAfford}
-                    className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all ${
-                      canAfford
-                        ? 'hover:bg-[#f1f1f9] cursor-pointer' 
-                        : 'opacity-50 cursor-not-allowed'
-                    } ${isSelected ? 'ring-2 ring-[#6656f6]' : ''}`}
+                    onClick={() => setSelectedBuyItem(item)}
+                    className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all hover:bg-[#f1f1f9] cursor-pointer ${
+                      isSelected ? 'ring-2 ring-[#6656f6]' : ''
+                    }`}
                   >
                     <div 
                       className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
@@ -249,7 +246,7 @@ const Index = () => {
             )}
 
             {/* Description */}
-            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[60px]">
+            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[60px] text-center">
               <h3 className="text-[10px] font-bungee uppercase mb-1.5">DESCRIPTION</h3>
               <p className="text-[10px] text-muted-foreground">
                 {selectedBuyItem ? selectedBuyItem.name : 'select an item'}
@@ -259,7 +256,7 @@ const Index = () => {
             {/* Buy Button */}
             <button
               onClick={() => {
-                if (selectedBuyItem) {
+                if (selectedBuyItem && gameState.currency >= selectedBuyItem.cost) {
                   purchaseFurniture(selectedBuyItem);
                   setSelectedBuyItem(null);
                 }
@@ -271,9 +268,11 @@ const Index = () => {
                   : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
               }`}
             >
-              {selectedBuyItem && gameState.currency >= selectedBuyItem.cost
-                ? `BUY FOR ${selectedBuyItem.cost}`
-                : 'SELECT AN ITEM'}
+              {!selectedBuyItem 
+                ? 'SELECT AN ITEM'
+                : gameState.currency >= selectedBuyItem.cost
+                  ? `BUY FOR ${selectedBuyItem.cost}`
+                  : 'INSUFFICIENT FUNDS'}
             </button>
           </div>
         ) : (
