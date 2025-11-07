@@ -77,7 +77,7 @@ const Index = () => {
               selectedFurniture={selectedFurniture}
               previewPosition={previewPosition}
               onTileClick={(position) => {
-                if (selectedFurniture && !previewPosition) {
+                if (selectedFurniture) {
                   setPreviewPosition(position);
                   setShowPlacementConfirm(true);
                 }
