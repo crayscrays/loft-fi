@@ -380,6 +380,7 @@ const Index = () => {
           setSelectedFurniture(null);
         }}
         title="Confirm Placement"
+        noOverlay={true}
       >
         <div className="space-y-4">
           <div className="bg-[#f7f7fb] rounded-[10px] p-4 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] text-center">

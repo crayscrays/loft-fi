@@ -8,9 +8,10 @@ interface BottomSheetProps {
   title: string;
   children: ReactNode;
   slideDirection?: 'forward' | 'backward';
+  noOverlay?: boolean;
 }
 
-export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward' }: BottomSheetProps) {
+export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward', noOverlay = false }: BottomSheetProps) {
   const [prevChildren, setPrevChildren] = useState<ReactNode>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
@@ -45,7 +46,7 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
         isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
       style={{ 
-        background: 'rgba(0,0,0,0.15)',
+        background: noOverlay ? 'transparent' : 'rgba(0,0,0,0.15)',
         transition: 'opacity 250ms cubic-bezier(0.4, 0, 0.2, 1)'
       }}
       onClick={onClose}
