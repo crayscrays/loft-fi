@@ -3,7 +3,7 @@ import { IsometricRoom } from '@/components/IsometricRoom';
 import { FurnitureShop } from '@/components/FurnitureShop';
 import { BottomSheet } from '@/components/BottomSheet';
 import { useGameState } from '@/hooks/useGameState';
-import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight, Check, X } from 'lucide-react';
 import { Furniture, GridPosition } from '@/types/game';
 
 const Index = () => {
@@ -375,33 +375,33 @@ const Index = () => {
       {/* Placement Confirmation Buttons */}
       {showPlacementConfirm && (
         <div 
-          className="fixed left-0 right-0 z-50 px-4 pb-safe"
+          className="fixed left-0 right-0 z-50 px-4 pb-safe animate-scale-in"
           style={{
             bottom: 'calc(78px + env(safe-area-inset-bottom))'
           }}
         >
-          <div className="flex gap-3 max-w-md mx-auto">
+          <div className="flex gap-2 max-w-md mx-auto justify-center">
             <button
               onClick={() => {
                 setShowPlacementConfirm(false);
                 setPreviewPosition(null);
                 setSelectedFurniture(null);
               }}
-              className="flex-1 h-12 rounded-[10px] font-bungee text-sm uppercase bg-white/95 backdrop-blur-sm text-foreground hover:bg-white shadow-lg transition-all"
+              className="w-12 h-12 rounded-full bg-white/95 backdrop-blur-sm text-foreground hover:bg-white shadow-lg transition-all flex items-center justify-center"
             >
-              CANCEL
+              <X className="w-6 h-6" strokeWidth={2.5} />
             </button>
             <button
               onClick={() => {
                 if (previewPosition) {
                   placeFurniture(previewPosition);
+                  setShowPlacementConfirm(false);
+                  setPreviewPosition(null);
                 }
-                setShowPlacementConfirm(false);
-                setPreviewPosition(null);
               }}
-              className="flex-1 h-12 rounded-[10px] font-bungee text-sm uppercase bg-[#6656f6] text-white hover:bg-[#5545e5] shadow-lg transition-all"
+              className="w-12 h-12 rounded-full bg-[#6656f6] text-white hover:bg-[#5545e5] shadow-lg transition-all flex items-center justify-center"
             >
-              PLACE HERE
+              <Check className="w-6 h-6" strokeWidth={2.5} />
             </button>
           </div>
         </div>
