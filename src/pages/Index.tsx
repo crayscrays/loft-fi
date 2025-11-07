@@ -372,38 +372,22 @@ const Index = () => {
         )}
       </BottomSheet>
 
-      <BottomSheet 
-        isOpen={showPlacementConfirm}
-        onClose={() => {
-          setShowPlacementConfirm(false);
-          setPreviewPosition(null);
-          setSelectedFurniture(null);
-        }}
-        title="Confirm Placement"
-        noOverlay={true}
-      >
-        <div className="space-y-4">
-          <div className="bg-[#f7f7fb] rounded-[10px] p-4 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] text-center">
-            <p className="text-sm mb-2">Place {selectedFurniture?.name}?</p>
-            {selectedFurniture && (
-              <div 
-                className="w-20 h-20 rounded-lg mx-auto mb-2 flex items-center justify-center"
-                style={{ backgroundColor: selectedFurniture.color }}
-              >
-                <div className="text-3xl">🪑</div>
-              </div>
-            )}
-            <p className="text-xs text-muted-foreground">
-              Size: {selectedFurniture?.size.width}×{selectedFurniture?.size.height}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
+      {/* Placement Confirmation Buttons */}
+      {showPlacementConfirm && (
+        <div 
+          className="fixed left-0 right-0 z-50 px-4 pb-safe"
+          style={{
+            bottom: 'calc(78px + env(safe-area-inset-bottom))'
+          }}
+        >
+          <div className="flex gap-3 max-w-md mx-auto">
             <button
               onClick={() => {
                 setShowPlacementConfirm(false);
                 setPreviewPosition(null);
+                setSelectedFurniture(null);
               }}
-              className="h-11 rounded-[10px] font-bungee text-xs uppercase bg-[#e8e8ed] text-foreground hover:bg-[#d8d8dd] transition-colors"
+              className="flex-1 h-12 rounded-[10px] font-bungee text-sm uppercase bg-white/95 backdrop-blur-sm text-foreground hover:bg-white shadow-lg transition-all"
             >
               CANCEL
             </button>
@@ -415,13 +399,13 @@ const Index = () => {
                 setShowPlacementConfirm(false);
                 setPreviewPosition(null);
               }}
-              className="h-11 rounded-[10px] font-bungee text-xs uppercase bg-[#6656f6] text-white hover:bg-[#5545e5] transition-colors"
+              className="flex-1 h-12 rounded-[10px] font-bungee text-sm uppercase bg-[#6656f6] text-white hover:bg-[#5545e5] shadow-lg transition-all"
             >
-              PLACE
+              PLACE HERE
             </button>
           </div>
         </div>
-      </BottomSheet>
+      )}
     </div>
   );
 };
