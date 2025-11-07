@@ -1,9 +1,9 @@
+import { useState } from 'react';
 import { IsometricRoom } from '@/components/IsometricRoom';
 import { FurnitureShop } from '@/components/FurnitureShop';
-import { CurrencyDisplay } from '@/components/CurrencyDisplay';
+import { BottomSheet } from '@/components/BottomSheet';
 import { useGameState } from '@/hooks/useGameState';
-import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react';
+import { Menu, Sparkles, ListOrdered } from 'lucide-react';
 
 const Index = () => {
   const {
@@ -16,79 +16,199 @@ const Index = () => {
     availableFurniture,
   } = useGameState();
 
+  const [activeSheet, setActiveSheet] = useState<string | null>(null);
+
   return (
-    <div className="min-h-screen bg-background pb-20">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-border p-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Home className="w-6 h-6 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground">Cozy Room</h1>
+    <div className="min-h-screen bg-background overflow-hidden font-bungee">
+      {/* Top-right menu button */}
+      <div 
+        className="fixed z-50"
+        style={{
+          top: 'max(10px, env(safe-area-inset-top))',
+          right: 'max(10px, env(safe-area-inset-right))'
+        }}
+      >
+        <button 
+          onClick={() => setActiveSheet('menu')}
+          className="w-11 h-11 bg-white rounded-[10px] flex items-center justify-center"
+        >
+          <Menu className="w-5.5 h-5.5 text-foreground" />
+        </button>
+      </div>
+
+      {/* Main viewport */}
+      <div 
+        className="fixed inset-0 grid place-items-center"
+        style={{
+          padding: 'max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(82px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))'
+        }}
+      >
+        <div 
+          className="relative w-full max-w-[760px]"
+          style={{
+            aspectRatio: '760/820',
+            maxHeight: 'calc(100dvh - 106px)'
+          }}
+        >
+          <img 
+            src="/ground.svg" 
+            alt="Ground"
+            className="absolute left-1/2 top-0 pointer-events-none z-0"
+            style={{
+              width: '100%',
+              transform: 'translate(-50%, 65%) scale(1.70)',
+              transformOrigin: '50% 0%'
+            }}
+          />
+          <div 
+            className="absolute inset-0 pointer-events-none z-[1]"
+            style={{
+              background: 'url(/bg.svg) center/100% 100% no-repeat'
+            }}
+          />
+          <div className="absolute inset-0 z-[2]">
+            <IsometricRoom
+              placedFurniture={gameState.placedFurniture}
+              animals={gameState.animals}
+              selectedFurniture={selectedFurniture}
+              onTileClick={placeFurniture}
+              onRemoveFurniture={removeFurniture}
+            />
           </div>
-          <CurrencyDisplay amount={gameState.currency} />
         </div>
-      </header>
+      </div>
 
-      {/* Main content */}
-      <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
-        {/* Instructions */}
-        {selectedFurniture && (
-          <div className="text-center space-y-2">
-            <p className="text-muted-foreground">
-              👆 Tap a tile to place your furniture
-            </p>
-            <Button 
-              variant="outline" 
-              onClick={() => setSelectedFurniture(null)}
-              size="sm"
-            >
-              Cancel placement
-            </Button>
+      {/* HUD Buttons */}
+      <div 
+        className="fixed left-0 right-0 z-40 flex justify-between items-center px-4"
+        style={{
+          bottom: 'calc(14px + env(safe-area-inset-bottom))'
+        }}
+      >
+        <div className="flex gap-2">
+          <button 
+            onClick={() => setActiveSheet('charms')}
+            className="h-[54px] bg-white text-foreground rounded-[10px] px-3 flex items-center gap-2"
+          >
+            <span className="flex items-center gap-1.5">
+              <span className="w-[22px] h-[22px] rounded-full bg-[#f3f1ff] text-[#6656f6] flex items-center justify-center">
+                <Sparkles className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-sm">{gameState.currency}</span>
+            </span>
+            <span className="w-px h-[22px] bg-black/10 mx-1.5" />
+            <span className="flex items-center gap-1.5">
+              <span className="w-[22px] h-[22px] rounded-full bg-[#f3f1ff] text-[#6656f6] flex items-center justify-center">
+                <ListOrdered className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-sm">{gameState.furniture.length}</span>
+            </span>
+          </button>
+        </div>
+        <div className="flex gap-2">
+          <button 
+            onClick={() => setActiveSheet('build')}
+            className="w-[54px] h-[54px] bg-white rounded-[10px] flex items-center justify-center"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M16 3l5 5-3 3-5-5z"/>
+              <path d="M13 6L4 15l-1 5 5-1 9-9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Bottom Sheets */}
+      <BottomSheet 
+        isOpen={activeSheet === 'menu'} 
+        onClose={() => setActiveSheet(null)}
+        title="Menu"
+      >
+        <div className="grid grid-cols-3 gap-2.5">
+          <button 
+            onClick={() => setActiveSheet('inventory')}
+            className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]"
+          >
+            <span className="block mt-1.5 text-xs">Inventory</span>
+          </button>
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Settings</span>
           </div>
-        )}
-
-        {/* Isometric Room */}
-        <IsometricRoom
-          placedFurniture={gameState.placedFurniture}
-          animals={gameState.animals}
-          selectedFurniture={selectedFurniture}
-          onTileClick={placeFurniture}
-          onRemoveFurniture={removeFurniture}
-        />
-
-        {/* Player Inventory */}
-        {gameState.furniture.length > 0 && (
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-xl font-bold mb-3 text-foreground px-4">Your Inventory</h2>
-            <div className="flex flex-wrap gap-2 px-4">
-              {gameState.furniture.map((item) => (
-                <Button
-                  key={item.id}
-                  variant={selectedFurniture?.id === item.id ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedFurniture(item)}
-                  className="gap-2"
-                >
-                  <div 
-                    className="w-4 h-4 rounded"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  {item.name}
-                </Button>
-              ))}
-            </div>
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Help</span>
           </div>
-        )}
+        </div>
+      </BottomSheet>
 
-        {/* Furniture Shop */}
+      <BottomSheet 
+        isOpen={activeSheet === 'build'} 
+        onClose={() => setActiveSheet(null)}
+        title="Build"
+      >
         <FurnitureShop
           furniture={availableFurniture}
           currency={gameState.currency}
           selectedFurniture={selectedFurniture}
-          onSelect={setSelectedFurniture}
-          onPurchase={purchaseFurniture}
+          onSelect={(furniture) => {
+            setSelectedFurniture(furniture);
+            setActiveSheet(null);
+          }}
+          onPurchase={(furniture) => {
+            purchaseFurniture(furniture);
+          }}
         />
-      </main>
+      </BottomSheet>
+
+      <BottomSheet 
+        isOpen={activeSheet === 'charms'} 
+        onClose={() => setActiveSheet(null)}
+        title="Charms"
+      >
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Luck</span>
+          </div>
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Speed</span>
+          </div>
+          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
+            <span className="block mt-1.5 text-xs">Wisdom</span>
+          </div>
+        </div>
+      </BottomSheet>
+
+      <BottomSheet 
+        isOpen={activeSheet === 'inventory'} 
+        onClose={() => setActiveSheet(null)}
+        title="Your Inventory"
+      >
+        {gameState.furniture.length > 0 ? (
+          <div className="grid grid-cols-3 gap-2.5">
+            {gameState.furniture.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setSelectedFurniture(item);
+                  setActiveSheet(null);
+                }}
+                className={`bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] ${
+                  selectedFurniture?.id === item.id ? 'ring-2 ring-primary' : ''
+                }`}
+              >
+                <div 
+                  className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
+                  style={{ backgroundColor: item.color }}
+                >
+                  <div className="text-2xl">🪑</div>
+                </div>
+                <span className="block text-xs">{item.name}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-sm text-muted-foreground py-8">No furniture in inventory</p>
+        )}
+      </BottomSheet>
     </div>
   );
 };
