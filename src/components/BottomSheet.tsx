@@ -13,8 +13,6 @@ interface BottomSheetProps {
 }
 
 export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward', noOverlay = false, noAnimation = false }: BottomSheetProps) {
-  const [prevChildren, setPrevChildren] = useState<ReactNode>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
@@ -27,17 +25,6 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
-
-  useEffect(() => {
-    if (title) {
-      setPrevChildren(children);
-      setIsTransitioning(true);
-      const timer = setTimeout(() => {
-        setIsTransitioning(false);
-      }, 350);
-      return () => clearTimeout(timer);
-    }
-  }, [title]);
 
   if (!shouldRender && !isOpen) return null;
 
@@ -54,10 +41,10 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
     >
       <div 
         className={`w-full max-w-[520px] mx-4 bg-white rounded-[10px] ${
-          isOpen ? 'translate-y-[72px] opacity-100' : 'translate-y-[40px] opacity-0'
+          isOpen ? 'translate-y-[72px]' : '-translate-y-full'
         }`}
         style={{
-          transition: 'all 250ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+          transition: 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1)',
           paddingBottom: 'max(20px, env(safe-area-inset-bottom))'
         }}
         onClick={(e) => e.stopPropagation()}
@@ -81,28 +68,8 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4 overflow-hidden relative">
-          {!noAnimation && isTransitioning && prevChildren && (
-            <div 
-              className={`absolute inset-0 p-4 ${
-                slideDirection === 'forward' 
-                  ? 'animate-slide-out-to-top' 
-                  : 'animate-slide-out-to-bottom'
-              }`}
-            >
-              {prevChildren}
-            </div>
-          )}
-          <div 
-            key={title}
-            className={`${
-              !noAnimation && (slideDirection === 'forward' 
-                ? 'animate-slide-in-from-top' 
-                : 'animate-slide-in-from-bottom')
-            }`}
-          >
-            {children}
-          </div>
+        <div className="p-4">
+          {children}
         </div>
       </div>
     </div>
