@@ -13,16 +13,17 @@ interface BottomSheetProps {
 export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDirection = 'forward' }: BottomSheetProps) {
   const [prevChildren, setPrevChildren] = useState<ReactNode>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
+      setShouldRender(true);
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
+      const timer = setTimeout(() => setShouldRender(false), 300);
+      return () => clearTimeout(timer);
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -35,6 +36,8 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
       return () => clearTimeout(timer);
     }
   }, [title]);
+
+  if (!shouldRender && !isOpen) return null;
 
   return (
     <div 
