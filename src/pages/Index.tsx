@@ -371,10 +371,11 @@ const Index = () => {
                   const isPlaced = Array.from(gameState.placedFurniture.entries()).find(([_, placed]) => placed.id === selectedFurniture.id);
                   if (isPlaced) {
                     // Remove the furniture
-                    const [posKey, _] = isPlaced;
-                    const [x, y, z] = posKey.split(',').map(Number);
-                    removeFurniture({ x, y, z });
-                    setSelectedFurniture(null);
+                    const [posKey, placedItem] = isPlaced;
+                    if (placedItem.position) {
+                      removeFurniture(placedItem.position);
+                      setSelectedFurniture(null);
+                    }
                   } else {
                     // Place the furniture
                     setActiveSheet(null);
