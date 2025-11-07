@@ -6,7 +6,9 @@ interface IsometricRoomProps {
   placedFurniture: Map<string, Furniture>;
   animals: Animal[];
   selectedFurniture: Furniture | null;
+  previewPosition: GridPosition | null;
   onTileClick: (position: GridPosition) => void;
+  onTileHover: (position: GridPosition) => void;
   onRemoveFurniture: (position: GridPosition) => void;
 }
 
@@ -32,12 +34,20 @@ function inflate(points: number[][], d: number) {
   });
 }
 
-export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onTileClick, onRemoveFurniture }: IsometricRoomProps) {
+export function IsometricRoom({ placedFurniture, animals, selectedFurniture, previewPosition, onTileClick, onTileHover, onRemoveFurniture }: IsometricRoomProps) {
   const origin = [380, 420];
   const rows = GRID_SIZE, cols = GRID_SIZE;
   
   const getPositionKey = (face: string, x: number, y: number, z: number) => 
     `${face}-${x}-${y}-${z}`;
+
+  const isPreviewPosition = (pos: GridPosition): boolean => {
+    if (!previewPosition || !selectedFurniture) return false;
+    return previewPosition.x === pos.x && 
+           previewPosition.y === pos.y && 
+           previewPosition.z === pos.z &&
+           previewPosition.face === pos.face;
+  };
   
   // Check if this tile is the base position of the furniture
   const isBasePosition = (furniture: Furniture | undefined, currentPos: GridPosition): boolean => {
@@ -116,7 +126,10 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
             tilePath={tilePath}
             canPlace={!!selectedFurniture && !furniture}
             isBasePosition={isBasePosition(furniture, position)}
+            isPreview={isPreviewPosition(position)}
+            previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
             onClick={() => onTileClick(position)}
+            onHover={() => onTileHover(position)}
             onRemove={furniture ? () => onRemoveFurniture(position) : undefined}
           />
         );
@@ -142,7 +155,10 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
             tilePath={tilePath}
             canPlace={!!selectedFurniture && !furniture}
             isBasePosition={isBasePosition(furniture, position)}
+            isPreview={isPreviewPosition(position)}
+            previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
             onClick={() => onTileClick(position)}
+            onHover={() => onTileHover(position)}
             onRemove={furniture ? () => onRemoveFurniture(position) : undefined}
           />
         );
@@ -168,7 +184,10 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, onT
             tilePath={tilePath}
             canPlace={!!selectedFurniture && !furniture}
             isBasePosition={isBasePosition(furniture, position)}
+            isPreview={isPreviewPosition(position)}
+            previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
             onClick={() => onTileClick(position)}
+            onHover={() => onTileHover(position)}
             onRemove={furniture ? () => onRemoveFurniture(position) : undefined}
           />
         );

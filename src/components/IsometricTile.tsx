@@ -6,12 +6,15 @@ interface IsometricTileProps {
   animal?: Animal;
   tilePath: string;
   canPlace: boolean;
-  isBasePosition: boolean; // Only render furniture on base position
+  isBasePosition: boolean;
+  isPreview?: boolean;
+  previewFurniture?: Furniture;
   onClick: () => void;
+  onHover: () => void;
   onRemove?: () => void;
 }
 
-export function IsometricTile({ position, furniture, animal, tilePath, canPlace, isBasePosition, onClick, onRemove }: IsometricTileProps) {
+export function IsometricTile({ position, furniture, animal, tilePath, canPlace, isBasePosition, isPreview, previewFurniture, onClick, onHover, onRemove }: IsometricTileProps) {
   // Calculate center of tile for furniture/animal placement
   const points = tilePath.split(' ').map(p => p.split(',').map(Number));
   const cx = points.reduce((s, p) => s + p[0], 0) / points.length;
@@ -26,7 +29,11 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
   };
   
   return (
-    <g className="cursor-pointer group" onClick={handleClick}>
+    <g 
+      className="cursor-pointer group" 
+      onClick={handleClick}
+      onMouseEnter={onHover}
+    >
       {/* Hover overlay for placeable tiles */}
       {canPlace && (
         <polygon
@@ -35,6 +42,23 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
           opacity="0"
           className="group-hover:opacity-100 transition-[opacity] duration-150"
         />
+      )}
+
+      {/* Preview furniture - transparent */}
+      {isPreview && previewFurniture && (
+        <g className="pointer-events-none">
+          <rect
+            x={cx - (previewFurniture.size.width * 20)}
+            y={cy - (previewFurniture.size.height * 15)}
+            width={previewFurniture.size.width * 40}
+            height={previewFurniture.size.height * 30}
+            fill={previewFurniture.color}
+            stroke="hsl(var(--primary))"
+            strokeWidth="2"
+            rx="4"
+            opacity="0.5"
+          />
+        </g>
       )}
       
       {/* Furniture - only render on base position for multi-tile furniture */}

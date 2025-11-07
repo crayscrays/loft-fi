@@ -4,7 +4,7 @@ import { FurnitureShop } from '@/components/FurnitureShop';
 import { BottomSheet } from '@/components/BottomSheet';
 import { useGameState } from '@/hooks/useGameState';
 import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Furniture } from '@/types/game';
+import { Furniture, GridPosition } from '@/types/game';
 
 const Index = () => {
   const {
@@ -22,6 +22,8 @@ const Index = () => {
   const [slideDirection, setSlideDirection] = useState<'forward' | 'backward'>('forward');
   const [selectedBuyItem, setSelectedBuyItem] = useState<Furniture | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
+  const [previewPosition, setPreviewPosition] = useState<GridPosition | null>(null);
+  const [showPlacementConfirm, setShowPlacementConfirm] = useState(false);
 
   const ITEMS_PER_PAGE = 6;
   const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
@@ -73,7 +75,18 @@ const Index = () => {
               placedFurniture={gameState.placedFurniture}
               animals={gameState.animals}
               selectedFurniture={selectedFurniture}
-              onTileClick={placeFurniture}
+              previewPosition={previewPosition}
+              onTileClick={(position) => {
+                if (selectedFurniture) {
+                  setPreviewPosition(position);
+                  setShowPlacementConfirm(true);
+                }
+              }}
+              onTileHover={(position) => {
+                if (selectedFurniture) {
+                  setPreviewPosition(position);
+                }
+              }}
               onRemoveFurniture={removeFurniture}
             />
           </div>
@@ -361,6 +374,55 @@ const Index = () => {
         ) : (
           <p className="text-center text-sm text-muted-foreground py-8">No furniture in inventory</p>
         )}
+      </BottomSheet>
+
+      <BottomSheet 
+        isOpen={showPlacementConfirm}
+        onClose={() => {
+          setShowPlacementConfirm(false);
+          setPreviewPosition(null);
+        }}
+        title="Confirm Placement"
+      >
+        <div className="space-y-4">
+          <div className="bg-[#f7f7fb] rounded-[10px] p-4 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] text-center">
+            <p className="text-sm mb-2">Place {selectedFurniture?.name}?</p>
+            {selectedFurniture && (
+              <div 
+                className="w-20 h-20 rounded-lg mx-auto mb-2 flex items-center justify-center"
+                style={{ backgroundColor: selectedFurniture.color }}
+              >
+                <div className="text-3xl">🪑</div>
+              </div>
+            )}
+            <p className="text-xs text-muted-foreground">
+              Size: {selectedFurniture?.size.width}×{selectedFurniture?.size.height}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              onClick={() => {
+                setShowPlacementConfirm(false);
+                setPreviewPosition(null);
+              }}
+              className="h-11 rounded-[10px] font-bungee text-xs uppercase bg-[#e8e8ed] text-foreground hover:bg-[#d8d8dd] transition-colors"
+            >
+              CANCEL
+            </button>
+            <button
+              onClick={() => {
+                if (previewPosition) {
+                  placeFurniture(previewPosition);
+                }
+                setShowPlacementConfirm(false);
+                setPreviewPosition(null);
+              }}
+              className="h-11 rounded-[10px] font-bungee text-xs uppercase bg-[#6656f6] text-white hover:bg-[#5545e5] transition-colors"
+            >
+              CONFIRM
+            </button>
+          </div>
+        </div>
       </BottomSheet>
     </div>
   );
