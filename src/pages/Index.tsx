@@ -285,21 +285,87 @@ const Index = () => {
             </button>
           </div>
         ) : (
-          <FurnitureShop
-            furniture={gameState.furniture}
-            currency={gameState.currency}
-            selectedFurniture={selectedFurniture}
-            mode="owned"
-            placedFurniture={gameState.placedFurniture}
-            onSelect={(furniture) => {
-              setSelectedFurniture(furniture);
-              setActiveSheet(null);
-              setBuildView('main');
-            }}
-            onPurchase={(furniture) => {
-              purchaseFurniture(furniture);
-            }}
-          />
+          <div className="space-y-3">
+            {/* Items Grid */}
+            <div className="grid grid-cols-3 gap-2">
+              {gameState.furniture.slice(currentPage * ITEMS_PER_PAGE, (currentPage + 1) * ITEMS_PER_PAGE).map((item) => {
+                const isPlaced = Array.from(gameState.placedFurniture.values()).some(placed => placed.id === item.id);
+                const isSelected = selectedFurniture?.id === item.id;
+                
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => !isPlaced && setSelectedFurniture(item)}
+                    disabled={isPlaced}
+                    className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all hover:bg-[#f1f1f9] cursor-pointer ${
+                      isSelected ? 'ring-2 ring-[#6656f6]' : ''
+                    } ${isPlaced ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  >
+                    <div 
+                      className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
+                      style={{ backgroundColor: item.color }}
+                    >
+                      <div className="text-2xl">🪑</div>
+                    </div>
+                    <h3 className="text-[10px] mb-1 font-bungee uppercase leading-tight">{item.name}</h3>
+                    <div className="flex items-center justify-center gap-1 text-[10px]">
+                      <Sparkles className="w-2.5 h-2.5 text-[#6656f6]" />
+                      <span className="font-bold">{item.cost}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Pagination */}
+            {Math.ceil(gameState.furniture.length / ITEMS_PER_PAGE) > 1 && (
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                  disabled={currentPage === 0}
+                  className="p-1 disabled:opacity-30"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="text-xs font-bold">
+                  {currentPage + 1}/{Math.ceil(gameState.furniture.length / ITEMS_PER_PAGE)}
+                </span>
+                <button
+                  onClick={() => setCurrentPage(Math.min(Math.ceil(gameState.furniture.length / ITEMS_PER_PAGE) - 1, currentPage + 1))}
+                  disabled={currentPage === Math.ceil(gameState.furniture.length / ITEMS_PER_PAGE) - 1}
+                  className="p-1 disabled:opacity-30"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {/* Description */}
+            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[70px] flex flex-col items-center justify-center text-center">
+              <h3 className="text-[10px] font-bungee uppercase mb-1.5">DESCRIPTION</h3>
+              <p className="text-[10px] text-muted-foreground leading-relaxed">
+                {selectedFurniture ? selectedFurniture.description : 'select an item'}
+              </p>
+            </div>
+
+            {/* Place Button */}
+            <button
+              onClick={() => {
+                if (selectedFurniture) {
+                  setActiveSheet(null);
+                  setBuildView('main');
+                }
+              }}
+              disabled={!selectedFurniture}
+              className={`w-full h-11 rounded-[10px] font-bungee text-xs uppercase transition-colors ${
+                selectedFurniture
+                  ? 'bg-[#6656f6] text-white hover:bg-[#5545e5]'
+                  : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
+              }`}
+            >
+              {!selectedFurniture ? 'SELECT AN ITEM' : 'PLACE ITEM'}
+            </button>
+          </div>
         )}
       </BottomSheet>
 
