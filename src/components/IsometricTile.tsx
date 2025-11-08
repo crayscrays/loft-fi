@@ -1,5 +1,4 @@
 import { GridPosition, Furniture, Animal } from '@/types/game';
-import '@/styles/isometric-tile.css';
 
 interface IsometricTileProps {
   position: GridPosition;
@@ -31,27 +30,29 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
   
   return (
     <g 
-      className="tile-group" 
+      className="cursor-pointer group" 
       onClick={handleClick}
     >
-      {/* Subtle hover indicator for placeable tiles */}
+      {/* Hover overlay for placeable tiles */}
       {canPlace && (
         <polygon
           points={tilePath}
-          className="tile-hover-overlay"
+          fill="rgba(255,255,255,0.25)"
+          opacity="0"
+          className="group-hover:opacity-100 transition-[opacity] duration-150"
         />
       )}
 
       {/* Preview furniture - transparent */}
       {isPreview && previewFurniture && (
-        <g className="tile-preview">
+        <g className="pointer-events-none">
           <rect
             x={cx - (previewFurniture.size.width * 20)}
             y={cy - (previewFurniture.size.height * 15)}
             width={previewFurniture.size.width * 40}
             height={previewFurniture.size.height * 30}
             fill={previewFurniture.color}
-            stroke={`var(--primary)`}
+            stroke="hsl(var(--primary))"
             strokeWidth="2"
             rx="4"
             opacity="0.5"
@@ -61,14 +62,14 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       
       {/* Furniture - only render on base position for multi-tile furniture */}
       {furniture && isBasePosition && (
-        <g className="tile-furniture">
+        <g className="animate-pop-in">
           <rect
             x={cx - (furniture.size.width * 20)}
             y={cy - (furniture.size.height * 15)}
             width={furniture.size.width * 40}
             height={furniture.size.height * 30}
             fill={furniture.color}
-            stroke={`var(--primary)`}
+            stroke="hsl(var(--primary))"
             strokeWidth="2"
             rx="4"
           />
@@ -79,7 +80,8 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             textAnchor="middle"
             fontSize="20"
             fill="white"
-            className="tile-remove-indicator"
+            opacity="0"
+            className="group-hover:opacity-100 transition-opacity pointer-events-none"
           >
             ×
           </text>
@@ -88,13 +90,13 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       
       {/* Animal */}
       {animal && isBasePosition && (
-        <g className="tile-animal">
+        <g className="animate-float">
           <circle
             cx={cx}
             cy={cy}
             r="15"
             fill={animal.color}
-            stroke={`var(--foreground)`}
+            stroke="hsl(var(--foreground))"
             strokeWidth="2"
           />
           {/* Animal eyes */}

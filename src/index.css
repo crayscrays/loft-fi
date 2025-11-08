@@ -3,51 +3,51 @@
 @tailwind utilities;
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors use hex or rgba format.
+All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: #e8e1e1;
-    --foreground: #1f1f2e;
+    --background: 0 100% 90%;
+    --foreground: 240 20% 15%;
 
-    --card: #ffffff;
-    --card-foreground: #1f1f2e;
+    --card: 0 0% 100%;
+    --card-foreground: 240 20% 15%;
 
-    --popover: #ffffff;
-    --popover-foreground: #1f1f2e;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 20% 15%;
 
-    --primary: #1a1a66;
-    --primary-foreground: #f7f3ef;
+    --primary: 240 60% 25%;
+    --primary-foreground: 35 40% 95%;
 
-    --secondary: #ddc9b3;
-    --secondary-foreground: #1f1f2e;
+    --secondary: 30 45% 75%;
+    --secondary-foreground: 240 20% 15%;
 
-    --muted: #e8e3df;
-    --muted-foreground: #686975;
+    --muted: 35 20% 88%;
+    --muted-foreground: 240 10% 45%;
 
-    --accent: #f28d4f;
-    --accent-foreground: #1f1f2e;
+    --accent: 25 80% 65%;
+    --accent-foreground: 240 20% 15%;
 
-    --destructive: #dd2525;
-    --destructive-foreground: #ffffff;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: #ddd8d4;
-    --input: #ddd8d4;
-    --ring: #1a1a66;
+    --border: 35 15% 85%;
+    --input: 35 15% 85%;
+    --ring: 240 60% 25%;
 
     --radius: 1rem;
 
     /* Game-specific tokens */
-    --room-border: #1a1a66;
-    --room-wall: #c5b5a3;
-    --room-floor: #bc9d7d;
-    --tile-border: #515199;
-    --currency-gold: #f7d633;
-    --furniture-placeholder: #99c7d9;
-    --animal-color-1: #f26f3e;
-    --animal-color-2: #d166d1;
-    --animal-color-3: #66d98c;
+    --room-border: 240 60% 25%;
+    --room-wall: 30 30% 70%;
+    --room-floor: 30 35% 65%;
+    --tile-border: 240 30% 45%;
+    --currency-gold: 45 95% 60%;
+    --furniture-placeholder: 200 40% 70%;
+    --animal-color-1: 15 85% 65%;
+    --animal-color-2: 280 70% 70%;
+    --animal-color-3: 140 60% 65%;
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -61,8 +61,7 @@ All colors use hex or rgba format.
   }
 
   body {
-    background: var(--background);
-    color: var(--foreground);
+    @apply bg-background text-foreground;
     font-family: 'Bungee', system-ui, -apple-system, sans-serif;
   }
 }
