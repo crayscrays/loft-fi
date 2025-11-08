@@ -238,5 +238,25 @@
       "Shadow": 3,
       "Mittens": 2
     }
+  },
+  {
+    "id": "shelf",
+    "name": "Shelf",
+    "description": "Wall-mounted platform",
+    "cost": 40,
+    "color": "#C87E5F",
+    "attractiveness": 2,
+    "size": {
+      "width": 1,
+      "height": 1
+    },
+    "image": "/src/assets/furniture/shelf.png",
+    "placementType": "wall",
+    "animalHitRates": {
+      "Fluffy": 3,
+      "Whiskers": 5,
+      "Shadow": 2,
+      "Mittens": 4
+    }
   }
 ]
