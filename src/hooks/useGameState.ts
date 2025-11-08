@@ -10,7 +10,6 @@ import {
   canPlaceFurniture,
   getOccupiedPositions 
 } from '@/lib/gameLogic';
-import { toast } from 'sonner';
 
 const STORAGE_KEY = 'neko-game-state';
 const VISIT_CHECK_INTERVAL = 5000; // Check for new visitors every 5 seconds
@@ -130,12 +129,10 @@ export function useGameState() {
   const purchaseFurniture = useCallback((furniture: Furniture, onSuccess?: (newFurniture: Furniture) => void) => {
     setGameState(prev => {
       if (prev.currency < furniture.cost) {
-        toast.error('Not enough coins!');
         return prev;
       }
       
       const newFurniture = { ...furniture, id: `${furniture.id}-${Date.now()}` };
-      toast.success(`Purchased ${furniture.name}!`);
       
       // Call success callback with the new furniture
       if (onSuccess) {
@@ -156,13 +153,11 @@ export function useGameState() {
     setGameState(prev => {
       // Check if furniture can be placed
       if (!canPlaceFurniture(selectedFurniture, position, prev.placedFurniture)) {
-        toast.error('Cannot place furniture here!');
         return prev;
       }
 
       const furnitureIndex = prev.furniture.findIndex(f => f.id === selectedFurniture.id);
       if (furnitureIndex === -1) {
-        toast.error('Furniture not found in inventory!');
         return prev;
       }
 
@@ -177,7 +172,6 @@ export function useGameState() {
         newPlacedFurniture.set(key, { ...selectedFurniture, position });
       });
       
-      toast.success('Furniture placed!');
       setSelectedFurniture(null);
       
       return {
@@ -198,7 +192,6 @@ export function useGameState() {
       // Check if animal is visiting this furniture
       const animalVisiting = prev.animals.find(a => a.furnitureId === furniture.id);
       if (animalVisiting) {
-        toast.error('Wait for the visitor to leave first!');
         return prev;
       }
 
@@ -212,8 +205,6 @@ export function useGameState() {
       
       // Return furniture to inventory (without position)
       const { position: _, ...furnitureWithoutPosition } = furniture;
-      
-      toast.success('Furniture removed!');
       
       return {
         ...prev,
