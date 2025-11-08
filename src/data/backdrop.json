@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "id": "coral-pink-sky",
+    "name": "Coral Pink Sky",
+    "description": "Warm peachy coral backdrop",
+    "cost": 10,
+    "color": "#EFA0A0",
+    "attractiveness": 1,
+    "size": {
+      "width": 1,
+      "height": 1
+    },
+    "image": "",
+    "placementType": "floor",
+    "needsMirroring": false,
+    "animalHitRates": {
+      "Fluffy": 1,
+      "Whiskers": 1,
+      "Shadow": 1,
+      "Mittens": 1
+    }
+  },
+  {
+    "id": "baby-blue-sky",
+    "name": "Baby Blue Sky",
+    "description": "Soft and calming blue backdrop",
+    "cost": 10,
+    "color": "#A7C7E7",
+    "attractiveness": 1,
+    "size": {
+      "width": 1,
+      "height": 1
+    },
+    "image": "",
+    "placementType": "floor",
+    "needsMirroring": false,
+    "animalHitRates": {
+      "Fluffy": 1,
+      "Whiskers": 1,
+      "Shadow": 1,
+      "Mittens": 1
+    }
+  },
+  {
+    "id": "baby-green-sky",
+    "name": "Baby Green Sky",
+    "description": "Fresh mint green backdrop",
+    "cost": 10,
+    "color": "#A8E4A0",
+    "attractiveness": 1,
+    "size": {
+      "width": 1,
+      "height": 1
+    },
+    "image": "",
+    "placementType": "floor",
+    "needsMirroring": false,
+    "animalHitRates": {
+      "Fluffy": 1,
+      "Whiskers": 1,
+      "Shadow": 1,
+      "Mittens": 1
+    }
+  }
+]
