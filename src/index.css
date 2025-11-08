@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 100% 90%;
+    --background: 0 21% 90%;
     --foreground: 240 20% 15%;
 
     --card: 0 0% 100%;

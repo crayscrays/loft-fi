@@ -1,6 +1,7 @@
 import { GridPosition, Furniture, Animal } from '@/types/game';
 import { GRID_SIZE } from '@/lib/gameLogic';
 import { IsometricTile } from './IsometricTile';
+import '@/styles/isometric-room.css';
 
 interface IsometricRoomProps {
   placedFurniture: Map<string, Furniture>;
@@ -198,39 +199,22 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
   };
 
   return (
-    <div className="relative flex items-center justify-center min-h-[500px] touch-none select-none bg-[#FFCECE]">
-      <div className="relative w-full max-w-2xl" style={{ aspectRatio: '760/820' }}>
+    <div className="isometric-room">
+      <div className="isometric-container">
         {/* Ground layer - positioned below */}
         <img 
           src="/ground.svg" 
           alt="Ground"
-          className="absolute left-1/2 top-0 pointer-events-none"
-          style={{
-            width: '100%',
-            height: 'auto',
-            transform: 'translate(-50%, 65%) scale(1.7)',
-            transformOrigin: '50% 0%',
-            zIndex: 0
-          }}
+          className="ground-layer"
         />
         
         {/* Background layer */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'url(/bg.svg)',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            backgroundSize: '100% 100%',
-            zIndex: 1
-          }}
-        />
+        <div className="background-layer" />
         
         {/* Interactive cube */}
         <svg 
           viewBox="0 0 760 820"
-          className="absolute inset-0 w-full h-full"
-          style={{ zIndex: 2 }}
+          className="cube-svg"
         >
           {/* Tiles with furniture and animals */}
           {renderTiles()}

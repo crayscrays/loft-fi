@@ -5,6 +5,7 @@ import { BottomSheet } from '@/components/BottomSheet';
 import { useGameState } from '@/hooks/useGameState';
 import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight, Check, X } from 'lucide-react';
 import { Furniture, GridPosition } from '@/types/game';
+import '@/styles/index-page.css';
 
 const Index = () => {
   const {
@@ -35,42 +36,20 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background overflow-hidden font-bungee">
       {/* Top-right menu button */}
-      <div 
-        className="fixed z-50"
-        style={{
-          top: 'max(10px, env(safe-area-inset-top))',
-          right: 'max(10px, env(safe-area-inset-right))'
-        }}
-      >
+      <div className="menu-button-wrapper">
         <button 
           onClick={() => setActiveSheet('menu')}
-          className="w-11 h-11 bg-white rounded-[10px] flex items-center justify-center"
+          className="menu-button"
         >
-          <Menu className="w-5.5 h-5.5 text-foreground" />
+          <Menu className="menu-icon" />
         </button>
       </div>
 
       {/* Main viewport */}
-      <div 
-        className="fixed inset-0 grid place-items-center"
-        style={{
-          padding: 'max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(82px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))'
-        }}
-      >
-        <div 
-          className="relative w-full max-w-[760px]"
-          style={{
-            aspectRatio: '760/820',
-            maxHeight: 'calc(100dvh - 106px)'
-          }}
-        >
-          <div 
-            className="absolute inset-0 pointer-events-none z-[1]"
-            style={{
-              background: 'url(/bg.svg) center/100% 100% no-repeat'
-            }}
-          />
-          <div className="absolute inset-0 z-[2]">
+      <div className="main-viewport">
+        <div className="viewport-container">
+          <div className="bg-overlay" />
+          <div className="room-container">
             <IsometricRoom
               placedFurniture={gameState.placedFurniture}
               animals={gameState.animals}
@@ -90,36 +69,31 @@ const Index = () => {
       </div>
 
       {/* HUD Buttons */}
-      <div 
-        className="fixed left-0 right-0 z-40 flex justify-between items-center px-4"
-        style={{
-          bottom: 'calc(14px + env(safe-area-inset-bottom))'
-        }}
-      >
+      <div className="hud-buttons">
         <div className="flex gap-2">
           <button 
             onClick={() => setActiveSheet('charms')}
-            className="h-[54px] bg-white text-foreground rounded-[10px] px-3 flex items-center gap-2"
+            className="hud-stats-button"
           >
             <span className="flex items-center gap-1.5">
-              <span className="w-[22px] h-[22px] rounded-full bg-[#f3f1ff] text-[#6656f6] flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="stat-icon-wrapper">
+                <Sparkles className="stat-icon" />
               </span>
-              <span className="text-sm">{gameState.currency}</span>
+              <span className="stat-value">{gameState.currency}</span>
             </span>
-            <span className="w-px h-[22px] bg-black/10 mx-1.5" />
+            <span className="stat-divider" />
             <span className="flex items-center gap-1.5">
-              <span className="w-[22px] h-[22px] rounded-full bg-[#f3f1ff] text-[#6656f6] flex items-center justify-center">
-                <ListOrdered className="w-3.5 h-3.5" />
+              <span className="stat-icon-wrapper">
+                <ListOrdered className="stat-icon" />
               </span>
-              <span className="text-sm">{gameState.furniture.length}</span>
+              <span className="stat-value">{gameState.furniture.length}</span>
             </span>
           </button>
         </div>
         <div className="flex gap-2">
           <button 
             onClick={() => setActiveSheet('food')}
-            className="w-[54px] h-[54px] bg-white rounded-[10px] flex items-center justify-center"
+            className="hud-action-button"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M5 11a7 7 0 0 0 14 0H5z"/>
@@ -129,7 +103,7 @@ const Index = () => {
           </button>
           <button 
             onClick={() => setActiveSheet('build')}
-            className="w-[54px] h-[54px] bg-white rounded-[10px] flex items-center justify-center"
+            className="hud-action-button"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M16 3l5 5-3 3-5-5z"/>
@@ -148,15 +122,15 @@ const Index = () => {
         <div className="grid grid-cols-3 gap-2.5">
           <button 
             onClick={() => setActiveSheet('inventory')}
-            className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]"
+            className="menu-card-button"
           >
-            <span className="block mt-1.5 text-xs">Inventory</span>
+            <span className="menu-card-label">Inventory</span>
           </button>
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Settings</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Settings</span>
           </div>
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Help</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Help</span>
           </div>
         </div>
       </BottomSheet>
@@ -184,20 +158,20 @@ const Index = () => {
                 setSlideDirection('forward');
                 setBuildView('owned');
               }}
-              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+              className="build-mode-button"
             >
-              <div className="text-3xl mb-2">📦</div>
-              <span className="block text-sm font-bungee">OWNED<br/>ITEM</span>
+              <div className="build-mode-emoji">📦</div>
+              <span className="build-mode-label">OWNED<br/>ITEM</span>
             </button>
             <button
               onClick={() => {
                 setSlideDirection('forward');
                 setBuildView('buy');
               }}
-              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+              className="build-mode-button"
             >
-              <div className="text-3xl mb-2">✨</div>
-              <span className="block text-sm font-bungee">BUY<br/>NEW ITEM</span>
+              <div className="build-mode-emoji">✨</div>
+              <span className="build-mode-label">BUY<br/>NEW ITEM</span>
             </button>
           </div>
         ) : buildView === 'buy' ? (
@@ -212,20 +186,18 @@ const Index = () => {
                   <button
                     key={item.id}
                     onClick={() => setSelectedBuyItem(item)}
-                    className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all hover:bg-[#f1f1f9] cursor-pointer ${
-                      isSelected ? 'ring-2 ring-[#6656f6]' : ''
-                    }`}
+                    className={`item-card ${isSelected ? 'selected' : ''}`}
                   >
                     <div 
-                      className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
+                      className="item-preview"
                       style={{ backgroundColor: item.color }}
                     >
-                      <div className="text-2xl">🪑</div>
+                      <div className="item-emoji">🪑</div>
                     </div>
-                    <h3 className="text-[10px] mb-1 font-bungee uppercase leading-tight">{item.name}</h3>
-                    <div className="flex items-center justify-center gap-1 text-[10px]">
-                      <Sparkles className="w-2.5 h-2.5 text-[#6656f6]" />
-                      <span className="font-bold">{item.cost}</span>
+                    <h3 className="item-name">{item.name}</h3>
+                    <div className="item-cost">
+                      <Sparkles className="cost-icon" />
+                      <span className="cost-value">{item.cost}</span>
                     </div>
                   </button>
                 );
@@ -238,27 +210,27 @@ const Index = () => {
                 <button
                   onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
                   disabled={currentPage === 0}
-                  className="p-1 disabled:opacity-30"
+                  className="pagination-button"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="pagination-icon" />
                 </button>
-                <span className="text-xs font-bold">
+                <span className="pagination-text">
                   {currentPage + 1}/{totalPages}
                 </span>
                 <button
                   onClick={() => setCurrentPage(Math.min(totalPages - 1, currentPage + 1))}
                   disabled={currentPage === totalPages - 1}
-                  className="p-1 disabled:opacity-30"
+                  className="pagination-button"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="pagination-icon" />
                 </button>
               </div>
             )}
 
             {/* Description */}
-            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[70px] flex flex-col items-center justify-center text-center">
-              <h3 className="text-[10px] font-bungee uppercase mb-1.5">DESCRIPTION</h3>
-              <p className="text-[10px] text-muted-foreground leading-relaxed">
+            <div className="description-box">
+              <h3 className="description-title">DESCRIPTION</h3>
+              <p className="description-text">
                 {selectedBuyItem ? selectedBuyItem.name : 'select an item'}
               </p>
             </div>
@@ -272,10 +244,10 @@ const Index = () => {
                 }
               }}
               disabled={!selectedBuyItem || (selectedBuyItem && gameState.currency < selectedBuyItem.cost)}
-              className={`w-full h-11 rounded-[10px] font-bungee text-xs uppercase transition-colors ${
+              className={`action-button ${
                 selectedBuyItem && gameState.currency >= selectedBuyItem.cost
-                  ? 'bg-[#6656f6] text-white hover:bg-[#5545e5]'
-                  : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
+                  ? 'primary'
+                  : 'disabled'
               }`}
             >
               {!selectedBuyItem 
@@ -304,20 +276,18 @@ const Index = () => {
                     <button
                       key={item.id}
                       onClick={() => setSelectedFurniture(item)}
-                      className={`bg-[#f7f7fb] rounded-[10px] p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] transition-all hover:bg-[#f1f1f9] cursor-pointer ${
-                        isSelected ? 'ring-2 ring-[#6656f6]' : ''
-                      } ${isPlaced ? 'opacity-50' : ''}`}
+                      className={`item-card ${isSelected ? 'selected' : ''} ${isPlaced ? 'placed' : ''}`}
                     >
                       <div 
-                        className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
+                        className="item-preview"
                         style={{ backgroundColor: item.color }}
                       >
-                        <div className="text-2xl">🪑</div>
+                        <div className="item-emoji">🪑</div>
                       </div>
-                      <h3 className="text-[10px] mb-1 font-bungee uppercase leading-tight">{item.name}</h3>
-                      <div className="flex items-center justify-center gap-1 text-[10px]">
-                        <Sparkles className="w-2.5 h-2.5 text-[#6656f6]" />
-                        <span className="font-bold">{item.cost}</span>
+                      <h3 className="item-name">{item.name}</h3>
+                      <div className="item-cost">
+                        <Sparkles className="cost-icon" />
+                        <span className="cost-value">{item.cost}</span>
                       </div>
                     </button>
                   );
@@ -338,28 +308,28 @@ const Index = () => {
                   <button
                     onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
                     disabled={currentPage === 0}
-                    className="p-1 disabled:opacity-30"
+                    className="pagination-button"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    <ChevronLeft className="pagination-icon" />
                   </button>
-                  <span className="text-xs font-bold">
+                  <span className="pagination-text">
                     {currentPage + 1}/{totalOwnedPages}
                   </span>
                   <button
                     onClick={() => setCurrentPage(Math.min(totalOwnedPages - 1, currentPage + 1))}
                     disabled={currentPage === totalOwnedPages - 1}
-                    className="p-1 disabled:opacity-30"
+                    className="pagination-button"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="pagination-icon" />
                   </button>
                 </div>
               );
             })()}
 
             {/* Description */}
-            <div className="bg-[#f7f7fb] rounded-[10px] p-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] min-h-[70px] flex flex-col items-center justify-center text-center">
-              <h3 className="text-[10px] font-bungee uppercase mb-1.5">DESCRIPTION</h3>
-              <p className="text-[10px] text-muted-foreground leading-relaxed">
+            <div className="description-box">
+              <h3 className="description-title">DESCRIPTION</h3>
+              <p className="description-text">
                 {selectedFurniture ? selectedFurniture.description : 'select an item'}
               </p>
             </div>
@@ -384,10 +354,10 @@ const Index = () => {
                 }
               }}
               disabled={!selectedFurniture}
-              className={`w-full h-11 rounded-[10px] font-bungee text-xs uppercase transition-colors ${
+              className={`action-button ${
                 selectedFurniture
-                  ? 'bg-[#6656f6] text-white hover:bg-[#5545e5]'
-                  : 'bg-[#e8e8ed] text-[#a0a0a8] cursor-not-allowed'
+                  ? 'primary'
+                  : 'disabled'
               }`}
             >
               {!selectedFurniture 
@@ -406,14 +376,14 @@ const Index = () => {
         title="Charms"
       >
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Luck</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Luck</span>
           </div>
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Speed</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Speed</span>
           </div>
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Wisdom</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Wisdom</span>
           </div>
         </div>
       </BottomSheet>
@@ -424,14 +394,14 @@ const Index = () => {
         title="Food"
       >
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Kibble</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Kibble</span>
           </div>
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Wet Food</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Wet Food</span>
           </div>
-          <div className="bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9]">
-            <span className="block mt-1.5 text-xs">Treats</span>
+          <div className="menu-card-button">
+            <span className="menu-card-label">Treats</span>
           </div>
         </div>
       </BottomSheet>
@@ -450,17 +420,17 @@ const Index = () => {
                   setSelectedFurniture(item);
                   setActiveSheet(null);
                 }}
-                className={`bg-[#f7f7fb] rounded-[10px] p-3 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] ${
-                  selectedFurniture?.id === item.id ? 'ring-2 ring-primary' : ''
+                className={`item-card ${
+                  selectedFurniture?.id === item.id ? 'selected' : ''
                 }`}
               >
                 <div 
-                  className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
+                  className="item-preview"
                   style={{ backgroundColor: item.color }}
                 >
-                  <div className="text-2xl">🪑</div>
+                  <div className="item-emoji">🪑</div>
                 </div>
-                <span className="block text-xs">{item.name}</span>
+                <span className="item-name">{item.name}</span>
               </button>
             ))}
           </div>
@@ -496,7 +466,7 @@ const Index = () => {
                   setPreviewPosition(null);
                 }
               }}
-              className="w-12 h-12 rounded-full bg-[#6656f6] text-white hover:bg-[#5545e5] shadow-lg transition-all flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-primary text-primary-foreground hover:opacity-90 shadow-lg transition-all flex items-center justify-center"
             >
               <Check className="w-6 h-6" strokeWidth={2.5} />
             </button>

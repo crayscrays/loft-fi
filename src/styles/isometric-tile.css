@@ -1,0 +1,57 @@
+/* Isometric tile styles */
+
+.tile-group {
+  cursor: pointer;
+}
+
+.tile-hover-overlay {
+  fill: rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.tile-group:hover .tile-hover-overlay {
+  opacity: 1;
+}
+
+.tile-preview {
+  pointer-events: none;
+}
+
+.tile-furniture {
+  animation: pop-in 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.tile-remove-indicator {
+  opacity: 0;
+  transition: opacity 150ms;
+  pointer-events: none;
+}
+
+.tile-group:hover .tile-remove-indicator {
+  opacity: 1;
+}
+
+.tile-animal {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

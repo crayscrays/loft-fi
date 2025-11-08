@@ -1,4 +1,5 @@
 import { GridPosition, Furniture, Animal } from '@/types/game';
+import '@/styles/isometric-tile.css';
 
 interface IsometricTileProps {
   position: GridPosition;
@@ -30,7 +31,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
   
   return (
     <g 
-      className="cursor-pointer group" 
+      className="tile-group" 
       onClick={handleClick}
     >
       {/* Hover overlay for placeable tiles */}
@@ -38,14 +39,13 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
         <polygon
           points={tilePath}
           fill="rgba(255,255,255,0.25)"
-          opacity="0"
-          className="group-hover:opacity-100 transition-[opacity] duration-150"
+          className="tile-hover-overlay"
         />
       )}
 
       {/* Preview furniture - transparent */}
       {isPreview && previewFurniture && (
-        <g className="pointer-events-none">
+        <g className="tile-preview">
           <rect
             x={cx - (previewFurniture.size.width * 20)}
             y={cy - (previewFurniture.size.height * 15)}
@@ -62,7 +62,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       
       {/* Furniture - only render on base position for multi-tile furniture */}
       {furniture && isBasePosition && (
-        <g className="animate-pop-in">
+        <g className="tile-furniture">
           <rect
             x={cx - (furniture.size.width * 20)}
             y={cy - (furniture.size.height * 15)}
@@ -80,8 +80,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             textAnchor="middle"
             fontSize="20"
             fill="white"
-            opacity="0"
-            className="group-hover:opacity-100 transition-opacity pointer-events-none"
+            className="tile-remove-indicator"
           >
             ×
           </text>
@@ -90,7 +89,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       
       {/* Animal */}
       {animal && isBasePosition && (
-        <g className="animate-float">
+        <g className="tile-animal">
           <circle
             cx={cx}
             cy={cy}

@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { X, ArrowLeft } from 'lucide-react';
+import '@/styles/bottom-sheet.css';
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -30,45 +31,33 @@ export function BottomSheet({ isOpen, onClose, onBack, title, children, slideDir
 
   return (
     <div 
-      className={`fixed inset-0 z-50 flex items-start justify-center ${
-        isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-      }`}
-      style={{ 
-        background: noOverlay ? 'transparent' : 'rgba(0,0,0,0.15)',
-        transition: 'opacity 250ms cubic-bezier(0.4, 0, 0.2, 1)'
-      }}
+      className={`bottom-sheet-overlay ${isOpen ? 'open' : 'closed'} ${noOverlay ? 'no-overlay' : ''}`}
       onClick={onClose}
     >
       <div 
-        className={`w-full max-w-[520px] mx-4 bg-white rounded-[10px] ${
-          isOpen ? 'translate-y-[72px]' : '-translate-y-full'
-        }`}
-        style={{
-          transition: 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-          paddingBottom: 'max(20px, env(safe-area-inset-bottom))'
-        }}
+        className={`bottom-sheet-content ${isOpen ? 'open' : 'closed'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-between items-center px-4 py-3.5 border-b border-border/10">
+        <div className="bottom-sheet-header">
           {onBack ? (
             <button 
               onClick={onBack}
-              className="p-2 rounded-lg hover:bg-black/5 transition-colors"
+              className="bottom-sheet-back-button"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
           ) : (
-            <div className="w-9 h-9" />
+            <div className="bottom-sheet-spacer" />
           )}
-          <h2 className="text-base font-bungee text-foreground absolute left-1/2 -translate-x-1/2">{title}</h2>
+          <h2 className="bottom-sheet-title">{title}</h2>
           <button 
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-black/5 transition-colors"
+            className="bottom-sheet-close-button"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4">
+        <div className="bottom-sheet-body">
           {children}
         </div>
       </div>
