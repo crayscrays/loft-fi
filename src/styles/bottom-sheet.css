@@ -32,7 +32,7 @@
   background: white;
   border-radius: 10px;
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  /* padding-bottom: max(20px, env(safe-area-inset-bottom)); */
 }
 
 .bottom-sheet-content.open {
@@ -68,7 +68,7 @@
 
 .bottom-sheet-title {
   font-size: 1rem;
-  font-family: 'Bungee', sans-serif;
+  font-family: "Bungee", sans-serif;
   color: var(--foreground);
   position: absolute;
   left: 50%;
