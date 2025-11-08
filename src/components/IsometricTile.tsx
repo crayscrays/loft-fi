@@ -65,6 +65,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             height={previewFurniture.size.height * 24}
             preserveAspectRatio="xMidYMid meet"
             opacity="0.5"
+            transform={previewFurniture.needsMirroring && position.face === 'left' ? `scale(-1, 1) translate(${-2 * cx}, 0)` : undefined}
           />
         </g>
       )}
@@ -89,6 +90,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             width={furniture.size.width * 30}
             height={furniture.size.height * 24}
             preserveAspectRatio="xMidYMid meet"
+            transform={furniture.needsMirroring && position.face === 'left' ? `scale(-1, 1) translate(${-2 * cx}, 0)` : undefined}
           />
           {/* Remove indicator on hover */}
           <text

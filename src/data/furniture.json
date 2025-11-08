@@ -12,6 +12,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 5,
       "Whiskers": 3,
@@ -32,6 +33,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 2,
       "Whiskers": 5,
@@ -52,6 +54,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 3,
       "Whiskers": 2,
@@ -72,6 +75,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 1,
       "Whiskers": 4,
@@ -92,6 +96,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 4,
       "Whiskers": 5,
@@ -112,6 +117,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 4,
       "Whiskers": 2,
@@ -132,6 +138,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "wall",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 3,
       "Whiskers": 4,
@@ -152,6 +159,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 2,
       "Whiskers": 3,
@@ -172,6 +180,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 2,
       "Whiskers": 5,
@@ -192,6 +201,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "floor",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 5,
       "Whiskers": 4,
@@ -212,6 +222,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "wall",
+    "needsMirroring": true,
     "animalHitRates": {
       "Fluffy": 4,
       "Whiskers": 3,
@@ -232,6 +243,7 @@
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
     "placementType": "wall",
+    "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 1,
       "Whiskers": 4,
@@ -252,6 +264,7 @@
     },
     "image": "/src/assets/furniture/shelf.png",
     "placementType": "wall",
+    "needsMirroring": true,
     "animalHitRates": {
       "Fluffy": 3,
       "Whiskers": 5,

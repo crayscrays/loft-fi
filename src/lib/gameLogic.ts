@@ -3,7 +3,7 @@ import furnitureData from '@/data/furniture.json';
 
 export const GRID_SIZE = 3;
 
-export const FURNITURE_CATALOG: Furniture[] = furnitureData as Furniture[];
+export const FURNITURE_CATALOG: Furniture[] = furnitureData as unknown as Furniture[];
 
 export const ANIMAL_TYPES = [
   { name: 'Fluffy', color: '#FF8E53', moneyDropRate: 2 },
