@@ -20,8 +20,9 @@ const Index = () => {
   } = useGameState();
 
   const [activeSheet, setActiveSheet] = useState<string | null>(null);
-  const [buildView, setBuildView] = useState<'main' | 'owned' | 'buy'>('main');
+  const [buildView, setBuildView] = useState<'main' | 'owned' | 'categories' | 'buy'>('main');
   const [slideDirection, setSlideDirection] = useState<'forward' | 'backward'>('forward');
+  const [selectedCategory, setSelectedCategory] = useState<'furniture' | 'walls' | 'land' | 'backdrop' | null>(null);
   const [selectedBuyItem, setSelectedBuyItem] = useState<Furniture | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [previewPosition, setPreviewPosition] = useState<GridPosition | null>(null);
@@ -175,11 +176,18 @@ const Index = () => {
         }}
         onBack={buildView !== 'main' ? () => {
           setSlideDirection('backward');
-          setBuildView('main');
+          if (buildView === 'buy') {
+            setBuildView('categories');
+          } else if (buildView === 'categories') {
+            setBuildView('main');
+            setSelectedCategory(null);
+          } else {
+            setBuildView('main');
+          }
           setSelectedBuyItem(null);
           setCurrentPage(0);
         } : undefined}
-        title={buildView === 'buy' ? 'Buy New Furniture' : buildView === 'owned' ? 'Owned Item' : 'Build'}
+        title={buildView === 'buy' ? 'Buy New Furniture' : buildView === 'categories' ? 'Select Category' : buildView === 'owned' ? 'Owned Item' : 'Build'}
         slideDirection={slideDirection}
         noAnimation={false}
       >
@@ -198,12 +206,59 @@ const Index = () => {
             <button
               onClick={() => {
                 setSlideDirection('forward');
-                setBuildView('buy');
+                setBuildView('categories');
               }}
               className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
             >
               <div className="text-3xl mb-2">✨</div>
               <span className="block text-sm font-bungee">BUY<br/>NEW ITEM</span>
+            </button>
+          </div>
+        ) : buildView === 'categories' ? (
+          <div className="grid grid-cols-2 gap-4">
+            <button
+              onClick={() => {
+                setSelectedCategory('furniture');
+                setSlideDirection('forward');
+                setBuildView('buy');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🛋️</div>
+              <span className="block text-sm font-bungee">FURNITURE</span>
+            </button>
+            <button
+              onClick={() => {
+                setSelectedCategory('walls');
+                setSlideDirection('forward');
+                setBuildView('buy');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🧱</div>
+              <span className="block text-sm font-bungee">WALLS</span>
+            </button>
+            <button
+              onClick={() => {
+                setSelectedCategory('land');
+                setSlideDirection('forward');
+                setBuildView('buy');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🌱</div>
+              <span className="block text-sm font-bungee">LAND</span>
+            </button>
+            <button
+              onClick={() => {
+                setSelectedCategory('backdrop');
+                setSlideDirection('forward');
+                setBuildView('buy');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🖼️</div>
+              <span className="block text-sm font-bungee">BACKDROP</span>
             </button>
           </div>
         ) : buildView === 'buy' ? (
