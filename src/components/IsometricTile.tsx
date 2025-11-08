@@ -34,6 +34,13 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       className="tile-group" 
       onClick={handleClick}
     >
+      {/* Subtle hover indicator for placeable tiles */}
+      {canPlace && (
+        <polygon
+          points={tilePath}
+          className="tile-hover-overlay"
+        />
+      )}
 
       {/* Preview furniture - transparent */}
       {isPreview && previewFurniture && (

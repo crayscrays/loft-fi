@@ -5,9 +5,10 @@
 }
 
 .tile-hover-overlay {
-  fill: rgba(255, 255, 255, 0.25);
+  fill: rgba(255, 255, 255, 0.15);
   opacity: 0;
   transition: opacity 150ms;
+  pointer-events: none;
 }
 
 .tile-group:hover .tile-hover-overlay {
