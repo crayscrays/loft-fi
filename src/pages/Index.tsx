@@ -21,7 +21,7 @@ const Index = () => {
   } = useGameState();
 
   const [activeSheet, setActiveSheet] = useState<string | null>(null);
-  const [buildView, setBuildView] = useState<'main' | 'owned' | 'categories' | 'buy'>('main');
+  const [buildView, setBuildView] = useState<'main' | 'owned' | 'categories' | 'buy' | 'owned-categories'>('main');
   const [slideDirection, setSlideDirection] = useState<'forward' | 'backward'>('forward');
   const [selectedCategory, setSelectedCategory] = useState<'furniture' | 'walls' | 'land' | 'backdrop' | null>(null);
   const [selectedBuyItem, setSelectedBuyItem] = useState<Furniture | null>(null);
@@ -31,6 +31,8 @@ const Index = () => {
   const [purchasedItem, setPurchasedItem] = useState<Furniture | null>(null);
   const [showPurchaseDialog, setShowPurchaseDialog] = useState(false);
   const [canPlaceItem, setCanPlaceItem] = useState(true);
+  const [activeBackdropColor, setActiveBackdropColor] = useState<string>('#f8f8f8');
+  const [activeWallImage, setActiveWallImage] = useState<string>('/bg.svg');
 
   const ITEMS_PER_PAGE = 6;
   
@@ -46,7 +48,7 @@ const Index = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background overflow-hidden font-bungee">
+    <div className="min-h-screen bg-background overflow-hidden font-bungee" style={{ backgroundColor: activeBackdropColor }}>
       {/* Top-right menu button */}
       <div 
         className="fixed z-50"
@@ -80,7 +82,7 @@ const Index = () => {
           <div 
             className="absolute inset-0 pointer-events-none z-[1]"
             style={{
-              background: 'url(/bg.svg) center/100% 100% no-repeat'
+              background: `url(${activeWallImage}) center/100% 100% no-repeat`
             }}
           />
           <div className="absolute inset-0 z-[2]">
@@ -188,13 +190,24 @@ const Index = () => {
           } else if (buildView === 'categories') {
             setBuildView('main');
             setSelectedCategory(null);
+          } else if (buildView === 'owned-categories') {
+            setBuildView('main');
+            setSelectedCategory(null);
+          } else if (buildView === 'owned') {
+            setBuildView('owned-categories');
           } else {
             setBuildView('main');
           }
           setSelectedBuyItem(null);
           setCurrentPage(0);
         } : undefined}
-        title={buildView === 'buy' ? 'Buy New Furniture' : buildView === 'categories' ? 'Select Category' : buildView === 'owned' ? 'Owned Item' : 'Build'}
+        title={
+          buildView === 'buy' ? 'Buy New Furniture' : 
+          buildView === 'categories' ? 'Select Category' : 
+          buildView === 'owned-categories' ? 'Select Category' :
+          buildView === 'owned' ? 'Owned Item' : 
+          'Build'
+        }
         slideDirection={slideDirection}
         noAnimation={false}
       >
@@ -203,7 +216,7 @@ const Index = () => {
             <button
               onClick={() => {
                 setSlideDirection('forward');
-                setBuildView('owned');
+                setBuildView('owned-categories');
               }}
               className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
             >
@@ -219,6 +232,57 @@ const Index = () => {
             >
               <div className="text-3xl mb-2">✨</div>
               <span className="block text-sm font-bungee">BUY<br/>NEW ITEM</span>
+            </button>
+          </div>
+        ) : buildView === 'owned-categories' ? (
+          <div className="grid grid-cols-2 gap-4">
+            <button
+              onClick={() => {
+                setSelectedCategory('furniture');
+                setCurrentPage(0);
+                setSlideDirection('forward');
+                setBuildView('owned');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🛋️</div>
+              <span className="block text-sm font-bungee">FURNITURE</span>
+            </button>
+            <button
+              onClick={() => {
+                setSelectedCategory('walls');
+                setCurrentPage(0);
+                setSlideDirection('forward');
+                setBuildView('owned');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🧱</div>
+              <span className="block text-sm font-bungee">WALLS</span>
+            </button>
+            <button
+              onClick={() => {
+                setSelectedCategory('land');
+                setCurrentPage(0);
+                setSlideDirection('forward');
+                setBuildView('owned');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🌱</div>
+              <span className="block text-sm font-bungee">LAND</span>
+            </button>
+            <button
+              onClick={() => {
+                setSelectedCategory('backdrop');
+                setCurrentPage(0);
+                setSlideDirection('forward');
+                setBuildView('owned');
+              }}
+              className="bg-[#f7f7fb] rounded-[10px] p-6 text-center shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] hover:bg-[#f1f1f9] flex flex-col items-center justify-center min-h-[140px] transition-colors"
+            >
+              <div className="text-3xl mb-2">🖼️</div>
+              <span className="block text-sm font-bungee">BACKDROP</span>
             </button>
           </div>
         ) : buildView === 'categories' ? (
@@ -365,13 +429,22 @@ const Index = () => {
             {/* Items Grid */}
             <div className="grid grid-cols-3 gap-2">
               {(() => {
-                // Combine inventory and placed furniture for owned view
+                // Get catalog items for selected category
+                const categoryItems = selectedCategory ? getCatalogByCategory(selectedCategory) : [];
+                
+                // Combine inventory and placed furniture for owned view, filtered by category
                 const placedFurnitureList = Array.from(gameState.placedFurniture.values())
                   .filter((item, index, self) => 
                     index === self.findIndex(f => f.id === item.id)
                   );
                 const allOwnedFurniture = [...gameState.furniture, ...placedFurnitureList];
-                return allOwnedFurniture.slice(currentPage * ITEMS_PER_PAGE, (currentPage + 1) * ITEMS_PER_PAGE).map((item) => {
+                
+                // Filter by category
+                const filteredOwned = selectedCategory 
+                  ? allOwnedFurniture.filter(item => categoryItems.some(cat => cat.id === item.id))
+                  : allOwnedFurniture;
+                
+                return filteredOwned.slice(currentPage * ITEMS_PER_PAGE, (currentPage + 1) * ITEMS_PER_PAGE).map((item) => {
                   const isPlaced = Array.from(gameState.placedFurniture.values()).some(placed => placed.id === item.id);
                   const isSelected = selectedFurniture?.id === item.id;
                   
@@ -402,12 +475,16 @@ const Index = () => {
 
             {/* Pagination */}
             {(() => {
+              const categoryItems = selectedCategory ? getCatalogByCategory(selectedCategory) : [];
               const placedFurnitureList = Array.from(gameState.placedFurniture.values())
                 .filter((item, index, self) => 
                   index === self.findIndex(f => f.id === item.id)
                 );
-              const totalOwnedItems = gameState.furniture.length + placedFurnitureList.length;
-              const totalOwnedPages = Math.ceil(totalOwnedItems / ITEMS_PER_PAGE);
+              const allOwnedFurniture = [...gameState.furniture, ...placedFurnitureList];
+              const filteredOwned = selectedCategory 
+                ? allOwnedFurniture.filter(item => categoryItems.some(cat => cat.id === item.id))
+                : allOwnedFurniture;
+              const totalOwnedPages = Math.ceil(filteredOwned.length / ITEMS_PER_PAGE);
               return totalOwnedPages > 1 && (
                 <div className="flex items-center justify-center gap-3">
                   <button
@@ -444,6 +521,13 @@ const Index = () => {
               onClick={() => {
                 if (selectedFurniture) {
                   const isPlaced = Array.from(gameState.placedFurniture.entries()).find(([_, placed]) => placed.id === selectedFurniture.id);
+                  
+                  // Check if it's a backdrop or wall that should take immediate effect
+                  const backdropItems = getCatalogByCategory('backdrop');
+                  const wallItems = getCatalogByCategory('walls');
+                  const isBackdrop = backdropItems.some(item => item.id === selectedFurniture.id);
+                  const isWall = wallItems.some(item => item.id === selectedFurniture.id);
+                  
                   if (isPlaced) {
                     // Remove the furniture
                     const [posKey, placedItem] = isPlaced;
@@ -452,9 +536,22 @@ const Index = () => {
                       setSelectedFurniture(null);
                     }
                   } else {
-                    // Place the furniture
-                    setActiveSheet(null);
-                    setBuildView('main');
+                    // Apply immediate effect for backdrop and walls
+                    if (isBackdrop) {
+                      setActiveBackdropColor(selectedFurniture.color);
+                      setSelectedFurniture(null);
+                      setActiveSheet(null);
+                      setBuildView('main');
+                    } else if (isWall) {
+                      setActiveWallImage(selectedFurniture.image);
+                      setSelectedFurniture(null);
+                      setActiveSheet(null);
+                      setBuildView('main');
+                    } else {
+                      // Place the furniture normally
+                      setActiveSheet(null);
+                      setBuildView('main');
+                    }
                   }
                 }
               }}
@@ -469,7 +566,13 @@ const Index = () => {
                 ? 'SELECT AN ITEM' 
                 : Array.from(gameState.placedFurniture.values()).some(placed => placed.id === selectedFurniture.id)
                   ? 'REMOVE'
-                  : 'PLACE ITEM'}
+                  : (() => {
+                      const backdropItems = getCatalogByCategory('backdrop');
+                      const wallItems = getCatalogByCategory('walls');
+                      const isBackdrop = backdropItems.some(item => item.id === selectedFurniture.id);
+                      const isWall = wallItems.some(item => item.id === selectedFurniture.id);
+                      return isBackdrop || isWall ? 'APPLY' : 'PLACE ITEM';
+                    })()}
             </button>
           </div>
         )}
@@ -607,14 +710,38 @@ const Index = () => {
                 </div>
                 <button
                   onClick={() => {
-                    setSelectedFurniture(purchasedItem);
-                    setShowPurchaseDialog(false);
-                    setActiveSheet(null);
-                    setBuildView('main');
+                    // Check if it's a backdrop or wall
+                    const backdropItems = getCatalogByCategory('backdrop');
+                    const wallItems = getCatalogByCategory('walls');
+                    const isBackdrop = backdropItems.some(item => item.id === purchasedItem.id);
+                    const isWall = wallItems.some(item => item.id === purchasedItem.id);
+                    
+                    if (isBackdrop) {
+                      setActiveBackdropColor(purchasedItem.color);
+                      setShowPurchaseDialog(false);
+                      setActiveSheet(null);
+                      setBuildView('main');
+                    } else if (isWall) {
+                      setActiveWallImage(purchasedItem.image);
+                      setShowPurchaseDialog(false);
+                      setActiveSheet(null);
+                      setBuildView('main');
+                    } else {
+                      setSelectedFurniture(purchasedItem);
+                      setShowPurchaseDialog(false);
+                      setActiveSheet(null);
+                      setBuildView('main');
+                    }
                   }}
                   className="w-full h-11 rounded-[10px] bg-[#6656f6] text-white hover:bg-[#5545e5] font-bungee text-xs uppercase transition-colors"
                 >
-                  PLACE ITEM
+                  {(() => {
+                    const backdropItems = getCatalogByCategory('backdrop');
+                    const wallItems = getCatalogByCategory('walls');
+                    const isBackdrop = backdropItems.some(item => item.id === purchasedItem.id);
+                    const isWall = wallItems.some(item => item.id === purchasedItem.id);
+                    return isBackdrop || isWall ? 'APPLY NOW' : 'PLACE ITEM';
+                  })()}
                 </button>
               </>
             )}
