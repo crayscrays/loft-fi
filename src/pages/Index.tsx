@@ -223,7 +223,7 @@ const Index = () => {
                       className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
                       style={{ backgroundColor: item.color }}
                     >
-                      <div className="text-2xl">{item.image}</div>
+                      <img src={item.image} alt={item.name} className="w-12 h-12 object-contain" />
                     </div>
                     <h3 className="text-[10px] mb-1 font-bungee uppercase leading-tight">{item.name}</h3>
                     <div className="flex items-center justify-center gap-1 text-[10px]">
@@ -318,7 +318,7 @@ const Index = () => {
                         className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
                         style={{ backgroundColor: item.color }}
                       >
-                        <div className="text-2xl">{item.image}</div>
+                        <img src={item.image} alt={item.name} className="w-12 h-12 object-contain" />
                       </div>
                       <h3 className="text-[10px] mb-1 font-bungee uppercase leading-tight">{item.name}</h3>
                       <div className="flex items-center justify-center gap-1 text-[10px]">
@@ -464,7 +464,7 @@ const Index = () => {
                   className="w-full aspect-square rounded-lg mb-1.5 flex items-center justify-center"
                   style={{ backgroundColor: item.color }}
                 >
-                  <div className="text-2xl">{item.image}</div>
+                  <img src={item.image} alt={item.name} className="w-12 h-12 object-contain" />
                 </div>
                 <span className="block text-xs">{item.name}</span>
               </button>
@@ -524,7 +524,7 @@ const Index = () => {
                     className="w-24 h-24 rounded-lg flex items-center justify-center"
                     style={{ backgroundColor: purchasedItem.color }}
                   >
-                    <div className="text-4xl">{purchasedItem.image}</div>
+                    <img src={purchasedItem.image} alt={purchasedItem.name} className="w-16 h-16 object-contain" />
                   </div>
                   <h3 className="font-bungee text-lg uppercase">{purchasedItem.name}</h3>
                   <p className="text-sm text-muted-foreground text-center">
