@@ -97,15 +97,31 @@ export function getOccupiedPositions(furniture: Furniture, basePosition: GridPos
   const positions: string[] = [];
   const { width, height } = furniture.size;
   
-  for (let dx = 0; dx < width; dx++) {
-    for (let dy = 0; dy < height; dy++) {
-      const pos: GridPosition = {
-        x: basePosition.x + dx,
-        y: basePosition.y + dy,
-        z: basePosition.z,
-        face: basePosition.face,
-      };
-      positions.push(getPositionKey(pos));
+  if (basePosition.face === 'floor') {
+    // Floor items extend in x and z directions
+    for (let dx = 0; dx < width; dx++) {
+      for (let dz = 0; dz < height; dz++) {
+        const pos: GridPosition = {
+          x: basePosition.x + dx,
+          y: 0,
+          z: basePosition.z + dz,
+          face: 'floor',
+        };
+        positions.push(getPositionKey(pos));
+      }
+    }
+  } else {
+    // Wall items extend in their respective directions
+    for (let dx = 0; dx < width; dx++) {
+      for (let dy = 0; dy < height; dy++) {
+        const pos: GridPosition = {
+          x: basePosition.x + (basePosition.face === 'left' ? 0 : dx),
+          y: basePosition.y + dy,
+          z: basePosition.z + (basePosition.face === 'left' ? dx : 0),
+          face: basePosition.face,
+        };
+        positions.push(getPositionKey(pos));
+      }
     }
   }
   
@@ -128,8 +144,20 @@ export function canPlaceFurniture(
   }
   
   // Check if furniture fits within grid bounds
-  if (position.x + width > GRID_SIZE || position.y + height > GRID_SIZE) {
-    return false;
+  if (position.face === 'floor') {
+    if (position.x + width > GRID_SIZE || position.z + height > GRID_SIZE) {
+      return false;
+    }
+  } else {
+    if (position.y + height > GRID_SIZE) {
+      return false;
+    }
+    if (position.face === 'left' && position.z + width > GRID_SIZE) {
+      return false;
+    }
+    if (position.face === 'right' && position.x + width > GRID_SIZE) {
+      return false;
+    }
   }
   
   // Check if all required tiles are free
@@ -140,14 +168,14 @@ export function canPlaceFurniture(
   
   // For floor items with wallHeight, check if wall space above is free
   if (furniture.placementType === 'floor' && furniture.wallHeight && furniture.wallHeight > 0) {
-    // Check left wall (x=0)
+    // Check if this floor item would collide with anything on the left wall (x=0)
     if (position.x === 0) {
-      for (let dy = 0; dy < height; dy++) {
+      for (let dz = 0; dz < height; dz++) {
         for (let wallY = 0; wallY < furniture.wallHeight; wallY++) {
           const leftWallPos: GridPosition = {
             x: 0,
             y: wallY,
-            z: position.z + dy,
+            z: position.z + dz,
             face: 'left',
           };
           if (placedFurniture.has(getPositionKey(leftWallPos))) {
@@ -157,7 +185,7 @@ export function canPlaceFurniture(
       }
     }
     
-    // Check right wall (z=0)
+    // Check if this floor item would collide with anything on the right wall (z=0)
     if (position.z === 0) {
       for (let dx = 0; dx < width; dx++) {
         for (let wallY = 0; wallY < furniture.wallHeight; wallY++) {
@@ -183,20 +211,18 @@ export function canPlaceFurniture(
         
         // Check if this floor item blocks the wall position we're trying to place at
         if (position.face === 'left' && floorPos.x === 0) {
-          // Check if z coordinate overlaps with any of the floor item's tiles
-          for (let dy = 0; dy < placedItem.size.height; dy++) {
-            if (floorPos.z + dy === position.z) {
-              // Check if wallHeight extends to or above this y position
+          // Left wall: check if z overlaps and y is within wallHeight
+          for (let dz = 0; dz < placedItem.size.height; dz++) {
+            if (position.z >= floorPos.z + dz && position.z < floorPos.z + dz + 1) {
               if (position.y < placedItem.wallHeight) {
                 return false;
               }
             }
           }
         } else if (position.face === 'right' && floorPos.z === 0) {
-          // Check if x coordinate overlaps with any of the floor item's tiles
+          // Right wall: check if x overlaps and y is within wallHeight
           for (let dx = 0; dx < placedItem.size.width; dx++) {
-            if (floorPos.x + dx === position.x) {
-              // Check if wallHeight extends to or above this y position
+            if (position.x >= floorPos.x + dx && position.x < floorPos.x + dx + 1) {
               if (position.y < placedItem.wallHeight) {
                 return false;
               }
