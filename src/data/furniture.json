@@ -271,5 +271,27 @@
       "Shadow": 2,
       "Mittens": 4
     }
+  },
+  {
+    "id": "big-cat-house",
+    "name": "Big Cat House",
+    "description": "Multi-level tower with platforms",
+    "cost": 150,
+    "color": "#E89B7C",
+    "attractiveness": 4,
+    "size": {
+      "width": 2,
+      "height": 2
+    },
+    "image": "/src/assets/furniture/big-cat-house.png",
+    "placementType": "floor",
+    "needsMirroring": false,
+    "wallHeight": 2,
+    "animalHitRates": {
+      "Fluffy": 4,
+      "Whiskers": 4,
+      "Shadow": 3,
+      "Mittens": 5
+    }
   }
 ]

@@ -6,6 +6,7 @@ import { useGameState } from '@/hooks/useGameState';
 import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight, Check, X } from 'lucide-react';
 import { Furniture, GridPosition } from '@/types/game';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { canPlaceFurniture } from '@/lib/gameLogic';
 
 const Index = () => {
   const {
@@ -27,6 +28,7 @@ const Index = () => {
   const [showPlacementConfirm, setShowPlacementConfirm] = useState(false);
   const [purchasedItem, setPurchasedItem] = useState<Furniture | null>(null);
   const [showPurchaseDialog, setShowPurchaseDialog] = useState(false);
+  const [canPlaceItem, setCanPlaceItem] = useState(true);
 
   const ITEMS_PER_PAGE = 6;
   const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
@@ -83,6 +85,7 @@ const Index = () => {
                 if (selectedFurniture) {
                   setPreviewPosition(position);
                   setShowPlacementConfirm(true);
+                  setCanPlaceItem(canPlaceFurniture(selectedFurniture, position, gameState.placedFurniture));
                 }
               }}
               onTileHover={() => {}}
@@ -496,13 +499,18 @@ const Index = () => {
             </button>
             <button
               onClick={() => {
-                if (previewPosition) {
+                if (previewPosition && canPlaceItem) {
                   placeFurniture(previewPosition);
                   setShowPlacementConfirm(false);
                   setPreviewPosition(null);
                 }
               }}
-              className="w-12 h-12 rounded-full bg-[#6656f6] text-white hover:bg-[#5545e5] shadow-lg transition-all flex items-center justify-center"
+              disabled={!canPlaceItem}
+              className={`w-12 h-12 rounded-full shadow-lg transition-all flex items-center justify-center ${
+                canPlaceItem 
+                  ? 'bg-[#6656f6] text-white hover:bg-[#5545e5]' 
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-50'
+              }`}
             >
               <Check className="w-6 h-6" strokeWidth={2.5} />
             </button>

@@ -134,5 +134,42 @@ export function canPlaceFurniture(
   
   // Check if all required tiles are free
   const occupiedPositions = getOccupiedPositions(furniture, position);
-  return occupiedPositions.every(key => !placedFurniture.has(key));
+  const allFree = occupiedPositions.every(key => !placedFurniture.has(key));
+  
+  if (!allFree) return false;
+  
+  // For floor items with wallHeight, check if wall space above is free
+  if (furniture.placementType === 'floor' && furniture.wallHeight && furniture.wallHeight > 0) {
+    // Check left wall
+    for (let dx = 0; dx < width; dx++) {
+      for (let dz = 0; dz < furniture.wallHeight; dz++) {
+        const leftWallPos: GridPosition = {
+          x: position.x + dx,
+          y: dz,
+          z: position.z,
+          face: 'left',
+        };
+        if (placedFurniture.has(getPositionKey(leftWallPos))) {
+          return false;
+        }
+      }
+    }
+    
+    // Check right wall
+    for (let dy = 0; dy < height; dy++) {
+      for (let dz = 0; dz < furniture.wallHeight; dz++) {
+        const rightWallPos: GridPosition = {
+          x: position.x,
+          y: position.y + dy,
+          z: dz,
+          face: 'right',
+        };
+        if (placedFurniture.has(getPositionKey(rightWallPos))) {
+          return false;
+        }
+      }
+    }
+  }
+  
+  return true;
 }

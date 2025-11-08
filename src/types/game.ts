@@ -16,6 +16,7 @@ export interface Furniture {
   image: string; // Path to image or emoji
   placementType: 'wall' | 'floor'; // Where the furniture can be placed
   needsMirroring: boolean; // Whether to flip the image on left wall
+  wallHeight?: number; // How many wall tiles above this floor item (for floor items that extend upward)
   position?: GridPosition;
   animalHitRates: { [animalName: string]: number }; // probability weights for each animal type
 }

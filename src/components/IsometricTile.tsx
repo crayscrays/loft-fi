@@ -52,10 +52,11 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             width={previewFurniture.size.width * 40}
             height={previewFurniture.size.height * 30}
             fill={previewFurniture.color}
-            stroke="hsl(var(--primary))"
+            stroke={canPlace ? "hsl(var(--primary))" : "#ef4444"}
             strokeWidth="2"
             rx="4"
             opacity="0.5"
+            style={{ filter: canPlace ? 'none' : 'brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(2)' }}
           />
           <image
             href={previewFurniture.image}
@@ -65,6 +66,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             height={previewFurniture.size.height * 24}
             preserveAspectRatio="xMidYMid meet"
             opacity="0.5"
+            style={{ filter: canPlace ? 'none' : 'brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(2)' }}
             transform={previewFurniture.needsMirroring && position.face === 'left' ? `scale(-1, 1) translate(${-2 * cx}, 0)` : undefined}
           />
         </g>
