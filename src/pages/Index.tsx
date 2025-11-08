@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { IsometricRoom } from '@/components/IsometricRoom';
 import { FurnitureShop } from '@/components/FurnitureShop';
 import { BottomSheet } from '@/components/BottomSheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useGameState } from '@/hooks/useGameState';
 import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight, Check, X } from 'lucide-react';
 import { Furniture, GridPosition } from '@/types/game';
@@ -25,6 +26,7 @@ const Index = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [previewPosition, setPreviewPosition] = useState<GridPosition | null>(null);
   const [showPlacementConfirm, setShowPlacementConfirm] = useState(false);
+  const [purchaseConfirmItem, setPurchaseConfirmItem] = useState<Furniture | null>(null);
 
   const ITEMS_PER_PAGE = 6;
   const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
@@ -240,6 +242,7 @@ const Index = () => {
               onClick={() => {
                 if (selectedBuyItem && gameState.currency >= selectedBuyItem.cost) {
                   purchaseFurniture(selectedBuyItem);
+                  setPurchaseConfirmItem(selectedBuyItem);
                   setSelectedBuyItem(null);
                 }
               }}
@@ -438,6 +441,47 @@ const Index = () => {
           <p className="text-center text-sm text-muted-foreground py-8">No furniture in inventory</p>
         )}
       </BottomSheet>
+
+      {/* Purchase Confirmation Dialog */}
+      <Dialog open={!!purchaseConfirmItem} onOpenChange={(open) => !open && setPurchaseConfirmItem(null)}>
+        <DialogContent className="sm:max-w-md">
+          <button
+            onClick={() => setPurchaseConfirmItem(null)}
+            className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
+          >
+            <X className="h-4 w-4" />
+            <span className="sr-only">Close</span>
+          </button>
+          <DialogHeader>
+            <DialogTitle className="text-center text-lg font-bungee">Item Purchased!</DialogTitle>
+          </DialogHeader>
+          {purchaseConfirmItem && (
+            <div className="flex flex-col items-center gap-4 py-4">
+              <div 
+                className="w-24 h-24 rounded-lg flex items-center justify-center"
+                style={{ backgroundColor: purchaseConfirmItem.color }}
+              >
+                <div className="text-4xl">🪑</div>
+              </div>
+              <div className="text-center">
+                <h3 className="font-bungee text-base mb-1">{purchaseConfirmItem.name}</h3>
+                <p className="text-sm text-muted-foreground">{purchaseConfirmItem.description}</p>
+              </div>
+              <button
+                onClick={() => {
+                  setSelectedFurniture(purchaseConfirmItem);
+                  setPurchaseConfirmItem(null);
+                  setActiveSheet(null);
+                  setBuildView('main');
+                }}
+                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 rounded-md font-bungee transition-colors"
+              >
+                PLACE
+              </button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Placement Confirmation Buttons */}
       {showPlacementConfirm && (
