@@ -441,7 +441,7 @@ const Index = () => {
                 
                 // Filter by category
                 const filteredOwned = selectedCategory 
-                  ? allOwnedFurniture.filter(item => categoryItems.some(cat => cat.id === item.id))
+                  ? allOwnedFurniture.filter(item => categoryItems.some(cat => item.id.startsWith(cat.id)))
                   : allOwnedFurniture;
                 
                 return filteredOwned.slice(currentPage * ITEMS_PER_PAGE, (currentPage + 1) * ITEMS_PER_PAGE).map((item) => {
@@ -482,7 +482,7 @@ const Index = () => {
                 );
               const allOwnedFurniture = [...gameState.furniture, ...placedFurnitureList];
               const filteredOwned = selectedCategory 
-                ? allOwnedFurniture.filter(item => categoryItems.some(cat => cat.id === item.id))
+                ? allOwnedFurniture.filter(item => categoryItems.some(cat => item.id.startsWith(cat.id)))
                 : allOwnedFurniture;
               const totalOwnedPages = Math.ceil(filteredOwned.length / ITEMS_PER_PAGE);
               return totalOwnedPages > 1 && (
@@ -525,8 +525,8 @@ const Index = () => {
                   // Check if it's a backdrop or wall that should take immediate effect
                   const backdropItems = getCatalogByCategory('backdrop');
                   const wallItems = getCatalogByCategory('walls');
-                  const isBackdrop = backdropItems.some(item => item.id === selectedFurniture.id);
-                  const isWall = wallItems.some(item => item.id === selectedFurniture.id);
+                  const isBackdrop = backdropItems.some(item => selectedFurniture.id.startsWith(item.id));
+                  const isWall = wallItems.some(item => selectedFurniture.id.startsWith(item.id));
                   
                   if (isPlaced) {
                     // Remove the furniture
@@ -569,8 +569,8 @@ const Index = () => {
                   : (() => {
                       const backdropItems = getCatalogByCategory('backdrop');
                       const wallItems = getCatalogByCategory('walls');
-                      const isBackdrop = backdropItems.some(item => item.id === selectedFurniture.id);
-                      const isWall = wallItems.some(item => item.id === selectedFurniture.id);
+                      const isBackdrop = backdropItems.some(item => selectedFurniture.id.startsWith(item.id));
+                      const isWall = wallItems.some(item => selectedFurniture.id.startsWith(item.id));
                       return isBackdrop || isWall ? 'APPLY' : 'PLACE ITEM';
                     })()}
             </button>
@@ -713,8 +713,8 @@ const Index = () => {
                     // Check if it's a backdrop or wall
                     const backdropItems = getCatalogByCategory('backdrop');
                     const wallItems = getCatalogByCategory('walls');
-                    const isBackdrop = backdropItems.some(item => item.id === purchasedItem.id);
-                    const isWall = wallItems.some(item => item.id === purchasedItem.id);
+                    const isBackdrop = backdropItems.some(item => purchasedItem.id.startsWith(item.id));
+                    const isWall = wallItems.some(item => purchasedItem.id.startsWith(item.id));
                     
                     if (isBackdrop) {
                       setActiveBackdropColor(purchasedItem.color);
@@ -738,8 +738,8 @@ const Index = () => {
                   {(() => {
                     const backdropItems = getCatalogByCategory('backdrop');
                     const wallItems = getCatalogByCategory('walls');
-                    const isBackdrop = backdropItems.some(item => item.id === purchasedItem.id);
-                    const isWall = wallItems.some(item => item.id === purchasedItem.id);
+                    const isBackdrop = backdropItems.some(item => purchasedItem.id.startsWith(item.id));
+                    const isWall = wallItems.some(item => purchasedItem.id.startsWith(item.id));
                     return isBackdrop || isWall ? 'APPLY NOW' : 'PLACE ITEM';
                   })()}
                 </button>
