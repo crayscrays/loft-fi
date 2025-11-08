@@ -34,14 +34,6 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
       className="tile-group" 
       onClick={handleClick}
     >
-      {/* Hover overlay for placeable tiles */}
-      {canPlace && (
-        <polygon
-          points={tilePath}
-          fill="rgba(255,255,255,0.25)"
-          className="tile-hover-overlay"
-        />
-      )}
 
       {/* Preview furniture - transparent */}
       {isPreview && previewFurniture && (
@@ -52,7 +44,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             width={previewFurniture.size.width * 40}
             height={previewFurniture.size.height * 30}
             fill={previewFurniture.color}
-            stroke="hsl(var(--primary))"
+            stroke={`var(--primary)`}
             strokeWidth="2"
             rx="4"
             opacity="0.5"
@@ -69,7 +61,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             width={furniture.size.width * 40}
             height={furniture.size.height * 30}
             fill={furniture.color}
-            stroke="hsl(var(--primary))"
+            stroke={`var(--primary)`}
             strokeWidth="2"
             rx="4"
           />
@@ -95,7 +87,7 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             cy={cy}
             r="15"
             fill={animal.color}
-            stroke="hsl(var(--foreground))"
+            stroke={`var(--foreground)`}
             strokeWidth="2"
           />
           {/* Animal eyes */}
