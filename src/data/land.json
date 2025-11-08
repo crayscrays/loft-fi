@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "grass-tile",
+    "name": "Grass Tile",
+    "description": "Fresh green grass flooring",
+    "cost": 5,
+    "color": "#9BC53D",
+    "attractiveness": 1,
+    "size": {
+      "width": 1,
+      "height": 1
+    },
+    "image": "/src/assets/land/grass-tile.png",
+    "placementType": "floor",
+    "needsMirroring": false,
+    "animalHitRates": {
+      "Fluffy": 1,
+      "Whiskers": 1,
+      "Shadow": 1,
+      "Mittens": 1
+    }
+  }
+]
