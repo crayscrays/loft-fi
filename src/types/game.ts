@@ -14,6 +14,7 @@ export interface Furniture {
   attractiveness: number;
   size: { width: number; height: number }; // Grid tiles occupied (e.g., 1x1, 2x1)
   image: string; // Path to image or emoji
+  placementType: 'wall' | 'floor'; // Where the furniture can be placed
   position?: GridPosition;
   animalHitRates: { [animalName: string]: number }; // probability weights for each animal type
 }

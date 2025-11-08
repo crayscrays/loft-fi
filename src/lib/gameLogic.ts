@@ -119,6 +119,14 @@ export function canPlaceFurniture(
 ): boolean {
   const { width, height } = furniture.size;
   
+  // Check placement type matches the face
+  if (furniture.placementType === 'floor' && position.face !== 'floor') {
+    return false;
+  }
+  if (furniture.placementType === 'wall' && position.face === 'floor') {
+    return false;
+  }
+  
   // Check if furniture fits within grid bounds
   if (position.x + width > GRID_SIZE || position.y + height > GRID_SIZE) {
     return false;

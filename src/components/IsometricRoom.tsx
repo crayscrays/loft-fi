@@ -124,7 +124,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
             furniture={furniture}
             animal={animal}
             tilePath={tilePath}
-            canPlace={!!selectedFurniture && !furniture}
+            canPlace={!!selectedFurniture && !furniture && (selectedFurniture.placementType === 'wall')}
             isBasePosition={isBasePosition(furniture, position)}
             isPreview={isPreviewPosition(position)}
             previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
@@ -153,7 +153,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
             furniture={furniture}
             animal={animal}
             tilePath={tilePath}
-            canPlace={!!selectedFurniture && !furniture}
+            canPlace={!!selectedFurniture && !furniture && (selectedFurniture.placementType === 'wall')}
             isBasePosition={isBasePosition(furniture, position)}
             isPreview={isPreviewPosition(position)}
             previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
@@ -182,7 +182,7 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
             furniture={furniture}
             animal={animal}
             tilePath={tilePath}
-            canPlace={!!selectedFurniture && !furniture}
+            canPlace={!!selectedFurniture && !furniture && (selectedFurniture.placementType === 'floor')}
             isBasePosition={isBasePosition(furniture, position)}
             isPreview={isPreviewPosition(position)}
             previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}

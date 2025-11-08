@@ -11,6 +11,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 5,
       "Whiskers": 3,
@@ -30,6 +31,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 2,
       "Whiskers": 5,
@@ -49,6 +51,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 3,
       "Whiskers": 2,
@@ -68,6 +71,7 @@
       "height": 2
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 1,
       "Whiskers": 4,
@@ -87,6 +91,7 @@
       "height": 2
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 4,
       "Whiskers": 5,
@@ -106,6 +111,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 4,
       "Whiskers": 2,
@@ -125,6 +131,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "wall",
     "animalHitRates": {
       "Fluffy": 3,
       "Whiskers": 4,
@@ -144,6 +151,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 2,
       "Whiskers": 3,
@@ -163,6 +171,7 @@
       "height": 2
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 2,
       "Whiskers": 5,
@@ -182,6 +191,7 @@
       "height": 2
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "floor",
     "animalHitRates": {
       "Fluffy": 5,
       "Whiskers": 4,
@@ -201,6 +211,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "wall",
     "animalHitRates": {
       "Fluffy": 4,
       "Whiskers": 3,
@@ -220,6 +231,7 @@
       "height": 1
     },
     "image": "/src/assets/furniture/box-placeholder.svg",
+    "placementType": "wall",
     "animalHitRates": {
       "Fluffy": 1,
       "Whiskers": 4,
