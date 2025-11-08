@@ -3,7 +3,7 @@
     "id": "box",
     "name": "Box",
     "description": "Perfect hiding spot",
-    "cost": 20,
+    "cost": 3,
     "color": "#4ECDC4",
     "attractiveness": 2,
     "size": {
@@ -24,7 +24,7 @@
     "id": "shelf",
     "name": "Shelf",
     "description": "Wall-mounted platform",
-    "cost": 40,
+    "cost": 5,
     "color": "#C87E5F",
     "attractiveness": 2,
     "size": {
@@ -45,7 +45,7 @@
     "id": "big-cat-house",
     "name": "Big Cat House",
     "description": "Multi-level tower with platforms",
-    "cost": 150,
+    "cost": 10,
     "color": "#E89B7C",
     "attractiveness": 4,
     "size": {
