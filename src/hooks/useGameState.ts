@@ -130,7 +130,7 @@ export function useGameState() {
     return () => clearInterval(interval);
   }, []);
 
-  const purchaseFurniture = useCallback((furniture: Furniture) => {
+  const purchaseFurniture = useCallback((furniture: Furniture, onSuccess?: (newFurniture: Furniture) => void) => {
     setGameState(prev => {
       if (prev.currency < furniture.cost) {
         toast.error('Not enough coins!');
@@ -139,6 +139,11 @@ export function useGameState() {
       
       const newFurniture = { ...furniture, id: `${furniture.id}-${Date.now()}` };
       toast.success(`Purchased ${furniture.name}!`);
+      
+      // Call success callback with the new furniture
+      if (onSuccess) {
+        setTimeout(() => onSuccess(newFurniture), 0);
+      }
       
       return {
         ...prev,

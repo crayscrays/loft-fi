@@ -270,9 +270,10 @@ const Index = () => {
             <button
               onClick={() => {
                 if (selectedBuyItem && gameState.currency >= selectedBuyItem.cost) {
-                  purchaseFurniture(selectedBuyItem);
-                  setPurchasedItem(selectedBuyItem);
-                  setShowPurchaseDialog(true);
+                  purchaseFurniture(selectedBuyItem, (newFurniture) => {
+                    setPurchasedItem(newFurniture);
+                    setShowPurchaseDialog(true);
+                  });
                   setSelectedBuyItem(null);
                 }
               }}
