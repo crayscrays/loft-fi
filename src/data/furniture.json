@@ -18,8 +18,7 @@
       "Whiskers": 5,
       "Shadow": 3,
       "Mittens": 4
-    },
-    "category": "furniture"
+    }
   },
   {
     "id": "shelf",
@@ -40,8 +39,7 @@
       "Whiskers": 5,
       "Shadow": 2,
       "Mittens": 4
-    },
-    "category": "furniture"
+    }
   },
   {
     "id": "big-cat-house",
@@ -63,7 +61,6 @@
       "Whiskers": 4,
       "Shadow": 3,
       "Mittens": 5
-    },
-    "category": "furniture"
+    }
   }
 ]

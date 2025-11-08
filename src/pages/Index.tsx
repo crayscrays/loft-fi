@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { IsometricRoom } from '@/components/IsometricRoom';
 import { FurnitureShop } from '@/components/FurnitureShop';
 import { BottomSheet } from '@/components/BottomSheet';
@@ -7,6 +7,7 @@ import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight, Check, X } from
 import { Furniture, GridPosition } from '@/types/game';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { canPlaceFurniture } from '@/lib/gameLogic';
+import { getCatalogByCategory } from '@/lib/catalogLoader';
 
 const Index = () => {
   const {
@@ -32,11 +33,14 @@ const Index = () => {
   const [canPlaceItem, setCanPlaceItem] = useState(true);
 
   const ITEMS_PER_PAGE = 6;
-  const filteredFurniture = selectedCategory 
-    ? availableFurniture.filter(item => item.category === selectedCategory)
-    : availableFurniture;
-  const totalPages = Math.ceil(filteredFurniture.length / ITEMS_PER_PAGE);
-  const paginatedItems = filteredFurniture.slice(
+  
+  const catalogItems = useMemo(() => {
+    if (!selectedCategory) return availableFurniture;
+    return getCatalogByCategory(selectedCategory);
+  }, [selectedCategory, availableFurniture]);
+  
+  const totalPages = Math.ceil(catalogItems.length / ITEMS_PER_PAGE);
+  const paginatedItems = catalogItems.slice(
     currentPage * ITEMS_PER_PAGE,
     (currentPage + 1) * ITEMS_PER_PAGE
   );

@@ -19,7 +19,6 @@ export interface Furniture {
   wallHeight?: number; // How many wall tiles above this floor item (for floor items that extend upward)
   position?: GridPosition;
   animalHitRates: { [animalName: string]: number }; // probability weights for each animal type
-  category: 'furniture' | 'walls' | 'land' | 'backdrop';
 }
 
 export interface Animal {
