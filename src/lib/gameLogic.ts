@@ -231,25 +231,28 @@ export function canPlaceFurniture(
   
   // For wall items, check if any floor items with wallHeight would block this position
   if (furniture.placementType === 'wall') {
-    console.log('Checking if floor items block this wall position...');
+    console.log('Checking if floor items block wall position:', position);
     let blocked = false;
     placedFurniture.forEach((placedItem) => {
       if (placedItem.placementType === 'floor' && placedItem.wallHeight && placedItem.wallHeight > 0 && placedItem.position) {
         const floorPos = placedItem.position;
+        console.log('  Floor item:', placedItem.name, 'at', floorPos, 'size:', placedItem.size, 'wallHeight:', placedItem.wallHeight);
         
         // Check if this floor item blocks the wall position we're trying to place at
         if (position.face === 'left' && floorPos.x === 0) {
           // Left wall: check if z overlaps and y is within wallHeight
           const zInRange = position.z >= floorPos.z && position.z < floorPos.z + placedItem.size.height;
+          console.log('    Left wall check: z=', position.z, 'range:', floorPos.z, 'to', floorPos.z + placedItem.size.height, 'inRange:', zInRange, 'y:', position.y, '<', placedItem.wallHeight);
           if (zInRange && position.y < placedItem.wallHeight) {
-            console.log('❌ Blocked by floor item:', placedItem.name, 'at z:', floorPos.z);
+            console.log('    ❌ BLOCKED by', placedItem.name);
             blocked = true;
           }
         } else if (position.face === 'right' && floorPos.z === 0) {
           // Right wall: check if x overlaps and y is within wallHeight
           const xInRange = position.x >= floorPos.x && position.x < floorPos.x + placedItem.size.width;
+          console.log('    Right wall check: x=', position.x, 'range:', floorPos.x, 'to', floorPos.x + placedItem.size.width, 'inRange:', xInRange, 'y:', position.y, '<', placedItem.wallHeight);
           if (xInRange && position.y < placedItem.wallHeight) {
-            console.log('❌ Blocked by floor item:', placedItem.name, 'at x:', floorPos.x);
+            console.log('    ❌ BLOCKED by', placedItem.name);
             blocked = true;
           }
         }
