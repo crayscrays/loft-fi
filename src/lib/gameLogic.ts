@@ -140,35 +140,71 @@ export function canPlaceFurniture(
   
   // For floor items with wallHeight, check if wall space above is free
   if (furniture.placementType === 'floor' && furniture.wallHeight && furniture.wallHeight > 0) {
-    // Check left wall
-    for (let dx = 0; dx < width; dx++) {
-      for (let dz = 0; dz < furniture.wallHeight; dz++) {
-        const leftWallPos: GridPosition = {
-          x: position.x + dx,
-          y: dz,
-          z: position.z,
-          face: 'left',
-        };
-        if (placedFurniture.has(getPositionKey(leftWallPos))) {
-          return false;
+    // Check left wall (x=0)
+    if (position.x === 0) {
+      for (let dy = 0; dy < height; dy++) {
+        for (let wallY = 0; wallY < furniture.wallHeight; wallY++) {
+          const leftWallPos: GridPosition = {
+            x: 0,
+            y: wallY,
+            z: position.z + dy,
+            face: 'left',
+          };
+          if (placedFurniture.has(getPositionKey(leftWallPos))) {
+            return false;
+          }
         }
       }
     }
     
-    // Check right wall
-    for (let dy = 0; dy < height; dy++) {
-      for (let dz = 0; dz < furniture.wallHeight; dz++) {
-        const rightWallPos: GridPosition = {
-          x: position.x,
-          y: position.y + dy,
-          z: dz,
-          face: 'right',
-        };
-        if (placedFurniture.has(getPositionKey(rightWallPos))) {
-          return false;
+    // Check right wall (z=0)
+    if (position.z === 0) {
+      for (let dx = 0; dx < width; dx++) {
+        for (let wallY = 0; wallY < furniture.wallHeight; wallY++) {
+          const rightWallPos: GridPosition = {
+            x: position.x + dx,
+            y: wallY,
+            z: 0,
+            face: 'right',
+          };
+          if (placedFurniture.has(getPositionKey(rightWallPos))) {
+            return false;
+          }
         }
       }
     }
+  }
+  
+  // For wall items, check if any floor items with wallHeight would block this position
+  if (furniture.placementType === 'wall') {
+    placedFurniture.forEach((placedItem) => {
+      if (placedItem.placementType === 'floor' && placedItem.wallHeight && placedItem.wallHeight > 0 && placedItem.position) {
+        const floorPos = placedItem.position;
+        
+        // Check if this floor item blocks the wall position we're trying to place at
+        if (position.face === 'left' && floorPos.x === 0) {
+          // Check if z coordinate overlaps with any of the floor item's tiles
+          for (let dy = 0; dy < placedItem.size.height; dy++) {
+            if (floorPos.z + dy === position.z) {
+              // Check if wallHeight extends to or above this y position
+              if (position.y < placedItem.wallHeight) {
+                return false;
+              }
+            }
+          }
+        } else if (position.face === 'right' && floorPos.z === 0) {
+          // Check if x coordinate overlaps with any of the floor item's tiles
+          for (let dx = 0; dx < placedItem.size.width; dx++) {
+            if (floorPos.x + dx === position.x) {
+              // Check if wallHeight extends to or above this y position
+              if (position.y < placedItem.wallHeight) {
+                return false;
+              }
+            }
+          }
+        }
+      }
+    });
   }
   
   return true;
