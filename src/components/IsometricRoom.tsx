@@ -48,7 +48,28 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
     const occupiedKeys = getOccupiedPositions(selectedFurniture, previewPosition);
     const currentKey = getGamePositionKey(pos);
     
-    return occupiedKeys.includes(currentKey);
+    if (occupiedKeys.includes(currentKey)) return true;
+    
+    // For floor items with wallHeight, also highlight the wall tiles they block
+    if (selectedFurniture.placementType === 'floor' && selectedFurniture.wallHeight && selectedFurniture.wallHeight > 0) {
+      const { width, height } = selectedFurniture.size;
+      
+      // Check if current position is on left wall and blocked by this floor item
+      if (pos.face === 'left' && previewPosition.x === 0) {
+        const zInRange = pos.z >= previewPosition.z && pos.z < previewPosition.z + height;
+        const yInRange = pos.y < selectedFurniture.wallHeight;
+        if (zInRange && yInRange) return true;
+      }
+      
+      // Check if current position is on right wall and blocked by this floor item
+      if (pos.face === 'right' && previewPosition.z === 0) {
+        const xInRange = pos.x >= previewPosition.x && pos.x < previewPosition.x + width;
+        const yInRange = pos.y < selectedFurniture.wallHeight;
+        if (xInRange && yInRange) return true;
+      }
+    }
+    
+    return false;
   };
   
   // Check if this tile is the base position of the furniture
