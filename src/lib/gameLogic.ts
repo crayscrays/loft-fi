@@ -135,41 +135,62 @@ export function canPlaceFurniture(
 ): boolean {
   const { width, height } = furniture.size;
   
+  console.log('=== Placement Check ===');
+  console.log('Furniture:', furniture.name, 'at', position);
+  console.log('Size:', width, 'x', height);
+  
   // Check placement type matches the face
   if (furniture.placementType === 'floor' && position.face !== 'floor') {
+    console.log('❌ Wrong placement type - floor item on wall');
     return false;
   }
   if (furniture.placementType === 'wall' && position.face === 'floor') {
+    console.log('❌ Wrong placement type - wall item on floor');
     return false;
   }
   
   // Check if furniture fits within grid bounds
   if (position.face === 'floor') {
     if (position.x + width > GRID_SIZE || position.z + height > GRID_SIZE) {
+      console.log('❌ Out of bounds - floor');
       return false;
     }
   } else {
     if (position.y + height > GRID_SIZE) {
+      console.log('❌ Out of bounds - wall height');
       return false;
     }
     if (position.face === 'left' && position.z + width > GRID_SIZE) {
+      console.log('❌ Out of bounds - left wall');
       return false;
     }
     if (position.face === 'right' && position.x + width > GRID_SIZE) {
+      console.log('❌ Out of bounds - right wall');
       return false;
     }
   }
   
   // Check if all required tiles are free
   const occupiedPositions = getOccupiedPositions(furniture, position);
-  const allFree = occupiedPositions.every(key => !placedFurniture.has(key));
+  console.log('Occupied positions:', occupiedPositions);
+  const allFree = occupiedPositions.every(key => {
+    const isFree = !placedFurniture.has(key);
+    if (!isFree) console.log('❌ Position blocked:', key);
+    return isFree;
+  });
   
-  if (!allFree) return false;
+  if (!allFree) {
+    console.log('❌ Some tiles occupied');
+    return false;
+  }
   
   // For floor items with wallHeight, check if wall space above is free
   if (furniture.placementType === 'floor' && furniture.wallHeight && furniture.wallHeight > 0) {
+    console.log('Checking wallHeight collision for:', furniture.name, 'wallHeight:', furniture.wallHeight);
+    
     // Check if this floor item would collide with anything on the left wall (x=0)
     if (position.x === 0) {
+      console.log('Checking left wall collision...');
       for (let dz = 0; dz < height; dz++) {
         for (let wallY = 0; wallY < furniture.wallHeight; wallY++) {
           const leftWallPos: GridPosition = {
@@ -178,7 +199,9 @@ export function canPlaceFurniture(
             z: position.z + dz,
             face: 'left',
           };
-          if (placedFurniture.has(getPositionKey(leftWallPos))) {
+          const key = getPositionKey(leftWallPos);
+          if (placedFurniture.has(key)) {
+            console.log('❌ Left wall blocked at:', key);
             return false;
           }
         }
@@ -187,6 +210,7 @@ export function canPlaceFurniture(
     
     // Check if this floor item would collide with anything on the right wall (z=0)
     if (position.z === 0) {
+      console.log('Checking right wall collision...');
       for (let dx = 0; dx < width; dx++) {
         for (let wallY = 0; wallY < furniture.wallHeight; wallY++) {
           const rightWallPos: GridPosition = {
@@ -195,7 +219,9 @@ export function canPlaceFurniture(
             z: 0,
             face: 'right',
           };
-          if (placedFurniture.has(getPositionKey(rightWallPos))) {
+          const key = getPositionKey(rightWallPos);
+          if (placedFurniture.has(key)) {
+            console.log('❌ Right wall blocked at:', key);
             return false;
           }
         }
@@ -205,6 +231,8 @@ export function canPlaceFurniture(
   
   // For wall items, check if any floor items with wallHeight would block this position
   if (furniture.placementType === 'wall') {
+    console.log('Checking if floor items block this wall position...');
+    let blocked = false;
     placedFurniture.forEach((placedItem) => {
       if (placedItem.placementType === 'floor' && placedItem.wallHeight && placedItem.wallHeight > 0 && placedItem.position) {
         const floorPos = placedItem.position;
@@ -212,26 +240,24 @@ export function canPlaceFurniture(
         // Check if this floor item blocks the wall position we're trying to place at
         if (position.face === 'left' && floorPos.x === 0) {
           // Left wall: check if z overlaps and y is within wallHeight
-          for (let dz = 0; dz < placedItem.size.height; dz++) {
-            if (position.z >= floorPos.z + dz && position.z < floorPos.z + dz + 1) {
-              if (position.y < placedItem.wallHeight) {
-                return false;
-              }
-            }
+          const zInRange = position.z >= floorPos.z && position.z < floorPos.z + placedItem.size.height;
+          if (zInRange && position.y < placedItem.wallHeight) {
+            console.log('❌ Blocked by floor item:', placedItem.name, 'at z:', floorPos.z);
+            blocked = true;
           }
         } else if (position.face === 'right' && floorPos.z === 0) {
           // Right wall: check if x overlaps and y is within wallHeight
-          for (let dx = 0; dx < placedItem.size.width; dx++) {
-            if (position.x >= floorPos.x + dx && position.x < floorPos.x + dx + 1) {
-              if (position.y < placedItem.wallHeight) {
-                return false;
-              }
-            }
+          const xInRange = position.x >= floorPos.x && position.x < floorPos.x + placedItem.size.width;
+          if (xInRange && position.y < placedItem.wallHeight) {
+            console.log('❌ Blocked by floor item:', placedItem.name, 'at x:', floorPos.x);
+            blocked = true;
           }
         }
       }
     });
+    if (blocked) return false;
   }
   
+  console.log('✅ Placement allowed');
   return true;
 }
