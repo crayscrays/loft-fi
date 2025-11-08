@@ -8,7 +8,7 @@
   min-height: 500px;
   touch-action: none;
   user-select: none;
-  background: hsl(var(--background));
+  background: var(--background);
 }
 
 .isometric-container {

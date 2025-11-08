@@ -48,7 +48,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.875rem 1rem;
-  border-bottom: 1px solid hsl(var(--border) / 0.1);
+  border-bottom: 1px solid rgba(221, 216, 212, 0.1);
 }
 
 .bottom-sheet-back-button {
@@ -69,7 +69,7 @@
 .bottom-sheet-title {
   font-size: 1rem;
   font-family: 'Bungee', sans-serif;
-  color: hsl(var(--foreground));
+  color: var(--foreground);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
