@@ -5,6 +5,7 @@ import { BottomSheet } from '@/components/BottomSheet';
 import { useGameState } from '@/hooks/useGameState';
 import { Menu, Sparkles, ListOrdered, ChevronLeft, ChevronRight, Check, X } from 'lucide-react';
 import { Furniture, GridPosition } from '@/types/game';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 const Index = () => {
   const {
@@ -24,6 +25,8 @@ const Index = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [previewPosition, setPreviewPosition] = useState<GridPosition | null>(null);
   const [showPlacementConfirm, setShowPlacementConfirm] = useState(false);
+  const [purchasedItem, setPurchasedItem] = useState<Furniture | null>(null);
+  const [showPurchaseDialog, setShowPurchaseDialog] = useState(false);
 
   const ITEMS_PER_PAGE = 6;
   const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
@@ -268,6 +271,8 @@ const Index = () => {
               onClick={() => {
                 if (selectedBuyItem && gameState.currency >= selectedBuyItem.cost) {
                   purchaseFurniture(selectedBuyItem);
+                  setPurchasedItem(selectedBuyItem);
+                  setShowPurchaseDialog(true);
                   setSelectedBuyItem(null);
                 }
               }}
@@ -503,6 +508,44 @@ const Index = () => {
           </div>
         </div>
       )}
+
+      {/* Purchase Confirmation Dialog */}
+      <Dialog open={showPurchaseDialog} onOpenChange={setShowPurchaseDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-bungee text-center">ITEM PURCHASED!</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            {purchasedItem && (
+              <>
+                <div className="flex flex-col items-center gap-3">
+                  <div 
+                    className="w-24 h-24 rounded-lg flex items-center justify-center"
+                    style={{ backgroundColor: purchasedItem.color }}
+                  >
+                    <div className="text-4xl">🪑</div>
+                  </div>
+                  <h3 className="font-bungee text-lg uppercase">{purchasedItem.name}</h3>
+                  <p className="text-sm text-muted-foreground text-center">
+                    {purchasedItem.description}
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    setSelectedFurniture(purchasedItem);
+                    setShowPurchaseDialog(false);
+                    setActiveSheet(null);
+                    setBuildView('main');
+                  }}
+                  className="w-full h-11 rounded-[10px] bg-[#6656f6] text-white hover:bg-[#5545e5] font-bungee text-xs uppercase transition-colors"
+                >
+                  PLACE ITEM
+                </button>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
