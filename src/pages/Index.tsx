@@ -32,8 +32,11 @@ const Index = () => {
   const [canPlaceItem, setCanPlaceItem] = useState(true);
 
   const ITEMS_PER_PAGE = 6;
-  const totalPages = Math.ceil(availableFurniture.length / ITEMS_PER_PAGE);
-  const paginatedItems = availableFurniture.slice(
+  const filteredFurniture = selectedCategory 
+    ? availableFurniture.filter(item => item.category === selectedCategory)
+    : availableFurniture;
+  const totalPages = Math.ceil(filteredFurniture.length / ITEMS_PER_PAGE);
+  const paginatedItems = filteredFurniture.slice(
     currentPage * ITEMS_PER_PAGE,
     (currentPage + 1) * ITEMS_PER_PAGE
   );
@@ -219,6 +222,7 @@ const Index = () => {
             <button
               onClick={() => {
                 setSelectedCategory('furniture');
+                setCurrentPage(0);
                 setSlideDirection('forward');
                 setBuildView('buy');
               }}
@@ -230,6 +234,7 @@ const Index = () => {
             <button
               onClick={() => {
                 setSelectedCategory('walls');
+                setCurrentPage(0);
                 setSlideDirection('forward');
                 setBuildView('buy');
               }}
@@ -241,6 +246,7 @@ const Index = () => {
             <button
               onClick={() => {
                 setSelectedCategory('land');
+                setCurrentPage(0);
                 setSlideDirection('forward');
                 setBuildView('buy');
               }}
@@ -252,6 +258,7 @@ const Index = () => {
             <button
               onClick={() => {
                 setSelectedCategory('backdrop');
+                setCurrentPage(0);
                 setSlideDirection('forward');
                 setBuildView('buy');
               }}
