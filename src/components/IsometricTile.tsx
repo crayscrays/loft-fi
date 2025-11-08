@@ -57,6 +57,15 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             rx="4"
             opacity="0.5"
           />
+          <image
+            href={previewFurniture.image}
+            x={cx - (previewFurniture.size.width * 15)}
+            y={cy - (previewFurniture.size.height * 12)}
+            width={previewFurniture.size.width * 30}
+            height={previewFurniture.size.height * 24}
+            preserveAspectRatio="xMidYMid meet"
+            opacity="0.5"
+          />
         </g>
       )}
       
@@ -72,6 +81,14 @@ export function IsometricTile({ position, furniture, animal, tilePath, canPlace,
             stroke="hsl(var(--primary))"
             strokeWidth="2"
             rx="4"
+          />
+          <image
+            href={furniture.image}
+            x={cx - (furniture.size.width * 15)}
+            y={cy - (furniture.size.height * 12)}
+            width={furniture.size.width * 30}
+            height={furniture.size.height * 24}
+            preserveAspectRatio="xMidYMid meet"
           />
           {/* Remove indicator on hover */}
           <text
