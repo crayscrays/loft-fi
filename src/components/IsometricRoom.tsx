@@ -1,5 +1,5 @@
 import { GridPosition, Furniture, Animal } from '@/types/game';
-import { GRID_SIZE, canPlaceFurniture } from '@/lib/gameLogic';
+import { GRID_SIZE, canPlaceFurniture, getOccupiedPositions, getPositionKey as getGamePositionKey } from '@/lib/gameLogic';
 import { IsometricTile } from './IsometricTile';
 
 interface IsometricRoomProps {
@@ -43,10 +43,12 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
 
   const isPreviewPosition = (pos: GridPosition): boolean => {
     if (!previewPosition || !selectedFurniture) return false;
-    return previewPosition.x === pos.x && 
-           previewPosition.y === pos.y && 
-           previewPosition.z === pos.z &&
-           previewPosition.face === pos.face;
+    
+    // Get all positions that the furniture would occupy
+    const occupiedKeys = getOccupiedPositions(selectedFurniture, previewPosition);
+    const currentKey = getGamePositionKey(pos);
+    
+    return occupiedKeys.includes(currentKey);
   };
   
   // Check if this tile is the base position of the furniture
