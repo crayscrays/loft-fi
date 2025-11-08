@@ -39,7 +39,7 @@ export function FurnitureShop({ furniture, currency, selectedFurniture, mode, pl
                 className="w-full aspect-square rounded-lg mb-2 flex items-center justify-center"
                 style={{ backgroundColor: item.color }}
               >
-                <div className="text-3xl">🪑</div>
+                <div className="text-3xl">{item.image}</div>
               </div>
               <h3 className="text-sm mb-1 font-bungee">{item.name}</h3>
               <p className="text-xs text-muted-foreground mb-2">{item.description}</p>

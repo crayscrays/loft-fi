@@ -13,6 +13,7 @@ export interface Furniture {
   color: string;
   attractiveness: number;
   size: { width: number; height: number }; // Grid tiles occupied (e.g., 1x1, 2x1)
+  image: string; // Path to image or emoji
   position?: GridPosition;
   animalHitRates: { [animalName: string]: number }; // probability weights for each animal type
 }
