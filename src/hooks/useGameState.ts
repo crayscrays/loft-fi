@@ -70,7 +70,6 @@ export function useGameState() {
         // Remove animals that have overstayed
         const activeAnimals = prev.animals.filter(animal => {
           if (now - animal.visitStartTime > ANIMAL_VISIT_DURATION) {
-            toast.success(`${animal.name} left! 👋`);
             return false;
           }
           return true;
@@ -88,7 +87,6 @@ export function useGameState() {
             
             if (newAnimal) {
               activeAnimals.push(newAnimal);
-              toast.success(`${newAnimal.name} is visiting ${randomFurniture.name}! 🐱`);
             }
           }
           
@@ -116,7 +114,6 @@ export function useGameState() {
         });
         
         if (earnedMoney > 0) {
-          toast.success(`+${earnedMoney} coins! 💰`, { duration: 1000 });
           return {
             ...prev,
             currency: prev.currency + earnedMoney,
