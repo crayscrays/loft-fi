@@ -1,5 +1,5 @@
 import { GridPosition, Furniture, Animal } from '@/types/game';
-import { GRID_SIZE, canPlaceFurniture, getOccupiedPositions, getPositionKey as getGamePositionKey } from '@/lib/gameLogic';
+import { GRID_SIZE, canPlaceFurniture, getOccupiedPositions, getPositionKey as getGamePositionKey, resolveFurnitureBase } from '@/lib/gameLogic';
 import { IsometricTile } from './IsometricTile';
 
 interface IsometricRoomProps {
@@ -7,9 +7,9 @@ interface IsometricRoomProps {
   animals: Animal[];
   selectedFurniture: Furniture | null;
   previewPosition: GridPosition | null;
-  onTileClick: (position: GridPosition) => void;
   onTileHover: (position: GridPosition) => void;
-  onRemoveFurniture: (position: GridPosition) => void;
+  onRemoveFurniture?: (position: GridPosition) => void;
+  onTileClick: (position: GridPosition) => void;
 }
 
 // Isometric basis vectors
@@ -34,15 +34,101 @@ function inflate(points: number[][], d: number) {
   });
 }
 
-export function IsometricRoom({ placedFurniture, animals, selectedFurniture, previewPosition, onTileClick, onTileHover, onRemoveFurniture }: IsometricRoomProps) {
+export function IsometricRoom({
+  placedFurniture,
+  animals,
+  selectedFurniture,
+  previewPosition,
+  onTileHover,
+  onRemoveFurniture,
+  onTileClick,
+}: IsometricRoomProps) {
   const origin = [380, 420];
   const rows = GRID_SIZE, cols = GRID_SIZE;
   
-  const getPositionKey = (face: string, x: number, y: number, z: number) => 
-    `${face}-${x}-${y}-${z}`;
+  const getPositionKey = (face: string | undefined, x: number, y: number, z: number) => 
+    `${face || 'none'}-${x}-${y}-${z}`;
+
+  // Check if furniture fits within grid bounds at the preview position
+  const previewFitsInBounds = (): boolean => {
+    if (!previewPosition || !selectedFurniture) return false;
+    
+    const { width, height, depth = 1 } = selectedFurniture.size;
+    const furnitureBase = resolveFurnitureBase(selectedFurniture);
+    
+    // Check if furniture fits within grid bounds
+    if (furnitureBase === 'wall-based') {
+      // Wall-based furniture occupies a 3D cube space
+      if (previewPosition.face === 'left') {
+        // Left wall: width extends in z, height extends in y, depth extends in x
+        if (previewPosition.z < 0 || previewPosition.z + width > GRID_SIZE ||
+            previewPosition.y < 0 || previewPosition.y + height > GRID_SIZE ||
+            depth > GRID_SIZE) {
+          return false;
+        }
+      } else if (previewPosition.face === 'right') {
+        // Right wall: width extends in x, height extends in y, depth extends in z
+        if (previewPosition.x < 0 || previewPosition.x + width > GRID_SIZE ||
+            previewPosition.y < 0 || previewPosition.y + height > GRID_SIZE ||
+            depth > GRID_SIZE) {
+          return false;
+        }
+      }
+    } else if (previewPosition.face === 'floor') {
+      // For floor items: width (x), height (z), depth (y - vertical)
+      if (previewPosition.x < 0 || previewPosition.z < 0 || previewPosition.y < 0 ||
+          previewPosition.x + width > GRID_SIZE || previewPosition.z + height > GRID_SIZE || previewPosition.y + depth > GRID_SIZE) {
+        return false;
+      }
+    } else {
+      // For floor-based wall items: width (horizontal), height (vertical), depth (into room)
+      // Floor-based wall items must be placed at y=0 to occupy floor tiles
+      if (previewPosition.y !== 0 || previewPosition.y + height > GRID_SIZE) {
+        return false;
+      }
+      if (previewPosition.face === 'left') {
+        // Left wall: width extends in z direction
+        // For 1x1x1 items, allow placement at edges (z can be 0 to GRID_SIZE-1)
+        if (previewPosition.z < 0 || previewPosition.z + width > GRID_SIZE) {
+          return false;
+        }
+      }
+      if (previewPosition.face === 'right') {
+        // Right wall: width extends in x direction
+        // For 1x1x1 items, allow placement at edges (x can be 0 to GRID_SIZE-1)
+        if (previewPosition.x < 0 || previewPosition.x + width > GRID_SIZE) {
+          return false;
+        }
+      }
+    }
+    
+    // Double-check: verify all occupied positions are within bounds
+    const occupiedPositions = getOccupiedPositions(selectedFurniture, previewPosition);
+    const allWithinBounds = occupiedPositions.every(key => {
+      const parts = key.split('-');
+      if (parts.length !== 4) return false;
+      const face = parts[0];
+      const x = parseInt(parts[1]);
+      const y = parseInt(parts[2]);
+      const z = parseInt(parts[3]);
+      
+      if (face === 'floor') {
+        return x >= 0 && x < GRID_SIZE && z >= 0 && z < GRID_SIZE && y >= 0 && y < GRID_SIZE;
+      } else if (face === 'left' || face === 'right') {
+        return y >= 0 && y < GRID_SIZE && 
+               (face === 'left' ? (z >= 0 && z < GRID_SIZE) : (x >= 0 && x < GRID_SIZE));
+      }
+      return false;
+    });
+    
+    return allWithinBounds;
+  };
 
   const isPreviewPosition = (pos: GridPosition): boolean => {
     if (!previewPosition || !selectedFurniture) return false;
+    
+    // Only show preview if furniture fits within bounds
+    if (!previewFitsInBounds()) return false;
     
     // Get all positions that the furniture would occupy
     const occupiedKeys = getOccupiedPositions(selectedFurniture, previewPosition);
@@ -69,7 +155,50 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
       }
     }
     
+    const furnitureBase = resolveFurnitureBase(selectedFurniture);
+    if (furnitureBase === 'floor-based' && selectedFurniture.placementType === 'wall' && previewPosition.y === 0 && pos.face === 'floor') {
+      // Floor-based wall items: show floor tiles they would occupy
+      // Floor area must match width x height (e.g., 2x2 for a 2x2x2 wall item)
+      const { width, height } = selectedFurniture.size;
+      
+      if (previewPosition.face === 'left') {
+        // Left wall item occupies floor: width extends in z, height extends in x (into room)
+        const zInRange = pos.z >= previewPosition.z && pos.z < previewPosition.z + width;
+        const xInRange = pos.x >= 0 && pos.x < height;
+        if (zInRange && xInRange) return true;
+      } else if (previewPosition.face === 'right') {
+        // Right wall item occupies floor: width extends in x, height extends in z (into room)
+        const xInRange = pos.x >= previewPosition.x && pos.x < previewPosition.x + width;
+        const zInRange = pos.z >= 0 && pos.z < height;
+        if (xInRange && zInRange) return true;
+      }
+    }
+    
     return false;
+  };
+
+  // Check if a position is part of the placement area and if it's valid
+  const getPlacementTileInfo = (pos: GridPosition): { isPlacementTile: boolean; isPlacementValid: boolean } => {
+    const posKey = getPositionKey(pos.face, pos.x, pos.y, pos.z);
+
+    if (!previewPosition || !selectedFurniture) {
+      return { isPlacementTile: false, isPlacementValid: false };
+    }
+    
+    // Only show placement tiles if furniture fits within bounds
+    if (!previewFitsInBounds()) {
+      return { isPlacementTile: false, isPlacementValid: false };
+    }
+    
+    const isPartOfPlacement = isPreviewPosition(pos);
+    if (!isPartOfPlacement) {
+      return { isPlacementTile: false, isPlacementValid: false };
+    }
+    
+    // Check if this tile is occupied
+    const isOccupied = placedFurniture.has(posKey);
+    
+    return { isPlacementTile: true, isPlacementValid: !isOccupied };
   };
   
   // Check if this tile is the base position of the furniture
@@ -125,7 +254,35 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
   
   const outer = rimPoints();
   const inner = inflate(outer, -28);
-  
+
+  const computeDimensions = (path: string) => {
+    const points = path.split(' ').map(p => p.split(',').map(Number));
+    const xs = points.map(p => p[0]);
+    const ys = points.map(p => p[1]);
+    return {
+      width: Math.max(...xs) - Math.min(...xs),
+      height: Math.max(...ys) - Math.min(...ys),
+    };
+  };
+
+  const floorReferencePath = buildTilePath('U', 'V', { axis: 'W', value: 0 }, 0, 0);
+  const { width: baseTileWidthPx, height: baseTileHeightPx } = computeDimensions(floorReferencePath);
+
+  const getPreviewFurnitureForTile = (position: GridPosition) => {
+    if (!selectedFurniture) return undefined;
+    if (!isPreviewPosition(position)) return undefined;
+
+    if (selectedFurniture.placementType === 'floor') {
+      if (position.face !== 'floor') return undefined;
+    } else if (selectedFurniture.placementType === 'wall') {
+      if (position.face === 'floor') return undefined;
+      // Optionally, ensure we only render on the wall face we're targeting
+      if (previewPosition && position.face !== previewPosition.face) return undefined;
+    }
+
+    return selectedFurniture;
+  };
+
   // Render tiles for each face
   const renderTiles = () => {
     const tiles: JSX.Element[] = [];
@@ -140,6 +297,8 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
         
         const tilePath = buildTilePath('V', 'W', { axis: 'U', value: 0 }, y, z);
         
+        const placementInfo = getPlacementTileInfo(position);
+        const isSelectableFace = !selectedFurniture || selectedFurniture.placementType === 'wall';
         tiles.push(
           <IsometricTile
             key={posKey}
@@ -150,10 +309,15 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
             canPlace={!!selectedFurniture && selectedFurniture.placementType === 'wall' && canPlaceFurniture(selectedFurniture, position, placedFurniture)}
             isBasePosition={isBasePosition(furniture, position)}
             isPreview={isPreviewPosition(position)}
-            previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
-            onClick={() => onTileClick(position)}
-            onHover={() => onTileHover(position)}
-            onRemove={furniture ? () => onRemoveFurniture(position) : undefined}
+            previewFurniture={getPreviewFurnitureForTile(position)}
+            onClick={isSelectableFace ? () => onTileClick(position) : () => {}}
+            onHover={isSelectableFace ? () => onTileHover(position) : () => {}}
+            onRemove={furniture && onRemoveFurniture ? () => onRemoveFurniture(position) : undefined}
+            showGrid={Boolean(selectedFurniture?.placementType) && isSelectableFace}
+            isPlacementTile={placementInfo.isPlacementTile}
+            isPlacementValid={placementInfo.isPlacementValid}
+            baseTileWidthPx={baseTileWidthPx}
+            baseTileHeightPx={baseTileHeightPx}
           />
         );
       }
@@ -169,6 +333,8 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
         
         const tilePath = buildTilePath('U', 'W', { axis: 'V', value: 0 }, y, x);
         
+        const placementInfo = getPlacementTileInfo(position);
+        const isSelectableFace = !selectedFurniture || selectedFurniture.placementType === 'wall';
         tiles.push(
           <IsometricTile
             key={posKey}
@@ -179,10 +345,15 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
             canPlace={!!selectedFurniture && selectedFurniture.placementType === 'wall' && canPlaceFurniture(selectedFurniture, position, placedFurniture)}
             isBasePosition={isBasePosition(furniture, position)}
             isPreview={isPreviewPosition(position)}
-            previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
-            onClick={() => onTileClick(position)}
-            onHover={() => onTileHover(position)}
-            onRemove={furniture ? () => onRemoveFurniture(position) : undefined}
+            previewFurniture={getPreviewFurnitureForTile(position)}
+            onClick={isSelectableFace ? () => onTileClick(position) : () => {}}
+            onHover={isSelectableFace ? () => onTileHover(position) : () => {}}
+            onRemove={furniture && onRemoveFurniture ? () => onRemoveFurniture(position) : undefined}
+            showGrid={Boolean(selectedFurniture?.placementType) && isSelectableFace}
+            isPlacementTile={placementInfo.isPlacementTile}
+            isPlacementValid={placementInfo.isPlacementValid}
+            baseTileWidthPx={baseTileWidthPx}
+            baseTileHeightPx={baseTileHeightPx}
           />
         );
       }
@@ -198,6 +369,8 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
         
         const tilePath = buildTilePath('U', 'V', { axis: 'W', value: 0 }, z, x);
         
+        const placementInfo = getPlacementTileInfo(position);
+        const isSelectableFace = !selectedFurniture || selectedFurniture.placementType === 'floor';
         tiles.push(
           <IsometricTile
             key={posKey}
@@ -208,10 +381,15 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
             canPlace={!!selectedFurniture && selectedFurniture.placementType === 'floor' && canPlaceFurniture(selectedFurniture, position, placedFurniture)}
             isBasePosition={isBasePosition(furniture, position)}
             isPreview={isPreviewPosition(position)}
-            previewFurniture={isPreviewPosition(position) ? selectedFurniture : undefined}
-            onClick={() => onTileClick(position)}
-            onHover={() => onTileHover(position)}
-            onRemove={furniture ? () => onRemoveFurniture(position) : undefined}
+            previewFurniture={getPreviewFurnitureForTile(position)}
+            onClick={isSelectableFace ? () => onTileClick(position) : () => {}}
+            onHover={isSelectableFace ? () => onTileHover(position) : () => {}}
+            onRemove={furniture && onRemoveFurniture ? () => onRemoveFurniture(position) : undefined}
+            showGrid={Boolean(selectedFurniture?.placementType) && isSelectableFace}
+            isPlacementTile={placementInfo.isPlacementTile}
+            isPlacementValid={placementInfo.isPlacementValid}
+            baseTileWidthPx={baseTileWidthPx}
+            baseTileHeightPx={baseTileHeightPx}
           />
         );
       }
@@ -221,44 +399,16 @@ export function IsometricRoom({ placedFurniture, animals, selectedFurniture, pre
   };
 
   return (
-    <div className="relative flex items-center justify-center min-h-[500px] touch-none select-none bg-[#FFCECE]">
-      <div className="relative w-full max-w-2xl" style={{ aspectRatio: '760/820' }}>
-        {/* Ground layer - positioned below */}
-        <img 
-          src="/ground.svg" 
-          alt="Ground"
-          className="absolute left-1/2 top-0 pointer-events-none"
-          style={{
-            width: '100%',
-            height: 'auto',
-            transform: 'translate(-50%, 65%) scale(1.7)',
-            transformOrigin: '50% 0%',
-            zIndex: 0
-          }}
-        />
-        
-        {/* Background layer */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'url(/bg.svg)',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            backgroundSize: '100% 100%',
-            zIndex: 1
-          }}
-        />
-        
-        {/* Interactive cube */}
-        <svg 
-          viewBox="0 0 760 820"
-          className="absolute inset-0 w-full h-full"
-          style={{ zIndex: 2 }}
-        >
-          {/* Tiles with furniture and animals */}
-          {renderTiles()}
-        </svg>
-      </div>
+    <div className="relative w-full h-full touch-none select-none bg-transparent">
+      <svg 
+        viewBox="0 0 760 820"
+        className="absolute inset-0 w-full h-full"
+        style={{ zIndex: 2 }}
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Tiles with furniture and animals */}
+        {renderTiles()}
+      </svg>
     </div>
   );
 }

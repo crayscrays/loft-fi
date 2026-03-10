@@ -8,10 +8,13 @@
     "attractiveness": 2,
     "size": {
       "width": 1,
-      "height": 1
+      "height": 1,
+      "depth": 1
     },
-    "image": "/src/assets/furniture/box-placeholder.svg",
+    "menuImage": "furniture/menu/cardbox.svg",
+    "assetImage": "furniture/world/box.svg",
     "placementType": "floor",
+    "furnitureBase": "floor-based",
     "needsMirroring": false,
     "animalHitRates": {
       "Fluffy": 2,
@@ -29,10 +32,13 @@
     "attractiveness": 2,
     "size": {
       "width": 1,
-      "height": 1
+      "height": 1,
+      "depth": 1
     },
-    "image": "/src/assets/furniture/shelf.png",
+    "menuImage": "furniture/menu/shelf.png",
+    "assetImage": "furniture/world/shelf.svg",
     "placementType": "wall",
+    "furnitureBase": "wall-based",
     "needsMirroring": true,
     "animalHitRates": {
       "Fluffy": 3,
@@ -50,10 +56,13 @@
     "attractiveness": 4,
     "size": {
       "width": 2,
-      "height": 2
+      "height": 2,
+      "depth": 2
     },
-    "image": "/src/assets/furniture/big-cat-house.png",
+    "menuImage": "furniture/menu/big-cat-house.png",
+    "assetImage": "furniture/world/big-cat-house.png",
     "placementType": "floor",
+    "furnitureBase": "floor-based",
     "needsMirroring": false,
     "wallHeight": 2,
     "animalHitRates": {
@@ -61,6 +70,54 @@
       "Whiskers": 4,
       "Shadow": 3,
       "Mittens": 5
+    }
+  },
+  {
+    "id": "chair",
+    "name": "Chair",
+    "description": "A cozy furniture piece",
+    "cost": 7,
+    "color": "#A8D5BA",
+    "attractiveness": 3,
+    "size": {
+      "width": 1,
+      "height": 1,
+      "depth": 1
+    },
+    "menuImage": "furniture/menu/box-placeholder.svg",
+    "assetImage": "furniture/world/box-placeholder.svg",
+    "placementType": "floor",
+    "furnitureBase": "floor-based",
+    "needsMirroring": false,
+    "animalHitRates": {
+      "Fluffy": 3,
+      "Whiskers": 3,
+      "Shadow": 4,
+      "Mittens": 3
+    }
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "description": "A stylish wall decoration",
+    "cost": 6,
+    "color": "#D4A5A5",
+    "attractiveness": 2,
+    "size": {
+      "width": 1,
+      "height": 1,
+      "depth": 1
+    },
+    "menuImage": "furniture/menu/box-placeholder.svg",
+    "assetImage": "furniture/world/box-placeholder.svg",
+    "placementType": "wall",
+    "furnitureBase": "wall-based",
+    "needsMirroring": true,
+    "animalHitRates": {
+      "Fluffy": 2,
+      "Whiskers": 4,
+      "Shadow": 3,
+      "Mittens": 2
     }
   }
 ]

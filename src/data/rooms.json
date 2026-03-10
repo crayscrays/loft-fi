@@ -1,0 +1,34 @@
+[
+  {
+    "id": "default-room",
+    "name": "Default",
+    "description": "Classic cozy room with warm tones",
+    "cost": 0,
+    "color": "#E4B39E",
+    "attractiveness": 1,
+    "menuImage": "rooms/menu/room-default.svg",
+    "assetImage": "rooms/world/room-default.svg",
+    "animalHitRates": {
+      "Fluffy": 1,
+      "Whiskers": 1,
+      "Shadow": 1,
+      "Mittens": 1
+    }
+  },
+  {
+    "id": "purple-room",
+    "name": "Purple Room",
+    "description": "Elegant purple-themed room with sophisticated charm",
+    "cost": 8,
+    "color": "#9B7FC7",
+    "attractiveness": 2,
+    "menuImage": "rooms/menu/room-purple.svg",
+    "assetImage": "rooms/world/room-purple.svg",
+    "animalHitRates": {
+      "Fluffy": 2,
+      "Whiskers": 3,
+      "Shadow": 2,
+      "Mittens": 2
+    }
+  }
+]

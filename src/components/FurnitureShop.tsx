@@ -1,7 +1,6 @@
 import { Furniture } from '@/types/game';
-import { Button } from './ui/button';
-import { Card } from './ui/card';
-import { Coins } from 'lucide-react';
+import { getMenuImage } from '@/lib/utils';
+import { Coins, Sparkles } from 'lucide-react';
 
 interface FurnitureShopProps {
   furniture: Furniture[];
@@ -9,67 +8,78 @@ interface FurnitureShopProps {
   selectedFurniture: Furniture | null;
   mode: 'buy' | 'owned';
   placedFurniture: Map<string, Furniture>;
+  ownedFurniture?: Furniture[]; // List of owned furniture to check if items are already purchased
   onSelect: (furniture: Furniture) => void;
   onPurchase: (furniture: Furniture) => void;
 }
 
-export function FurnitureShop({ furniture, currency, selectedFurniture, mode, placedFurniture, onSelect, onPurchase }: FurnitureShopProps) {
+export function FurnitureShop({ furniture, currency, selectedFurniture, mode, placedFurniture, ownedFurniture = [], onSelect, onPurchase }: FurnitureShopProps) {
   const isPlaced = (item: Furniture) => {
     return Array.from(placedFurniture.values()).some(placed => placed.id === item.id);
   };
 
+  const isOwned = (item: Furniture) => {
+    // Check if any owned furniture ID starts with this item's base ID
+    return ownedFurniture.some(owned => owned.id.startsWith(item.id));
+  };
+
   return (
-    <div className="grid grid-cols-2 gap-2.5">
-      {furniture.length === 0 ? (
-        <div className="col-span-2 text-center py-8 text-sm text-muted-foreground">
-          No furniture in inventory
-        </div>
-      ) : (
-        furniture.map((item) => {
-          const canAfford = currency >= item.cost;
-          const isSelected = selectedFurniture?.id === item.id;
-          const placed = mode === 'owned' && isPlaced(item);
-          
-          return (
-            <Card 
-              key={item.id}
-              className={`p-3 ${placed ? 'opacity-50' : ''} ${isSelected ? 'ring-2 ring-primary' : ''}`}
-            >
-              <div 
-                className="w-full aspect-square rounded-lg mb-2 flex items-center justify-center"
-                style={{ backgroundColor: item.color }}
+    <div className="space-y-3">
+      <div className="menu-grid">
+        {furniture.length === 0 ? (
+          <div className="col-span-2 text-center py-8 text-sm menu-text">
+            No furniture in inventory
+          </div>
+        ) : (
+          furniture.map((item) => {
+            const canAfford = currency >= item.cost;
+            const isSelected = selectedFurniture?.id === item.id;
+            const placed = mode === 'owned' && isPlaced(item);
+            const owned = mode === 'buy' && isOwned(item);
+            
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  if (mode === 'buy' && canAfford && !owned) {
+                    onPurchase(item);
+                  } else if (mode === 'owned' && !placed) {
+                    onSelect(item);
+                  }
+                }}
+                className={`menu-card ${placed || owned ? 'disabled' : 'cursor-pointer'} ${isSelected ? 'selected' : ''}`}
+                disabled={(mode === 'buy' && (!canAfford || owned)) || (mode === 'owned' && placed)}
               >
-                <img src={item.image} alt={item.name} className="w-16 h-16 object-contain" />
-              </div>
-              <h3 className="text-sm mb-1 font-bungee">{item.name}</h3>
-              <p className="text-xs text-muted-foreground mb-2">{item.description}</p>
-              <div className="text-[10px] text-muted-foreground mb-2">
-                Size: {item.size.width}×{item.size.height}
-              </div>
-              {mode === 'buy' ? (
-                <Button
-                  onClick={() => canAfford && onPurchase(item)}
-                  disabled={!canAfford}
-                  className="w-full"
-                  size="sm"
-                >
-                  <Coins className="w-3 h-3 mr-1" />
-                  {item.cost}
-                </Button>
-              ) : (
-                <Button
-                  onClick={() => !placed && onSelect(item)}
-                  disabled={placed}
-                  className="w-full"
-                  size="sm"
-                >
-                  {placed ? 'Placed' : 'Place Item'}
-                </Button>
-              )}
-            </Card>
-          );
-        })
-      )}
+                <div className="item-image-container">
+                  <img src={getMenuImage(item)} alt={item.name} className="item-image" />
+                </div>
+                <h3 className="item-name">{item.name}</h3>
+                <div className="flex items-center justify-center gap-1 text-sm">
+                  {mode === 'buy' ? (
+                    owned ? (
+                      <span className="item-status">OWNED</span>
+                    ) : (
+                      <>
+                        <Coins className="w-2 h-2 menu-text-primary" />
+                        <span className="item-status">{item.cost}</span>
+                      </>
+                    )
+                  ) : (
+                    placed ? (
+                      <span className="item-status">PLACED</span>
+                    ) : (
+                      <>
+                        <Sparkles className="w-2 h-2 menu-text-primary" />
+                        <span className="item-status">AVAILABLE</span>
+                      </>
+                    )
+                  )}
+                </div>
+              </button>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }

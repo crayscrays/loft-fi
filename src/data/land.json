@@ -1,18 +1,29 @@
 [
   {
+    "id": "default-ground",
+    "name": "Default",
+    "description": "Default ground layer",
+    "cost": 0,
+    "color": "#C5A687",
+    "attractiveness": 1,
+    "menuImage": "land/menu/ground-default.svg",
+    "assetImage": "land/world/ground-default.svg",
+    "animalHitRates": {
+      "Fluffy": 1,
+      "Whiskers": 1,
+      "Shadow": 1,
+      "Mittens": 1
+    }
+  },
+  {
     "id": "grass-tile",
     "name": "Grass Tile",
     "description": "Fresh green grass flooring",
     "cost": 5,
     "color": "#9BC53D",
     "attractiveness": 1,
-    "size": {
-      "width": 1,
-      "height": 1
-    },
-    "image": "/src/assets/land/grass-tile.png",
-    "placementType": "floor",
-    "needsMirroring": false,
+    "menuImage": "land/menu/ground-grass.svg",
+    "assetImage": "land/world/ground-grass.svg",
     "animalHitRates": {
       "Fluffy": 1,
       "Whiskers": 1,

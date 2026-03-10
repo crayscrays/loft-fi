@@ -3,55 +3,76 @@
 @tailwind utilities;
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+All colors MUST be hex.
 */
 
 @layer base {
   :root {
-    --background: 0 100% 90%;
-    --foreground: 240 20% 15%;
+    --background: #ffcccc;
+    --foreground: #1f1f2e;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 20% 15%;
+    --card: #ffffff;
+    --card-foreground: #1f1f2e;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 20% 15%;
+    --popover: #ffffff;
+    --popover-foreground: #1f1f2e;
 
-    --primary: 240 60% 25%;
-    --primary-foreground: 35 40% 95%;
+    --primary: #191966;
+    --primary-foreground: #f7f3ed;
 
-    --secondary: 30 45% 75%;
-    --secondary-foreground: 240 20% 15%;
+    --secondary: #dcbfa3;
+    --secondary-foreground: #1f1f2e;
 
-    --muted: 35 20% 88%;
-    --muted-foreground: 240 10% 45%;
+    --muted: #e7e1da;
+    --muted-foreground: #67677e;
 
-    --accent: 25 80% 65%;
-    --accent-foreground: 240 20% 15%;
+    --accent: #ed9a5e;
+    --accent-foreground: #1f1f2e;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: #dc2828;
+    --destructive-foreground: #ffffff;
 
-    --border: 35 15% 85%;
-    --input: 35 15% 85%;
-    --ring: 240 60% 25%;
+    --border: #dedad3;
+    --input: #dedad3;
+    --ring: #191966;
 
     --radius: 1rem;
 
     /* Game-specific tokens */
-    --room-border: 240 60% 25%;
-    --room-wall: 30 30% 70%;
-    --room-floor: 30 35% 65%;
-    --tile-border: 240 30% 45%;
-    --currency-gold: 45 95% 60%;
-    --furniture-placeholder: 200 40% 70%;
-    --animal-color-1: 15 85% 65%;
-    --animal-color-2: 280 70% 70%;
-    --animal-color-3: 140 60% 65%;
+    --room-border: #191966;
+    --room-wall: #c9b39c;
+    --room-floor: #c5a687;
+    --tile-border: #505095;
+    --currency-gold: #fac938;
+    --furniture-placeholder: #94bdd1;
+    --animal-color-1: #f2805a;
+    --animal-color-2: #c47de8;
+    --animal-color-3: #70db94;
+
+    /* Sidebar colors */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1f1f2e;
+    --sidebar-border: #dedad3;
+    --sidebar-accent: #e7e1da;
+    --sidebar-accent-foreground: #1f1f2e;
+    --sidebar-ring: #191966;
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.1);
     --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+    /* Menu and UI colors */
+    --menu-card-bg: #F7F7FB;
+    --menu-card-hover: #f1f1f9;
+    --menu-card-owned-bg: #E8E9F0;
+    --menu-text: #575E76;
+    --menu-primary: #575E76;
+    --menu-primary-hover: #4a5066;
+    --menu-light-bg: #f7f7fb;
+    --menu-light-hover: #f1f1f9;
+    --menu-disabled-bg: #e8e8ed;
+    --menu-icon-bg: #f3f1ff;
+    --menu-border: rgba(0, 0, 0, 0.06);
   }
 }
 
@@ -64,4 +85,208 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
     font-family: 'Bungee', system-ui, -apple-system, sans-serif;
   }
+}
+
+@layer components {
+  /* Menu Card Styles */
+  .menu-card {
+    @apply w-full min-w-0 rounded-[8px] p-2.5 text-center transition-all;
+    background-color: var(--menu-card-bg);
+  }
+
+  .menu-card:disabled,
+  .menu-card.disabled {
+    @apply opacity-50 grayscale cursor-not-allowed;
+  }
+
+  .menu-card.selected {
+    @apply ring-2;
+    --tw-ring-color: var(--menu-primary);
+  }
+
+  /* Category Button Styles */
+  .category-button {
+    @apply rounded-[10px] p-3 text-center flex flex-col items-center justify-center transition-colors;
+    background-color: var(--menu-light-bg);
+    box-shadow: inset 0 0 0 1px var(--menu-border);
+  }
+
+  .category-button-large {
+    @apply rounded-[10px] p-6 text-center flex flex-col items-center justify-center min-h-[140px] transition-colors;
+    background-color: var(--menu-light-bg);
+    box-shadow: inset 0 0 0 1px var(--menu-border);
+  }
+
+  /* Description Box */
+  .description-box {
+    @apply rounded-[8px] px-3 py-2 min-h-[46px] flex items-center justify-center text-center;
+    line-height: 1.45;
+    background-color: var(--menu-light-bg);
+    box-shadow: inset 0 0 0 1px var(--menu-border);
+  }
+
+  .description-box p {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .font-roboto {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply rounded-[8px] font-bungee text-sm uppercase transition-colors;
+    background-color: var(--menu-primary);
+    color: white;
+  }
+
+
+  .btn-primary:disabled {
+    background-color: var(--menu-disabled-bg);
+    color: var(--menu-text);
+    @apply cursor-not-allowed;
+  }
+
+  .btn-neutral {
+    @apply rounded-[8px] font-bungee text-sm uppercase transition-colors;
+    background-color: var(--menu-disabled-bg);
+    color: var(--menu-text);
+    @apply cursor-not-allowed;
+  }
+
+  /* Text Styles */
+  .menu-text {
+    color: var(--menu-text);
+  }
+
+  .menu-text-primary {
+    color: var(--menu-primary);
+  }
+
+  /* Icon Container */
+  .icon-container {
+    @apply w-[22px] h-[22px] rounded-full flex items-center justify-center;
+    background-color: var(--menu-icon-bg);
+    color: var(--menu-primary);
+  }
+
+  /* Item Name */
+  .item-name {
+    @apply text-sm mb-1 font-bungee uppercase leading-tight line-clamp-1;
+    color: var(--menu-text);
+  }
+
+  .item-name-small {
+    @apply text-[9px] mb-1 font-bungee uppercase leading-tight line-clamp-1;
+    color: var(--menu-text);
+  }
+
+  /* Item Cost/Status */
+  .item-status {
+    @apply font-bold;
+    color: var(--menu-text);
+  }
+
+  /* Grid Layouts */
+  .menu-grid {
+    @apply grid grid-cols-2 gap-4 w-full;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Buy Page Grid - Fixed height for 2x2 layout */
+  .buy-grid {
+    @apply grid grid-cols-2 gap-4 w-full;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 400px; /* Ensures space for 2 rows of cards */
+  }
+
+  /* Image Container */
+  .item-image-container {
+    @apply w-full aspect-square rounded-lg flex items-center justify-center bg-transparent;
+  }
+
+  .item-image {
+    @apply w-[100px] h-[100px] object-contain;
+  }
+
+  /* Buy Page Card Structure */
+  .buy-card {
+    @apply w-full min-w-0 rounded-[8px] text-center transition-all flex flex-col;
+    background-color: var(--menu-card-bg);
+    box-shadow: inset 0 0 0 1px var(--menu-border);
+    padding: 1rem;
+    height: fit-content;
+    align-self: start;
+  }
+
+  .buy-card:disabled,
+  .buy-card.disabled {
+    @apply opacity-50 grayscale cursor-not-allowed;
+  }
+
+  .buy-card.owned {
+    background-color: var(--menu-card-owned-bg);
+  }
+
+  .buy-card.selected {
+    @apply ring-2;
+    --tw-ring-color: var(--menu-primary);
+  }
+
+  .buy-card-title {
+    @apply text-sm font-bungee uppercase leading-tight mb-3;
+    color: var(--menu-text);
+  }
+
+  .buy-card-image-container {
+    @apply w-full flex items-center justify-center mb-3;
+    height: 80px;
+  }
+
+  .buy-card-image {
+    @apply object-contain;
+    max-width: 80px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+  }
+
+  .buy-card-color-fill {
+    @apply rounded-lg;
+    width: 80px;
+    height: 80px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .buy-card-badge {
+    @apply rounded-lg px-3 py-2 flex items-center justify-center gap-2;
+    min-height: 2.5rem;
+    background-color: white;
+  }
+
+  .buy-card-badge-empty {
+    background-color: transparent;
+  }
+
+  .buy-card-badge-icon {
+    @apply w-4 h-4;
+    color: var(--menu-primary);
+  }
+
+  .buy-card-badge-cost {
+    @apply font-bold text-sm;
+    color: var(--menu-text);
+  }
+}
+
+.menu-category-icon {
+  width: 96px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
